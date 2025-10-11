@@ -1,0 +1,115 @@
+syntax = "proto3";
+
+import "validate/validate.proto";
+
+import "teachers.proto";
+
+package main;
+
+option go_package = "proto/gen;grpcmainpb";
+
+
+service Execs {
+    rpc GetExecs(GetExecsRequest) returns (GetExecsResponse);
+    rpc GetExec(GetExecRequest) returns (GetExecResponse);
+    rpc UpdateExec(UpdateExecRequest) returns (UpdateExecResponse);
+    rpc CreateExec(CreateExecRequest) returns (CreateExecResponse);
+    rpc DeleteExec(DeleteExecRequest) returns (DeleteExecResponse);
+    rpc Login(LoginRequest) returns (LoginResponse);
+    rpc UpdatePassword(UpdatePasswordRequest) returns (UpdatePasswordResponse);
+    rpc ForgotPassword(ForgotPasswordRequest) returns (ForgotPasswordResponse);
+}
+
+
+message LoginRequest {
+    string email = 1;
+    string password = 2;
+}
+
+message LoginResponse {
+    bool status = 1;
+    string token = 2;
+}
+
+message UpdatePasswordRequest {
+    string new_password = 1;
+    string confirm_new_password = 2;
+}
+
+message UpdatePasswordResponse {
+    bool status = 1;
+}
+
+message ForgotPasswordRequest  {
+    string email = 1;
+}
+
+message ForgotPasswordResponse {
+    bool status = 1;
+}
+
+message Exec {
+    string id = 1;
+    string name = 2 [(validate.rules).string.min_len = 3];
+    string last_name = 3 [(validate.rules).string.min_len = 3];
+    string username = 4;
+    string email = 5;
+    string password = 6;
+    string password_changed = 7;
+    string created_at = 8;
+    string change_password_token = 9;
+    string change_password_token_expire = 10;
+    bool is_active = 11;
+}
+
+message ExecView {
+    string id = 1;
+    string name = 2 [(validate.rules).string.min_len = 3];
+    string last_name = 3 [(validate.rules).string.min_len = 3];
+    string username = 4;
+    string email = 5;
+}
+
+message GetExecsRequest {
+    Order order = 1;
+    string page = 2;
+    string limit = 3;
+}
+message GetExecsResponse {
+    repeated ExecView execs = 1;
+}
+
+message GetExecRequest {
+    string id = 1;
+}
+
+message GetExecResponse {
+    ExecView exec = 1;
+}
+
+message UpdateExecRequest {
+    string id = 1;
+    ExecView exec = 2;
+}
+
+message UpdateExecResponse {
+    bool status = 1;
+}
+
+message CreateExecRequest {
+    Exec exec = 1;
+}
+
+message CreateExecResponse {
+    bool status = 1;
+    Exec exec = 2;
+}
+
+message DeleteExecRequest {
+    string id = 1;
+}
+
+message DeleteExecResponse {
+    bool status = 1;
+}
+

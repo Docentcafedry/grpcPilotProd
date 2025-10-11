@@ -1,0 +1,41 @@
+package main
+
+import (
+	"context"
+	db "grpc-prod/db"
+	pb "grpc-prod/proto/gen"
+	"grpc-prod/services"
+	"log"
+	"net"
+
+
+	"google.golang.org/grpc"
+)
+
+
+
+
+func main() {
+
+	mongoClient := db.ConnectToMongoDB("mongodb://localhost:27017")
+
+	defer mongoClient.Disconnect(context.TODO())
+	lis, err := net.Listen("tcp", ":50051")
+	if err != nil {
+		log.Fatal("Error while creating listener", err)
+	}
+
+	teachersCollection := mongoClient.Database("db").Collection("teachers")
+ 	teacherService := services.NewTeacherService(teachersCollection)
+	s := grpc.NewServer()
+
+	pb.RegisterTeachersServer(s, teacherService)
+
+	log.Print("Server is running on port 50051")
+
+	err = s.Serve(lis)
+
+	if err != nil {
+		log.Fatal("Error while starting server", err)
+	}
+}
