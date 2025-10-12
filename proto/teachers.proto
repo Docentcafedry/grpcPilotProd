@@ -11,10 +11,16 @@ service Teachers {
     rpc GetTeachers(GetTeachersRequest) returns (GetTeachersResponse);
     rpc GetTeacher(GetTeacherRequest) returns (GetTeacherResponse);
     rpc UpdateTeacher(UpdateTeacherRequest) returns (UpdateTeacherResponse);
-    rpc CreateTeacher(CreateTeacherRequest) returns (CreateTeacerResponse);
+    rpc CreateTeacher(CreateTeacherRequest) returns (CreateTeacherResponse);
     rpc DeleteTeacher(DeleteTeacherRequest) returns (DeleteTeacherResponse);
 }
 
+
+
+message CreateTeacher {
+    string name = 1 [(validate.rules).string.min_len = 3];
+    string last_name = 2 [(validate.rules).string.min_len = 3];
+}
 
 
 message Teacher {
@@ -50,20 +56,20 @@ message GetTeacherResponse {
 
 message UpdateTeacherRequest {
     string id = 1;
-    Teacher teacher = 2;
+    CreateTeacher teacher = 2;
 }
 
 message UpdateTeacherResponse {
-    bool status = 1;
+    string status = 1;
     Teacher teacher = 2;
 }
 
 message CreateTeacherRequest {
-    Teacher teacher = 1;
+    CreateTeacher teacher = 1;
 }
 
-message CreateTeacerResponse {
-    bool status = 1;
+message CreateTeacherResponse {
+    string status = 1;
     Teacher teacher = 2;
 }
 
@@ -72,7 +78,7 @@ message DeleteTeacherRequest {
 }
 
 message DeleteTeacherResponse {
-    bool status = 1;
+    string status = 1;
 }
 
 

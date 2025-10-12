@@ -10,6 +10,7 @@ import (
 
 
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/reflection"
 )
 
 
@@ -30,6 +31,8 @@ func main() {
 	s := grpc.NewServer()
 
 	pb.RegisterTeachersServer(s, teacherService)
+
+	reflection.Register(s)
 
 	log.Print("Server is running on port 50051")
 

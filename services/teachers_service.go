@@ -24,23 +24,30 @@ func NewTeacherService(collection *mongo.Collection) *TeacherService {
  return &TeacherService{collection: collection}
 }
 
-func (s *TeacherService) CreateTeacher(ctx context.Context, req *tb.CreateTeacherRequest) (*tb.CreateTeacerResponse, error) {
+func (s *TeacherService) CreateTeacher(ctx context.Context, req *tb.CreateTeacherRequest) (*tb.CreateTeacherResponse, error) {
 	teacher := req.GetTeacher()
+
+	if err := teacher.Validate(); err != nil {
+		log.Printf("Bad input: %v", err)
+		return nil, status.Errorf(codes.InvalidArgument, "Bad input: %v", err)
+	}
 	res, err := s.collection.InsertOne(ctx, teacher)
 	if err != nil {
-		log.Fatalf("Error occured while inserting teacher: %v", err)
+		log.Printf("Error occured while inserting teacher: %v", err)
 		return nil, err
 	}
 
 	tid := res.InsertedID.(primitive.ObjectID).Hex()
 
-	return &tb.CreateTeacerResponse{Status: true, Teacher: &tb.Teacher{Id: tid, Name: teacher.Name, LastName: teacher.LastName}}, nil
+	log.Printf("Teacher with id %s successfully created", tid)
+
+	return &tb.CreateTeacherResponse{Status: "success", Teacher: &tb.Teacher{Id: tid, Name: teacher.Name, LastName: teacher.LastName}}, nil
 }
 
 func (s *TeacherService) GetTeacher (ctx context.Context, req *tb.GetTeacherRequest) (*tb.GetTeacherResponse, error) {
 	id, err := primitive.ObjectIDFromHex(req.GetId())
 	if err != nil {
-		log.Fatalf("Error while extracting id: %v", err)
+		log.Printf("Error while extracting id: %v", err)
 		return nil, status.Errorf(codes.InvalidArgument, "Error while extracting id: %v")
 	}
 	var teacher tb.Teacher
@@ -48,10 +55,10 @@ func (s *TeacherService) GetTeacher (ctx context.Context, req *tb.GetTeacherRequ
 	err = s.collection.FindOne(ctx, bson.M{"_id":id}).Decode(&teacher)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
-			log.Fatalf("Teacher not found: %v", err)
+			log.Printf("Teacher not found: %v", err)
    			return nil, status.Errorf(codes.NotFound, "Task not found")
   		}
-		log.Fatalf("Error while extracting teacher: %v", err)
+		log.Printf("Error while extracting teacher: %v", err)
 		return nil, status.Errorf(codes.Internal, "Error while extracting teacher: %v", err)
 	}
 	teacher.Id = id.Hex()
@@ -75,7 +82,7 @@ func (s *TeacherService) GetTeachers (ctx context.Context, req *tb.GetTeachersRe
 	cursor, err := s.collection.Find(ctx, bson.M{}, opts)
 
 	if err != nil {
-		log.Fatalf("Error while trying to get list teachers: %v", err)
+		log.Printf("Error while trying to get list teachers: %v", err)
 		return nil, status.Errorf(codes.Internal, "Error while trying to get list teachers: %v", err)
 	}
 
@@ -83,7 +90,7 @@ func (s *TeacherService) GetTeachers (ctx context.Context, req *tb.GetTeachersRe
 		var teacher *tb.Teacher
 
 		if err := cursor.Decode(&teacher); err != nil {
-			log.Fatalf("Error while trying to decode task: %v", err)
+			log.Printf("Error while trying to decode task: %v", err)
 			return nil, status.Errorf(codes.Internal,"Error while trying to decode task: %v", err )
 		}
 
@@ -91,12 +98,12 @@ func (s *TeacherService) GetTeachers (ctx context.Context, req *tb.GetTeachersRe
 	}
 
 	if err := cursor.Err(); err != nil {
-		log.Fatalf("Cursor error: %v", err)
+		log.Printf("Cursor error: %v", err)
 		return nil, status.Errorf(codes.Internal,"Cursor error: %v", err )
 	}
 	totalCount, err := s.collection.CountDocuments(ctx, bson.M{})
 	if err != nil {
-		log.Fatalf("Error while counting teachers: %v", err)
+		log.Printf("Error while counting teachers: %v", err)
 		return nil, status.Errorf(codes.Internal, "Error while counting teachers: %v", err )
 	}
 
@@ -107,7 +114,7 @@ func (s * TeacherService) UpdateTeacher(ctx context.Context, req * tb.UpdateTeac
 	id, err := primitive.ObjectIDFromHex(req.GetId())
 
 	if err != nil {
-		log.Fatalf("Invalid argiment: %v", err)
+		log.Printf("Invalid argiment: %v", err)
 		return nil, status.Errorf(codes.InvalidArgument, "Invalid argiment: %v", err )
 	}
 
@@ -124,34 +131,44 @@ func (s * TeacherService) UpdateTeacher(ctx context.Context, req * tb.UpdateTeac
 
 	result := s.collection.FindOneAndUpdate(ctx, filter, bson.M{"$set": update})
 
-	var updateTeacher *tb.Teacher
+	var updatedTeacher *tb.Teacher
 
-	err = result.Decode(&updateTeacher)
+
+	err = result.Decode(&updatedTeacher)
+
+	updatedTeacher.Id = req.Id
+	updatedTeacher.Name = teacher.GetName()
+	updatedTeacher.LastName = teacher.GetLastName()
+
+	log.Printf("Teacher with id %s successfully updated", id)
+
 
 	if err != nil {
-		log.Fatalf("Error while decoding updated teacher: %v",err)
+		log.Printf("Error while decoding updated teacher: %v",err)
 		return nil, status.Errorf(codes.Internal, "Error while decoding updated teacher: %v",err )
 	}
-	return &tb.UpdateTeacherResponse{Status: true, Teacher: teacher}, nil
+	return &tb.UpdateTeacherResponse{Status: "success", Teacher: updatedTeacher}, nil
 }
 
 func (s *TeacherService) DeleteTeacher(ctx context.Context, req *tb.DeleteTeacherRequest) (*tb.DeleteTeacherResponse, error) {
 	id, err := primitive.ObjectIDFromHex(req.GetId())
 	if err != nil {
-		log.Fatalf("Invalid argiment: %v", err)
+		log.Printf("Invalid argiment: %v", err)
 		return nil, status.Errorf(codes.InvalidArgument, "Invalid argiment: %v", err )
 	}
 
-	_, err = s.collection.DeleteOne(ctx, id)
+	_, err = s.collection.DeleteOne(ctx, bson.M{"_id": id})
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
-			log.Fatalf("Teacher not found: %v", err)
+			log.Printf("Teacher not found: %v", err)
 			return nil, status.Errorf(codes.NotFound, "Teacher not found: %v", err)
 		} else {
-			log.Fatalf("Error while deleting teacher: %v", err)
+			log.Printf("Error while deleting teacher: %v", err)
 			return nil, status.Errorf(codes.Internal, "Error while deleting teacher: %v", err)
 		}
 	}
 
-	return &tb.DeleteTeacherResponse{Status: true}, nil
+	log.Printf("Teacher with id %s successfully deleted", id)
+
+	return &tb.DeleteTeacherResponse{Status: "success"}, nil
 }

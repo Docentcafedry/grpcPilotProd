@@ -33,7 +33,7 @@ type TeachersClient interface {
 	GetTeachers(ctx context.Context, in *GetTeachersRequest, opts ...grpc.CallOption) (*GetTeachersResponse, error)
 	GetTeacher(ctx context.Context, in *GetTeacherRequest, opts ...grpc.CallOption) (*GetTeacherResponse, error)
 	UpdateTeacher(ctx context.Context, in *UpdateTeacherRequest, opts ...grpc.CallOption) (*UpdateTeacherResponse, error)
-	CreateTeacher(ctx context.Context, in *CreateTeacherRequest, opts ...grpc.CallOption) (*CreateTeacerResponse, error)
+	CreateTeacher(ctx context.Context, in *CreateTeacherRequest, opts ...grpc.CallOption) (*CreateTeacherResponse, error)
 	DeleteTeacher(ctx context.Context, in *DeleteTeacherRequest, opts ...grpc.CallOption) (*DeleteTeacherResponse, error)
 }
 
@@ -75,9 +75,9 @@ func (c *teachersClient) UpdateTeacher(ctx context.Context, in *UpdateTeacherReq
 	return out, nil
 }
 
-func (c *teachersClient) CreateTeacher(ctx context.Context, in *CreateTeacherRequest, opts ...grpc.CallOption) (*CreateTeacerResponse, error) {
+func (c *teachersClient) CreateTeacher(ctx context.Context, in *CreateTeacherRequest, opts ...grpc.CallOption) (*CreateTeacherResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CreateTeacerResponse)
+	out := new(CreateTeacherResponse)
 	err := c.cc.Invoke(ctx, Teachers_CreateTeacher_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -102,7 +102,7 @@ type TeachersServer interface {
 	GetTeachers(context.Context, *GetTeachersRequest) (*GetTeachersResponse, error)
 	GetTeacher(context.Context, *GetTeacherRequest) (*GetTeacherResponse, error)
 	UpdateTeacher(context.Context, *UpdateTeacherRequest) (*UpdateTeacherResponse, error)
-	CreateTeacher(context.Context, *CreateTeacherRequest) (*CreateTeacerResponse, error)
+	CreateTeacher(context.Context, *CreateTeacherRequest) (*CreateTeacherResponse, error)
 	DeleteTeacher(context.Context, *DeleteTeacherRequest) (*DeleteTeacherResponse, error)
 	mustEmbedUnimplementedTeachersServer()
 }
@@ -123,7 +123,7 @@ func (UnimplementedTeachersServer) GetTeacher(context.Context, *GetTeacherReques
 func (UnimplementedTeachersServer) UpdateTeacher(context.Context, *UpdateTeacherRequest) (*UpdateTeacherResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateTeacher not implemented")
 }
-func (UnimplementedTeachersServer) CreateTeacher(context.Context, *CreateTeacherRequest) (*CreateTeacerResponse, error) {
+func (UnimplementedTeachersServer) CreateTeacher(context.Context, *CreateTeacherRequest) (*CreateTeacherResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateTeacher not implemented")
 }
 func (UnimplementedTeachersServer) DeleteTeacher(context.Context, *DeleteTeacherRequest) (*DeleteTeacherResponse, error) {
