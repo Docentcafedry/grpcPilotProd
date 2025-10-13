@@ -12,12 +12,24 @@ option go_package = "proto/gen;grpcmainpb";
 service Students {
     rpc GetStudents(GetStudentsRequest) returns (GetStudentsResponse);
     rpc GetStudent(GetStudentRequest) returns (GetStudentResponse);
-    rpc UpdatStudent(UpdateStudentRequest) returns (UpdateStudentResponse);
+    rpc UpdateStudent(UpdateStudentRequest) returns (UpdateStudentResponse);
     rpc CreateStudent(CreateStudentRequest) returns (CreateStudentResponse);
     rpc DeleteStudent(DeleteStudentRequest) returns (DeleteStudentResponse);
 }
 
 
+
+
+
+message CreateStudent {
+    string name = 1 [(validate.rules).string.min_len = 3];
+    string last_name = 2 [(validate.rules).string.min_len = 3];
+}
+
+message UpdateStudent {
+    string name = 1 [(validate.rules).string.min_len = 3];
+    string last_name = 2 [(validate.rules).string.min_len = 3];
+}
 
 message Student {
     string id = 1;
@@ -35,7 +47,8 @@ message GetStudentsRequest {
 
 
 message GetStudentsResponse {
-    repeated Student students = 1;
+    int64 count = 1;
+    repeated Student students = 2;
 }
 
 message GetStudentRequest {
@@ -43,24 +56,25 @@ message GetStudentRequest {
 }
 
 message GetStudentResponse {
-    Teacher teacher = 1;
+    Student student = 1;
 }
 
 message UpdateStudentRequest {
     string id = 1;
-    Student student = 2;
+    UpdateStudent student = 2;
 }
 
 message UpdateStudentResponse {
-    bool status = 1;
+    string status = 1;
+    Student student = 2;
 }
 
 message CreateStudentRequest {
-    Student student = 1;
+    CreateStudent student = 1;
 }
 
 message CreateStudentResponse {
-    bool status = 1;
+    string status = 1;
     Student student = 2;
 }
 
@@ -69,5 +83,5 @@ message DeleteStudentRequest {
 }
 
 message DeleteStudentResponse {
-    bool status = 1;
+    string status = 1;
 }

@@ -27,10 +27,16 @@ func main() {
 	}
 
 	teachersCollection := mongoClient.Database("db").Collection("teachers")
- 	teacherService := services.NewTeacherService(teachersCollection)
+ 	teachersService := services.NewTeacherService(teachersCollection)
+
+	studentsCollection := mongoClient.Database("db").Collection("students")
+	studentsService := services.NewStudentsService(studentsCollection)
+
 	s := grpc.NewServer()
 
-	pb.RegisterTeachersServer(s, teacherService)
+	pb.RegisterTeachersServer(s, teachersService)
+	pb.RegisterStudentsServer(s, studentsService)
+
 
 	reflection.Register(s)
 

@@ -88,11 +88,15 @@ func (s *TeacherService) GetTeachers (ctx context.Context, req *tb.GetTeachersRe
 
 	for cursor.Next(ctx) {
 		var teacher *tb.Teacher
-
+		elements, _ := cursor.Current.Elements()
+		id := elements[0].Value().ObjectID().Hex()
 		if err := cursor.Decode(&teacher); err != nil {
-			log.Printf("Error while trying to decode task: %v", err)
-			return nil, status.Errorf(codes.Internal,"Error while trying to decode task: %v", err )
+			log.Printf("Error while trying to decode teacher: %v", err)
+			return nil, status.Errorf(codes.Internal,"Error while trying to decode student: %v", err )
 		}
+
+		teacher.Id = id
+
 
 		teachers = append(teachers, teacher)
 	}
@@ -114,8 +118,8 @@ func (s * TeacherService) UpdateTeacher(ctx context.Context, req * tb.UpdateTeac
 	id, err := primitive.ObjectIDFromHex(req.GetId())
 
 	if err != nil {
-		log.Printf("Invalid argiment: %v", err)
-		return nil, status.Errorf(codes.InvalidArgument, "Invalid argiment: %v", err )
+		log.Printf("Invalid argument: %v", err)
+		return nil, status.Errorf(codes.InvalidArgument, "Invalid argument: %v", err )
 	}
 
 	teacher := req.GetTeacher()
@@ -153,8 +157,8 @@ func (s * TeacherService) UpdateTeacher(ctx context.Context, req * tb.UpdateTeac
 func (s *TeacherService) DeleteTeacher(ctx context.Context, req *tb.DeleteTeacherRequest) (*tb.DeleteTeacherResponse, error) {
 	id, err := primitive.ObjectIDFromHex(req.GetId())
 	if err != nil {
-		log.Printf("Invalid argiment: %v", err)
-		return nil, status.Errorf(codes.InvalidArgument, "Invalid argiment: %v", err )
+		log.Printf("Invalid argument: %v", err)
+		return nil, status.Errorf(codes.InvalidArgument, "Invalid argument: %v", err )
 	}
 
 	_, err = s.collection.DeleteOne(ctx, bson.M{"_id": id})
