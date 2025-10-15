@@ -27,7 +27,7 @@ message LoginRequest {
 }
 
 message LoginResponse {
-    bool status = 1;
+    string status = 1;
     string token = 2;
 }
 

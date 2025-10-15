@@ -10,12 +10,17 @@ import (
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
+	"github.com/joho/godotenv"
 )
 
 
 
 
 func main() {
+	errEnv := godotenv.Load()
+	if errEnv != nil {
+		log.Fatalf("Error occured while loading .env file")
+	}
 
 	mongoClient := db.ConnectToMongoDB("mongodb://localhost:27017")
 

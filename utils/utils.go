@@ -1,19 +1,16 @@
 package utils
 
 import (
-	// "fmt"
-	// "log"
-	// "os"
-	// "runtime"
-	// "strings"
-	// "time"
-	// "reflect"
-	// "strconv"
+	"fmt"
+	"log"
+	"math/rand"
+	"os"
+	"strings"
+	"time"
 
-	// "math/rand"
+	"github.com/joho/godotenv"
 
-	// "github.com/golang-jwt/jwt/v5"
-	// "github.com/joho/godotenv"
+	"github.com/golang-jwt/jwt/v5"
 	"golang.org/x/crypto/bcrypt"
 )
 
@@ -30,69 +27,69 @@ func ComparePasswordHash(password, hash string) bool {
 	return err == nil
 }
 
-// func getDotEnvVar(key string) ([]byte) {
-// 	err := godotenv.Load()
-// 	if err != nil {
-// 		log.Fatalf("Error occured while loading .env file")
-// 	}
+func getDotEnvVar(key string) ([]byte) {
+	err := godotenv.Load()
+	if err != nil {
+		log.Fatalf("Error occured while loading .env file")
+	}
 
-// 	token := []byte(os.Getenv(key))
+	token := []byte(os.Getenv(key))
 
-// 	return token
-// }
+	return token
+}
 
-// func GenerateToken(id, username string) (string) {
-// 	expirationTime := time.Now().Add(5 * time.Minute)
-// 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
-// 	"id": id,
-// 	"username": username,
-// 	"expirationTime": expirationTime,
-// })
-// 	secret := getDotEnvVar("SECRET")
+func GenerateToken(id, username string) (string) {
+	expirationTime := time.Now().Add(5 * time.Minute)
+	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
+	"id": id,
+	"username": username,
+	"expirationTime": expirationTime,
+})
+	secret := getDotEnvVar("SECRET")
 
-// 	tokenString, err := token.SignedString(secret)
+	tokenString, err := token.SignedString(secret)
 
-// 	if err != nil {
-// 		log.Fatalf("Error occured while generating token", err)
-// 	}
+	if err != nil {
+		log.Fatalf("Error occured while generating token: %v", err)
+	}
 
-// 	return tokenString
+	return tokenString
 
 
-// }
+}
 
-// func VerifyToken(tokenString string) (*jwt.Token, error) {
-// 	secret := getDotEnvVar("SECRET")
+func VerifyToken(tokenString string) (*jwt.Token, error) {
+	secret := getDotEnvVar("SECRET")
 
-// 	token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) {
-// 		return secret, nil
-// 	})
+	token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) {
+		return secret, nil
+	})
 
-// 	if err != nil {
-// 		return nil, err
-// 	}
+	if err != nil {
+		return nil, err
+	}
 
-// 	// Check if the token is valid
-// 	if !token.Valid {
-// 		return nil, fmt.Errorf("invalid token")
-// 	}
+	// Check if the token is valid
+	if !token.Valid {
+		return nil, fmt.Errorf("invalid token")
+	}
 
-// 	// Return the verified token
-// 	return token, nil
-// }
+	// Return the verified token
+	return token, nil
+}
 
-// func GenerateRandomString(length int) string {
-// 	rand.Seed(time.Now().UnixNano())
+func GenerateRandomString(length int) string {
+	rand.Seed(time.Now().UnixNano())
 
-// 	var sb strings.Builder
+	var sb strings.Builder
 
-// 	sb.Grow(length)
+	sb.Grow(length)
 
-// 	for i := 0; i < length; i++ {
-// 		sb.WriteByte(charset[rand.Intn(len(charset))])
-// 	}
-// 	return sb.String()
-// } 
+	for i := 0; i < length; i++ {
+		sb.WriteByte(charset[rand.Intn(len(charset))])
+	}
+	return sb.String()
+} 
 
 // func GenereteStringForLog() (string) {
 // 	pc, file, line, ok := runtime.Caller(1)

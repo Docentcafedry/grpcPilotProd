@@ -76,7 +76,7 @@ func (x *LoginRequest) GetPassword() string {
 
 type LoginResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	Status        string                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"`
 	Token         string                 `protobuf:"bytes,2,opt,name=token,proto3" json:"token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -112,11 +112,11 @@ func (*LoginResponse) Descriptor() ([]byte, []int) {
 	return file_execs_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *LoginResponse) GetStatus() bool {
+func (x *LoginResponse) GetStatus() string {
 	if x != nil {
 		return x.Status
 	}
-	return false
+	return ""
 }
 
 func (x *LoginResponse) GetToken() string {
@@ -1083,7 +1083,7 @@ const file_execs_proto_rawDesc = "" +
 	"\x05email\x18\x01 \x01(\tR\x05email\x12\x1a\n" +
 	"\bpassword\x18\x02 \x01(\tR\bpassword\"=\n" +
 	"\rLoginResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\bR\x06status\x12\x14\n" +
+	"\x06status\x18\x01 \x01(\tR\x06status\x12\x14\n" +
 	"\x05token\x18\x02 \x01(\tR\x05token\"l\n" +
 	"\x15UpdatePasswordRequest\x12!\n" +
 	"\fnew_password\x18\x01 \x01(\tR\vnewPassword\x120\n" +

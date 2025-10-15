@@ -15,6 +15,20 @@ import (
 	"google.golang.org/grpc/status"
 )
 
+type Exec struct {
+	Id                        primitive.ObjectID     `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty" bson:"_id,omitempty"`
+	Name                      string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	LastName                  string                 `protobuf:"bytes,3,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
+	Username                  string                 `protobuf:"bytes,4,opt,name=username,proto3" json:"username,omitempty"`
+	Email                     string                 `protobuf:"bytes,5,opt,name=email,proto3" json:"email,omitempty"`
+	Password                  string                 `protobuf:"bytes,6,opt,name=password,proto3" json:"password,omitempty"`
+	PasswordChanged           string                 `protobuf:"bytes,7,opt,name=password_changed,json=passwordChanged,proto3" json:"password_changed,omitempty"`
+	CreatedAt                 string                 `protobuf:"bytes,8,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	ChangePasswordToken       string                 `protobuf:"bytes,9,opt,name=change_password_token,json=changePasswordToken,proto3" json:"change_password_token,omitempty"`
+	ChangePasswordTokenExpire string                 `protobuf:"bytes,10,opt,name=change_password_token_expire,json=changePasswordTokenExpire,proto3" json:"change_password_token_expire,omitempty"`
+	IsActive                  bool                   `protobuf:"varint,11,opt,name=is_active,json=isActive,proto3" json:"is_active,omitempty"`
+}
+
 type ExecsService struct {
 	eb.UnimplementedExecsServer
 	collection *mongo.Collection
@@ -196,4 +210,39 @@ func (s *ExecsService) DeleteExec(ctx context.Context, req *eb.DeleteExecRequest
 	log.Printf("Exec with id %s successfully deleted", req.GetId())
 
 	return &eb.DeleteExecResponse{Status: "success"}, nil
+}
+
+func (s *ExecsService) Login(ctx context.Context, req *eb.LoginRequest) (*eb.LoginResponse, error) {
+	email := req.GetEmail()
+	password := req.GetPassword()
+
+	var exec Exec
+
+	err := s.collection.FindOne(ctx, bson.M{"email":email}).Decode(&exec)
+	if err != nil {
+		if err == mongo.ErrNoDocuments {
+			log.Printf("Exec not found: %v", err)
+   			return nil, status.Errorf(codes.NotFound, "Exec not found")
+  		}
+		log.Printf("Error while extracting exec: %v", err)
+		return nil, status.Errorf(codes.Internal, "Error while extracting exec: %v", err)
+	}
+
+	log.Println(exec.Id)
+
+
+	validPassword := utils.ComparePasswordHash(password, exec.Password)
+
+	if !validPassword {
+		log.Println("Bad credentiials")
+		return nil, status.Error(codes.InvalidArgument, "Bad credentials")
+	}
+
+
+	token := utils.GenerateToken(exec.Id.Hex(), exec.Username)
+
+
+	return &eb.LoginResponse{Status: "success", Token: token}, nil
+
+
 }
