@@ -8,7 +8,6 @@ import (
 	"log"
 	"net"
 
-
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
 )
@@ -32,10 +31,14 @@ func main() {
 	studentsCollection := mongoClient.Database("db").Collection("students")
 	studentsService := services.NewStudentsService(studentsCollection)
 
+	execsCollection := mongoClient.Database("db").Collection("execs")
+	execsService := services.NewExecsService(execsCollection)
+
 	s := grpc.NewServer()
 
 	pb.RegisterTeachersServer(s, teachersService)
 	pb.RegisterStudentsServer(s, studentsService)
+	pb.RegisterExecsServer(s, execsService)
 
 
 	reflection.Register(s)

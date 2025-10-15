@@ -48,12 +48,20 @@ message ForgotPasswordResponse {
     bool status = 1;
 }
 
+message CreateExec {
+    string name = 2 [(validate.rules).string.min_len = 3];
+    string last_name = 3 [(validate.rules).string.min_len = 3];
+    string username = 4 [(validate.rules).string.min_len = 5];
+    string email = 5 [(validate.rules).string.email = true];
+    string password = 6 [(validate.rules).string.min_len = 5];
+}
+
 message Exec {
     string id = 1;
     string name = 2 [(validate.rules).string.min_len = 3];
     string last_name = 3 [(validate.rules).string.min_len = 3];
-    string username = 4;
-    string email = 5;
+    string username = 4 [(validate.rules).string.min_len = 5];
+    string email = 5 [(validate.rules).string.min_len = 3];
     string password = 6;
     string password_changed = 7;
     string created_at = 8;
@@ -76,7 +84,8 @@ message GetExecsRequest {
     string limit = 3;
 }
 message GetExecsResponse {
-    repeated ExecView execs = 1;
+    int64 count = 1;
+    repeated ExecView execs = 2;
 }
 
 message GetExecRequest {
@@ -93,16 +102,17 @@ message UpdateExecRequest {
 }
 
 message UpdateExecResponse {
-    bool status = 1;
+    string status = 1;
+    ExecView exec = 2;
 }
 
 message CreateExecRequest {
-    Exec exec = 1;
+    CreateExec exec = 1;
 }
 
 message CreateExecResponse {
-    bool status = 1;
-    Exec exec = 2;
+    string status = 1;
+    ExecView exec = 2;
 }
 
 message DeleteExecRequest {
@@ -110,6 +120,6 @@ message DeleteExecRequest {
 }
 
 message DeleteExecResponse {
-    bool status = 1;
+    string status = 1;
 }
 
