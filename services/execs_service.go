@@ -7,7 +7,9 @@ import (
 	"grpc-prod/utils"
 	"log"
 	"strconv"
+	"time"
 
+	"github.com/golang-jwt/jwt/v5"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
@@ -16,6 +18,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
+	// "github.com/golang-jwt/jwt/v5"
 )
 
 type Exec struct {
@@ -250,5 +253,47 @@ func (s *ExecsService) Login(ctx context.Context, req *eb.LoginRequest) (*eb.Log
 
 	return &eb.LoginResponse{Status: "success", Token: token}, nil
 
+
+}
+
+func (s *ExecsService) UpdatePassword(ctx context.Context, req *eb.UpdatePasswordRequest) (*eb.UpdatePasswordResponse, error) {
+
+	new_password := req.GetNewPassword()
+	confirmed_new_password := req.GetConfirmNewPassword()
+
+	if new_password != confirmed_new_password {
+		log.Println("Passwords don't mutch!")
+		return nil, status.Error(codes.InvalidArgument, "Passwords don't mutch!")
+	}
+
+	new_hashed_password, err := utils.HashPassword(new_password)
+
+	if err != nil {
+		log.Println("Error while hashing new password!")
+		return nil, status.Error(codes.Internal, "Error while hashing new password!")
+	}
+
+	jwt_context := ctx.Value("jwt_context").(jwt.MapClaims)
+	id := jwt_context["id"]
+
+	password_changed_time := time.Now()
+
+
+
+	update := bson.M{
+		"password": new_hashed_password,
+		"password_changed": password_changed_time,
+	}
+
+	filter := bson.M{
+		"_id": id,
+	}
+
+	s.collection.FindOneAndUpdate(ctx, filter, bson.M{"$set": update})
+
+	log.Printf("Successsfully updated password for userId: %s", id)
+
+
+	return &eb.UpdatePasswordResponse{Status: "success"}, nil
 
 }

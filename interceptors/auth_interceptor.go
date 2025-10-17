@@ -2,22 +2,23 @@ package interceptors
 
 import (
 	"context"
+	"grpc-prod/utils"
 	"log"
 	"strings"
-	"grpc-prod/utils"
 
+	"github.com/golang-jwt/jwt/v5"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 )
 
-func AuthInterceptor(ctx context.Context, req interface{}, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (interface{}, error) {
-	md, ok:= metadata.FromIncomingContext(ctx)
 
-	if info.FullMethod == "/main.Execs/Login" {
+func AuthInterceptor(ctx context.Context, req interface{}, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (interface{}, error) {
+	if info.FullMethod == "/main.Execs/Login" || info.FullMethod == "/main.Execs/CreateExec" {
 		return handler(ctx, req)
 	} 
+	md, ok:= metadata.FromIncomingContext(ctx)
 
 	if !ok {
 		log.Println("missing data from request")
@@ -32,14 +33,18 @@ func AuthInterceptor(ctx context.Context, req interface{}, info *grpc.UnaryServe
 	}
 
 
-	token := strings.Split(authHeader[0], " ")[1]
+	token := strings.TrimSuffix(authHeader[0], " ")
 
-	_, err := utils.VerifyToken(token)
+	verifiedToken, err := utils.VerifyToken(token)
 
 	if err != nil {
 		log.Printf("Bad credentials: %v", err)
 		return nil, status.Errorf(codes.Unauthenticated, "Bad credentials: %v", err)
 	}
+	claims := verifiedToken.Claims.(jwt.MapClaims)
 
-	return handler(ctx, req)
+
+	newCtx := context.WithValue(ctx, "jwt_context", claims)
+
+	return handler(newCtx, req)
 }

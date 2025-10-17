@@ -37,7 +37,7 @@ message UpdatePasswordRequest {
 }
 
 message UpdatePasswordResponse {
-    bool status = 1;
+    string status = 1;
 }
 
 message ForgotPasswordRequest  {

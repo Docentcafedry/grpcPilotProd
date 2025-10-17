@@ -180,7 +180,7 @@ func (x *UpdatePasswordRequest) GetConfirmNewPassword() string {
 
 type UpdatePasswordResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	Status        string                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -215,11 +215,11 @@ func (*UpdatePasswordResponse) Descriptor() ([]byte, []int) {
 	return file_execs_proto_rawDescGZIP(), []int{3}
 }
 
-func (x *UpdatePasswordResponse) GetStatus() bool {
+func (x *UpdatePasswordResponse) GetStatus() string {
 	if x != nil {
 		return x.Status
 	}
-	return false
+	return ""
 }
 
 type ForgotPasswordRequest struct {
@@ -1089,7 +1089,7 @@ const file_execs_proto_rawDesc = "" +
 	"\fnew_password\x18\x01 \x01(\tR\vnewPassword\x120\n" +
 	"\x14confirm_new_password\x18\x02 \x01(\tR\x12confirmNewPassword\"0\n" +
 	"\x16UpdatePasswordResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\bR\x06status\"-\n" +
+	"\x06status\x18\x01 \x01(\tR\x06status\"-\n" +
 	"\x15ForgotPasswordRequest\x12\x14\n" +
 	"\x05email\x18\x01 \x01(\tR\x05email\"0\n" +
 	"\x16ForgotPasswordResponse\x12\x16\n" +
