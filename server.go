@@ -5,6 +5,7 @@ import (
 	db "grpc-prod/db"
 	pb "grpc-prod/proto/gen"
 	"grpc-prod/services"
+	"grpc-prod/interceptors"
 	"log"
 	"net"
 
@@ -39,7 +40,7 @@ func main() {
 	execsCollection := mongoClient.Database("db").Collection("execs")
 	execsService := services.NewExecsService(execsCollection)
 
-	s := grpc.NewServer()
+	s := grpc.NewServer(grpc.UnaryInterceptor(interceptors.AuthInterceptor))
 
 	pb.RegisterTeachersServer(s, teachersService)
 	pb.RegisterStudentsServer(s, studentsService)

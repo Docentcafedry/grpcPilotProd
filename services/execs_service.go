@@ -243,7 +243,7 @@ func (s *ExecsService) Login(ctx context.Context, req *eb.LoginRequest) (*eb.Log
 
 	token := utils.GenerateToken(exec.Id.Hex(), exec.Username)
 
-	md := metadata.Pairs("Authentication", fmt.Sprintf("Bearer %s", token))
+	md := metadata.Pairs("Authorization", fmt.Sprintf("Bearer %s", token))
 
 	grpc.SetHeader(ctx, md)
 
