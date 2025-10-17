@@ -2,6 +2,7 @@ package services
 
 import (
 	"context"
+	"fmt"
 	eb "grpc-prod/proto/gen"
 	"grpc-prod/utils"
 	"log"
@@ -11,7 +12,9 @@ import (
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
+	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 )
 
@@ -228,7 +231,6 @@ func (s *ExecsService) Login(ctx context.Context, req *eb.LoginRequest) (*eb.Log
 		return nil, status.Errorf(codes.Internal, "Error while extracting exec: %v", err)
 	}
 
-	log.Println(exec.Id)
 
 
 	validPassword := utils.ComparePasswordHash(password, exec.Password)
@@ -240,6 +242,10 @@ func (s *ExecsService) Login(ctx context.Context, req *eb.LoginRequest) (*eb.Log
 
 
 	token := utils.GenerateToken(exec.Id.Hex(), exec.Username)
+
+	md := metadata.Pairs("Authentication", fmt.Sprintf("Bearer %s", token))
+
+	grpc.SetHeader(ctx, md)
 
 
 	return &eb.LoginResponse{Status: "success", Token: token}, nil
