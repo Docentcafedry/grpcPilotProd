@@ -580,6 +580,8 @@ func (m *ForgotPasswordResponse) validate(all bool) error {
 
 	// no validation rules for Status
 
+	// no validation rules for Token
+
 	if len(errors) > 0 {
 		return ForgotPasswordResponseMultiError(errors)
 	}

@@ -268,7 +268,8 @@ func (x *ForgotPasswordRequest) GetEmail() string {
 
 type ForgotPasswordResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	Status        string                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"`
+	Token         string                 `protobuf:"bytes,2,opt,name=token,proto3" json:"token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -303,11 +304,18 @@ func (*ForgotPasswordResponse) Descriptor() ([]byte, []int) {
 	return file_execs_proto_rawDescGZIP(), []int{5}
 }
 
-func (x *ForgotPasswordResponse) GetStatus() bool {
+func (x *ForgotPasswordResponse) GetStatus() string {
 	if x != nil {
 		return x.Status
 	}
-	return false
+	return ""
+}
+
+func (x *ForgotPasswordResponse) GetToken() string {
+	if x != nil {
+		return x.Token
+	}
+	return ""
 }
 
 type CreateExec struct {
@@ -1091,9 +1099,10 @@ const file_execs_proto_rawDesc = "" +
 	"\x16UpdatePasswordResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\tR\x06status\"-\n" +
 	"\x15ForgotPasswordRequest\x12\x14\n" +
-	"\x05email\x18\x01 \x01(\tR\x05email\"0\n" +
+	"\x05email\x18\x01 \x01(\tR\x05email\"F\n" +
 	"\x16ForgotPasswordResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\bR\x06status\"\xb8\x01\n" +
+	"\x06status\x18\x01 \x01(\tR\x06status\x12\x14\n" +
+	"\x05token\x18\x02 \x01(\tR\x05token\"\xb8\x01\n" +
 	"\n" +
 	"CreateExec\x12\x1b\n" +
 	"\x04name\x18\x02 \x01(\tB\a\xfaB\x04r\x02\x10\x03R\x04name\x12$\n" +

@@ -15,7 +15,7 @@ import (
 
 
 func AuthInterceptor(ctx context.Context, req interface{}, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (interface{}, error) {
-	if info.FullMethod == "/main.Execs/Login" || info.FullMethod == "/main.Execs/CreateExec" {
+	if info.FullMethod == "/main.Execs/Login" || info.FullMethod == "/main.Execs/CreateExec" || info.FullMethod == "/main.Execs/ForgotPassword" {
 		return handler(ctx, req)
 	} 
 	md, ok:= metadata.FromIncomingContext(ctx)

@@ -297,3 +297,45 @@ func (s *ExecsService) UpdatePassword(ctx context.Context, req *eb.UpdatePasswor
 	return &eb.UpdatePasswordResponse{Status: "success"}, nil
 
 }
+
+func (s *ExecsService) ForgotPassword(ctx context.Context, req *eb.ForgotPasswordRequest) (*eb.ForgotPasswordResponse, error) {
+
+	email := req.GetEmail()
+	
+	_, err := s.collection.FindOne(ctx, bson.M{"email":email}).Raw()
+	if err != nil {
+			log.Print("Exec not found")
+   			return nil, status.Errorf(codes.NotFound, "Exec not found")
+	}
+
+	reset_token := utils.GenerateRandomString(12)
+
+	expireTime := time.Now().Add(time.Minute * 60).Format("20060102150405")
+	hashedToken, err := utils.HashPassword(reset_token)
+
+	if err != nil {
+		log.Printf("Error while hashing reset token: %v", err)
+		return nil, status.Errorf(codes.Internal, "Error while hashing reset token: %v", err )
+	}
+
+
+	update := bson.M{
+		"change_password_token": hashedToken,
+		"hange_password_token_expire": expireTime,
+	}
+
+	filter := bson.M{
+		"email": email,
+	}
+
+	s.collection.FindOneAndUpdate(ctx, filter, bson.M{"$set": update})
+	log.Println("Successfully generate tok")
+
+
+	return &eb.ForgotPasswordResponse{Status: "success", Token: reset_token}, nil
+
+
+	
+
+
+}

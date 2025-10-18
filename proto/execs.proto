@@ -38,6 +38,7 @@ message UpdatePasswordRequest {
 
 message UpdatePasswordResponse {
     string status = 1;
+
 }
 
 message ForgotPasswordRequest  {
@@ -45,7 +46,8 @@ message ForgotPasswordRequest  {
 }
 
 message ForgotPasswordResponse {
-    bool status = 1;
+    string status = 1;
+    string token = 2;
 }
 
 message CreateExec {
