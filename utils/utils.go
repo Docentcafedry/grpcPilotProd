@@ -39,7 +39,7 @@ func getDotEnvVar(key string) ([]byte) {
 }
 
 func GenerateToken(id, username string) (string) {
-	expirationTime := time.Now().Add(5 * time.Minute)
+	expirationTime := time.Now().Add(5 * time.Minute).Format("2006-01-02 15:04:05")
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
 	"id": id,
 	"username": username,

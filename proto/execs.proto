@@ -17,6 +17,7 @@ service Execs {
     rpc DeleteExec(DeleteExecRequest) returns (DeleteExecResponse);
     rpc Login(LoginRequest) returns (LoginResponse);
     rpc UpdatePassword(UpdatePasswordRequest) returns (UpdatePasswordResponse);
+    rpc ForgotPasswordToken(ForgotPasswordTokenRequest) returns (ForgotPasswordTokenResponse);
     rpc ForgotPassword(ForgotPasswordRequest) returns (ForgotPasswordResponse);
 }
 
@@ -41,13 +42,24 @@ message UpdatePasswordResponse {
 
 }
 
+message ForgotPasswordTokenRequest  {
+    string email = 1;
+}
+
+message ForgotPasswordTokenResponse {
+    string status = 1;
+    string token = 2;
+    string message = 3;
+}
+
 message ForgotPasswordRequest  {
     string email = 1;
+    string token = 2;
+    string new_password = 3;
 }
 
 message ForgotPasswordResponse {
     string status = 1;
-    string token = 2;
 }
 
 message CreateExec {

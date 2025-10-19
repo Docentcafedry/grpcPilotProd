@@ -19,14 +19,15 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	Execs_GetExecs_FullMethodName       = "/main.Execs/GetExecs"
-	Execs_GetExec_FullMethodName        = "/main.Execs/GetExec"
-	Execs_UpdateExec_FullMethodName     = "/main.Execs/UpdateExec"
-	Execs_CreateExec_FullMethodName     = "/main.Execs/CreateExec"
-	Execs_DeleteExec_FullMethodName     = "/main.Execs/DeleteExec"
-	Execs_Login_FullMethodName          = "/main.Execs/Login"
-	Execs_UpdatePassword_FullMethodName = "/main.Execs/UpdatePassword"
-	Execs_ForgotPassword_FullMethodName = "/main.Execs/ForgotPassword"
+	Execs_GetExecs_FullMethodName            = "/main.Execs/GetExecs"
+	Execs_GetExec_FullMethodName             = "/main.Execs/GetExec"
+	Execs_UpdateExec_FullMethodName          = "/main.Execs/UpdateExec"
+	Execs_CreateExec_FullMethodName          = "/main.Execs/CreateExec"
+	Execs_DeleteExec_FullMethodName          = "/main.Execs/DeleteExec"
+	Execs_Login_FullMethodName               = "/main.Execs/Login"
+	Execs_UpdatePassword_FullMethodName      = "/main.Execs/UpdatePassword"
+	Execs_ForgotPasswordToken_FullMethodName = "/main.Execs/ForgotPasswordToken"
+	Execs_ForgotPassword_FullMethodName      = "/main.Execs/ForgotPassword"
 )
 
 // ExecsClient is the client API for Execs service.
@@ -40,6 +41,7 @@ type ExecsClient interface {
 	DeleteExec(ctx context.Context, in *DeleteExecRequest, opts ...grpc.CallOption) (*DeleteExecResponse, error)
 	Login(ctx context.Context, in *LoginRequest, opts ...grpc.CallOption) (*LoginResponse, error)
 	UpdatePassword(ctx context.Context, in *UpdatePasswordRequest, opts ...grpc.CallOption) (*UpdatePasswordResponse, error)
+	ForgotPasswordToken(ctx context.Context, in *ForgotPasswordTokenRequest, opts ...grpc.CallOption) (*ForgotPasswordTokenResponse, error)
 	ForgotPassword(ctx context.Context, in *ForgotPasswordRequest, opts ...grpc.CallOption) (*ForgotPasswordResponse, error)
 }
 
@@ -121,6 +123,16 @@ func (c *execsClient) UpdatePassword(ctx context.Context, in *UpdatePasswordRequ
 	return out, nil
 }
 
+func (c *execsClient) ForgotPasswordToken(ctx context.Context, in *ForgotPasswordTokenRequest, opts ...grpc.CallOption) (*ForgotPasswordTokenResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ForgotPasswordTokenResponse)
+	err := c.cc.Invoke(ctx, Execs_ForgotPasswordToken_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *execsClient) ForgotPassword(ctx context.Context, in *ForgotPasswordRequest, opts ...grpc.CallOption) (*ForgotPasswordResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ForgotPasswordResponse)
@@ -142,6 +154,7 @@ type ExecsServer interface {
 	DeleteExec(context.Context, *DeleteExecRequest) (*DeleteExecResponse, error)
 	Login(context.Context, *LoginRequest) (*LoginResponse, error)
 	UpdatePassword(context.Context, *UpdatePasswordRequest) (*UpdatePasswordResponse, error)
+	ForgotPasswordToken(context.Context, *ForgotPasswordTokenRequest) (*ForgotPasswordTokenResponse, error)
 	ForgotPassword(context.Context, *ForgotPasswordRequest) (*ForgotPasswordResponse, error)
 	mustEmbedUnimplementedExecsServer()
 }
@@ -173,6 +186,9 @@ func (UnimplementedExecsServer) Login(context.Context, *LoginRequest) (*LoginRes
 }
 func (UnimplementedExecsServer) UpdatePassword(context.Context, *UpdatePasswordRequest) (*UpdatePasswordResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdatePassword not implemented")
+}
+func (UnimplementedExecsServer) ForgotPasswordToken(context.Context, *ForgotPasswordTokenRequest) (*ForgotPasswordTokenResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ForgotPasswordToken not implemented")
 }
 func (UnimplementedExecsServer) ForgotPassword(context.Context, *ForgotPasswordRequest) (*ForgotPasswordResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ForgotPassword not implemented")
@@ -324,6 +340,24 @@ func _Execs_UpdatePassword_Handler(srv interface{}, ctx context.Context, dec fun
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Execs_ForgotPasswordToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ForgotPasswordTokenRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ExecsServer).ForgotPasswordToken(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Execs_ForgotPasswordToken_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ExecsServer).ForgotPasswordToken(ctx, req.(*ForgotPasswordTokenRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Execs_ForgotPassword_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ForgotPasswordRequest)
 	if err := dec(in); err != nil {
@@ -376,6 +410,10 @@ var Execs_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdatePassword",
 			Handler:    _Execs_UpdatePassword_Handler,
+		},
+		{
+			MethodName: "ForgotPasswordToken",
+			Handler:    _Execs_ForgotPasswordToken_Handler,
 		},
 		{
 			MethodName: "ForgotPassword",

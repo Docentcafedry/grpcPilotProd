@@ -6,6 +6,8 @@ import (
 	"log"
 	"strings"
 
+	"time"
+
 	"github.com/golang-jwt/jwt/v5"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
@@ -42,6 +44,23 @@ func AuthInterceptor(ctx context.Context, req interface{}, info *grpc.UnaryServe
 		return nil, status.Errorf(codes.Unauthenticated, "Bad credentials: %v", err)
 	}
 	claims := verifiedToken.Claims.(jwt.MapClaims)
+
+
+	expirationTokenTime := claims["expirationTime"].(string)
+
+
+	currentTime := time.Now()
+
+	parsedExpireTokenTime, err := time.Parse("2006-01-02 15:04:05", expirationTokenTime)
+	if err != nil {
+		log.Println("Error parsing time:", err)
+		return nil, status.Errorf(codes.Internal, "Error parsing time: %v", err)
+	}
+
+	if currentTime.After(parsedExpireTokenTime) {
+		log.Println("JWT token expiration time expired!")
+		return nil, status.Error(codes.InvalidArgument,"JWT token expiration time expired!" )
+	}
 
 
 	newCtx := context.WithValue(ctx, "jwt_context", claims)
