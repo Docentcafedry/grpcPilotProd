@@ -25,16 +25,16 @@ import (
 
 type Exec struct {
 	Id                        primitive.ObjectID     `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty" bson:"_id,omitempty"`
-	Name                      string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	LastName                  string                 `protobuf:"bytes,3,opt,name=last_name,proto3" json:"last_name,omitempty"`
-	Username                  string                 `protobuf:"bytes,4,opt,name=username,proto3" json:"username,omitempty"`
-	Email                     string                 `protobuf:"bytes,5,opt,name=email,proto3" json:"email,omitempty"`
-	Password                  string                 `protobuf:"bytes,6,opt,name=password,proto3" json:"password,omitempty"`
-	PasswordChanged           string                 `protobuf:"bytes,7,opt,name=password_changed,proto3" json:"password_changed,omitempty"`
-	CreatedAt                 string              `protobuf:"bytes,8,opt,name=created_at,proto3" json:"created_at,omitempty"`
-	ChangePasswordToken       string                 `protobuf:"bytes,9,opt,name=change_password_token,proto3" json:"change_password_token,omitempty"`
-	ChangePasswordTokenExpire string               `protobuf:"bytes,10,opt,name=change_password_token_expire,proto3" json:"change_password_token_expire,omitempty"`
-	IsActive                  bool                   `protobuf:"varint,11,opt,name=is_active,proto3" json:"is_active,omitempty"`
+	Name                      string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty" bson:"name"`
+	LastName                  string                 `protobuf:"bytes,3,opt,name=last_name,proto3" json:"last_name,omitempty" bson:"last_name"`
+	Username                  string                 `protobuf:"bytes,4,opt,name=username,proto3" json:"username,omitempty" bson:"username"`
+	Email                     string                 `protobuf:"bytes,5,opt,name=email,proto3" json:"email,omitempty" bson:"email"`
+	Password                  string                 `protobuf:"bytes,6,opt,name=password,proto3" json:"password,omitempty" bson:"password"`
+	PasswordChanged           string                 `protobuf:"bytes,7,opt,name=password_changed,proto3" json:"password_changed,omitempty" bson:"password_changed,omitempty"`
+	CreatedAt                 string              `protobuf:"bytes,8,opt,name=created_at,proto3" json:"created_at,omitempty" bson:"created_at,omitempty"`
+	ChangePasswordToken       string                 `protobuf:"bytes,9,opt,name=change_password_token,proto3" json:"change_password_token,omitempty" bson:"change_password_token,omitempty"`
+	ChangePasswordTokenExpire string               `protobuf:"bytes,10,opt,name=change_password_token_expire,proto3" json:"change_password_token_expire,omitempty" bson:"change_password_token_expire,omitempty"`
+	IsActive                  bool                   `protobuf:"varint,11,opt,name=is_active,proto3" json:"is_active,omitempty" bson:"is_active,omitempty"`
 }
 
 type ExecsService struct {
@@ -52,7 +52,7 @@ func (s *ExecsService) CreateExec(ctx context.Context, req *eb.CreateExecRequest
 
 	exec := req.GetExec()
 
-	var extendedExec eb.Exec
+	var extendedExec Exec
 
 	if err := exec.Validate(); err != nil {
 		log.Printf("Bad input: %v", err)
@@ -165,7 +165,7 @@ func (s * ExecsService) UpdateExec(ctx context.Context, req * eb.UpdateExecReque
 
 	update := bson.M{
 		"name": exec.GetName(),
-		"lastname": exec.GetLastName(),
+		"last_name": exec.GetLastName(),
 		"email": exec.GetEmail(),
 		"username": exec.GetUsername(),
 	}
@@ -285,7 +285,7 @@ func (s *ExecsService) UpdatePassword(ctx context.Context, req *eb.UpdatePasswor
 
 	update := bson.M{
 		"password": new_hashed_password,
-		"passwordchanged": password_changed_time,
+		"password_changed": password_changed_time,
 	}
 
 	filter := bson.M{
@@ -327,8 +327,8 @@ func (s *ExecsService) ForgotPasswordToken(ctx context.Context, req *eb.ForgotPa
 
 
 	update := bson.M{
-		"changepasswordtoken": hashedToken,
-		"changepasswordtokenexpire": expireTime,
+		"change_password_token": hashedToken,
+		"change_password_token_expire": expireTime,
 	}
 
 	filter := bson.M{
