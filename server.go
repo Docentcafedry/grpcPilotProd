@@ -3,15 +3,16 @@ package main
 import (
 	"context"
 	db "grpc-prod/db"
+	"grpc-prod/interceptors"
 	pb "grpc-prod/proto/gen"
 	"grpc-prod/services"
-	"grpc-prod/interceptors"
 	"log"
 	"net"
+	"time"
 
+	"github.com/joho/godotenv"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
-	"github.com/joho/godotenv"
 )
 
 
@@ -31,6 +32,12 @@ func main() {
 		log.Fatal("Error while creating listener", err)
 	}
 
+
+	limiterConfig := interceptors.RateLimiterConfig{Limit: 4, Window: time.Second * 10}
+
+	rateLimiter := interceptors.NewFixedWindowRateLimiter(limiterConfig)
+
+
 	teachersCollection := mongoClient.Database("db").Collection("teachers")
  	teachersService := services.NewTeacherService(teachersCollection)
 
@@ -40,7 +47,7 @@ func main() {
 	execsCollection := mongoClient.Database("db").Collection("execs")
 	execsService := services.NewExecsService(execsCollection)
 
-	s := grpc.NewServer(grpc.UnaryInterceptor(interceptors.AuthInterceptor))
+	s := grpc.NewServer(grpc.ChainUnaryInterceptor(interceptors.AuthInterceptor, interceptors.RateLimitInterceptor(rateLimiter)))
 
 	pb.RegisterTeachersServer(s, teachersService)
 	pb.RegisterStudentsServer(s, studentsService)
