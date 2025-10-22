@@ -2,7 +2,9 @@ package services
 
 import (
 	"context"
+	"grpc-prod/models"
 	tb "grpc-prod/proto/gen"
+	"grpc-prod/utils"
 	"log"
 	"strconv"
 
@@ -44,13 +46,13 @@ func (s *TeacherService) CreateTeacher(ctx context.Context, req *tb.CreateTeache
 	return &tb.CreateTeacherResponse{Status: "success", Teacher: &tb.Teacher{Id: tid, Name: teacher.Name, LastName: teacher.LastName}}, nil
 }
 
-func (s *TeacherService) GetTeacher (ctx context.Context, req *tb.GetTeacherRequest) (*tb.GetTeacherResponse, error) {
+func (s *TeacherService) GetTeacher(ctx context.Context, req *tb.GetTeacherRequest) (*tb.GetTeacherResponse, error) {
 	id, err := primitive.ObjectIDFromHex(req.GetId())
 	if err != nil {
 		log.Printf("Error while extracting id: %v", err)
 		return nil, status.Errorf(codes.InvalidArgument, "Error while extracting id: %v")
 	}
-	var teacher tb.Teacher
+	var teacher models.Teacher
 
 	err = s.collection.FindOne(ctx, bson.M{"_id":id}).Decode(&teacher)
 	if err != nil {
@@ -61,11 +63,11 @@ func (s *TeacherService) GetTeacher (ctx context.Context, req *tb.GetTeacherRequ
 		log.Printf("Error while extracting teacher: %v", err)
 		return nil, status.Errorf(codes.Internal, "Error while extracting teacher: %v", err)
 	}
-	teacher.Id = id.Hex()
+	pbTeacher := utils.ConvertModelToProtoBuffModel(teacher, &tb.Teacher{})
 
-	return &tb.GetTeacherResponse{Teacher: &teacher}, nil
+	return &tb.GetTeacherResponse{Teacher: pbTeacher}, nil
 }
-func (s *TeacherService) GetTeachers (ctx context.Context, req *tb.GetTeachersRequest) (*tb.GetTeachersResponse, error) {
+func (s *TeacherService) GetTeachers(ctx context.Context, req *tb.GetTeachersRequest) (*tb.GetTeachersResponse, error) {
 	order := req.GetOrder()
 	page, _ := strconv.Atoi(req.GetPage())
 	limit, _ := strconv.Atoi(req.GetLimit())
@@ -87,18 +89,16 @@ func (s *TeacherService) GetTeachers (ctx context.Context, req *tb.GetTeachersRe
 	}
 
 	for cursor.Next(ctx) {
-		var teacher *tb.Teacher
-		elements, _ := cursor.Current.Elements()
-		id := elements[0].Value().ObjectID().Hex()
+		var teacher models.Teacher
 		if err := cursor.Decode(&teacher); err != nil {
 			log.Printf("Error while trying to decode teacher: %v", err)
 			return nil, status.Errorf(codes.Internal,"Error while trying to decode student: %v", err )
 		}
 
-		teacher.Id = id
+		pbTeacher := utils.ConvertModelToProtoBuffModel(teacher, &tb.Teacher{})
 
 
-		teachers = append(teachers, teacher)
+		teachers = append(teachers, pbTeacher)
 	}
 
 	if err := cursor.Err(); err != nil {
@@ -135,14 +135,15 @@ func (s * TeacherService) UpdateTeacher(ctx context.Context, req * tb.UpdateTeac
 
 	result := s.collection.FindOneAndUpdate(ctx, filter, bson.M{"$set": update})
 
-	var updatedTeacher *tb.Teacher
+	var updatedTeacher models.Teacher
 
 
 	err = result.Decode(&updatedTeacher)
 
-	updatedTeacher.Id = req.Id
 	updatedTeacher.Name = teacher.GetName()
 	updatedTeacher.LastName = teacher.GetLastName()
+
+	pbUpdatedTeacher := utils.ConvertModelToProtoBuffModel(updatedTeacher, &tb.Teacher{})
 
 	log.Printf("Teacher with id %s successfully updated", id)
 
@@ -151,7 +152,7 @@ func (s * TeacherService) UpdateTeacher(ctx context.Context, req * tb.UpdateTeac
 		log.Printf("Error while decoding updated teacher: %v",err)
 		return nil, status.Errorf(codes.Internal, "Error while decoding updated teacher: %v",err )
 	}
-	return &tb.UpdateTeacherResponse{Status: "success", Teacher: updatedTeacher}, nil
+	return &tb.UpdateTeacherResponse{Status: "success", Teacher: pbUpdatedTeacher}, nil
 }
 
 func (s *TeacherService) DeleteTeacher(ctx context.Context, req *tb.DeleteTeacherRequest) (*tb.DeleteTeacherResponse, error) {

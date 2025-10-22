@@ -59,7 +59,7 @@ func AuthInterceptor(ctx context.Context, req interface{}, info *grpc.UnaryServe
 
 	if currentTime.After(parsedExpireTokenTime) {
 		log.Println("JWT token expiration time expired!")
-		return nil, status.Error(codes.InvalidArgument,"JWT token expiration time expired!" )
+		return nil, status.Error(codes.Unauthenticated,"JWT token expiration time expired!" )
 	}
 
 

@@ -2,9 +2,12 @@ package services
 
 import (
 	"context"
+	"grpc-prod/models"
+	sb "grpc-prod/proto/gen"
+	"grpc-prod/utils"
 	"log"
 	"strconv"
-	sb "grpc-prod/proto/gen"
+
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
@@ -26,6 +29,8 @@ func NewStudentsService(collection *mongo.Collection) *StudentsService {
 
 func (s *StudentsService) CreateStudent(ctx context.Context, req *sb.CreateStudentRequest) (*sb.CreateStudentResponse, error) {
 	student := req.GetStudent()
+	log.Println(student)
+	
 
 	if err := student.Validate(); err != nil {
 		log.Printf("Bad input: %v", err)
@@ -50,9 +55,11 @@ func (s *StudentsService) GetStudent(ctx context.Context, req *sb.GetStudentRequ
 		log.Printf("Error while extracting id: %v", err)
 		return nil, status.Errorf(codes.InvalidArgument, "Error while extracting id: %v")
 	}
-	var student *sb.Student
 
-	err = s.collection.FindOne(ctx, bson.M{"_id":id}).Decode(&student)
+	var modelStudent models.Student
+
+
+	err = s.collection.FindOne(ctx, bson.M{"_id":id}).Decode(&modelStudent)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
 			log.Printf("Student not found: %v", err)
@@ -61,9 +68,12 @@ func (s *StudentsService) GetStudent(ctx context.Context, req *sb.GetStudentRequ
 		log.Printf("Error while extracting student: %v", err)
 		return nil, status.Errorf(codes.Internal, "Error while extracting student: %v", err)
 	}
-	student.Id = id.Hex()
+	// student.Id = id.Hex()
 
-	return &sb.GetStudentResponse{Student: student}, nil
+	pbStudent := utils.ConvertModelToProtoBuffModel(modelStudent, &sb.Student{} )
+
+
+	return &sb.GetStudentResponse{Student: pbStudent}, nil
 }
 func (s *StudentsService) GetStudents(ctx context.Context, req *sb.GetStudentsRequest) (*sb.GetStudentsResponse, error) {
 	order := req.GetOrder()
@@ -87,18 +97,17 @@ func (s *StudentsService) GetStudents(ctx context.Context, req *sb.GetStudentsRe
 	}
 
 	for cursor.Next(ctx) {
-		var student *sb.Student
-		elements, _ := cursor.Current.Elements()
-		id := elements[0].Value().ObjectID().Hex()
+		var student models.Student
 
 		if err := cursor.Decode(&student); err != nil {
 			log.Printf("Error while trying to decode student: %v", err)
 			return nil, status.Errorf(codes.Internal,"Error while trying to decode student: %v", err )
 		}
 
-		student.Id = id
 
-		students = append(students, student)
+		pbStudent := utils.ConvertModelToProtoBuffModel(student, &sb.Student{})
+
+		students = append(students, pbStudent)
 	}
 
 	if err := cursor.Err(); err != nil {
@@ -135,7 +144,7 @@ func (s * StudentsService) UpdateStudent(ctx context.Context, req * sb.UpdateStu
 
 	result := s.collection.FindOneAndUpdate(ctx, filter, bson.M{"$set": update})
 
-	var updatedStudent *sb.Student
+	var updatedStudent models.Student
 
 
 	err = result.Decode(&updatedStudent)
@@ -147,12 +156,13 @@ func (s * StudentsService) UpdateStudent(ctx context.Context, req * sb.UpdateStu
 		return nil, status.Errorf(codes.Internal, "Error while decoding updated student: %v",err )
 	}
 
-	updatedStudent.Id = req.Id
 	updatedStudent.Name = student.GetName()
 	updatedStudent.LastName = student.GetLastName()
 
+	pbUpdatedStudent := utils.ConvertModelToProtoBuffModel(updatedStudent, &sb.Student{})
+
 	log.Printf("Student with id %s successfully updated", id)
-	return &sb.UpdateStudentResponse{Status: "success", Student: updatedStudent}, nil
+	return &sb.UpdateStudentResponse{Status: "success", Student: pbUpdatedStudent}, nil
 }
 
 func (s *StudentsService) DeleteStudent(ctx context.Context, req *sb.DeleteStudentRequest) (*sb.DeleteStudentResponse, error) {

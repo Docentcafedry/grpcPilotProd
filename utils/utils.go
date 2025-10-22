@@ -5,10 +5,14 @@ import (
 	"log"
 	"math/rand"
 	"os"
+	"reflect"
 	"strings"
 	"time"
 
 	"github.com/joho/godotenv"
+	"go.mongodb.org/mongo-driver/bson/primitive"
+	// "go.mongodb.org/mongo-driver/bson/primitive"
+	// "go.mongodb.org/mongo-driver/bson/primitive"
 
 	"github.com/golang-jwt/jwt/v5"
 	"golang.org/x/crypto/bcrypt"
@@ -90,6 +94,34 @@ func GenerateRandomString(length int) string {
 	}
 	return sb.String()
 } 
+
+func ConvertModelToProtoBuffModel[M any, PBM any] (model M, entity *PBM) (*PBM,) {
+	modelVal := reflect.ValueOf(model)
+	pbVal := reflect.ValueOf(entity).Elem()
+
+	for i := 0; i < modelVal.NumField(); i++ {
+		modelFieldValue := modelVal.Field(i)
+		modelFieldName := modelVal.Type().Field(i).Name
+
+		pbField := pbVal.FieldByName(modelFieldName)
+
+		if modelFieldValue.Type() == reflect.TypeOf(primitive.ObjectID{}) {
+			actualObjectID := reflect.ValueOf(modelFieldValue.Interface().(primitive.ObjectID).Hex()).String()
+			if pbField.IsValid() && pbField.CanSet() {
+
+
+				pbField.SetString(actualObjectID)
+			}
+    	} else {
+			 if pbField.IsValid() && pbField.CanSet() {
+
+				pbField.Set(modelFieldValue)
+			 }
+		}
+
+	}
+	return entity
+}
 
 // func GenereteStringForLog() (string) {
 // 	pc, file, line, ok := runtime.Caller(1)

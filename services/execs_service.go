@@ -3,12 +3,13 @@ package services
 import (
 	"context"
 	"fmt"
+	"grpc-prod/models"
 	eb "grpc-prod/proto/gen"
 	"grpc-prod/utils"
 	"log"
+	"os"
 	"strconv"
 	"time"
-	"os"
 
 	"github.com/golang-jwt/jwt/v5"
 	"go.mongodb.org/mongo-driver/bson"
@@ -79,7 +80,9 @@ func (s *ExecsService) CreateExec(ctx context.Context, req *eb.CreateExecRequest
 
 	log.Printf("Student with id %s successfully created", eid)
 
-	return &eb.CreateExecResponse{Status: "success", Exec: &eb.ExecView{Id: eid, Name: exec.Name, LastName: exec.LastName, Username: exec.Username, Email: exec.Email}}, nil
+	pbExec := utils.ConvertModelToProtoBuffModel(exec, &eb.ExecView{})
+
+	return &eb.CreateExecResponse{Status: "success", Exec: pbExec}, nil
 }
 
 func (s *ExecsService) GetExec(ctx context.Context, req *eb.GetExecRequest) (*eb.GetExecResponse, error) {
@@ -88,7 +91,7 @@ func (s *ExecsService) GetExec(ctx context.Context, req *eb.GetExecRequest) (*eb
 		log.Printf("Error while extracting id: %v", err)
 		return nil, status.Errorf(codes.InvalidArgument, "Error while extracting id: %v", err)
 	}
-	var exec *eb.ExecView
+	var exec models.ExecView
 
 	err = s.collection.FindOne(ctx, bson.M{"_id":id}).Decode(&exec)
 	if err != nil {
@@ -99,9 +102,9 @@ func (s *ExecsService) GetExec(ctx context.Context, req *eb.GetExecRequest) (*eb
 		log.Printf("Error while extracting exec: %v", err)
 		return nil, status.Errorf(codes.Internal, "Error while extracting exec: %v", err)
 	}
-	exec.Id = id.Hex()
+	pbExec := utils.ConvertModelToProtoBuffModel(exec, &eb.ExecView{})
 
-	return &eb.GetExecResponse{Exec: exec}, nil
+	return &eb.GetExecResponse{Exec: pbExec}, nil
 }
 
 func (s *ExecsService) GetExecs(ctx context.Context, req *eb.GetExecsRequest) (*eb.GetExecsResponse, error) {
@@ -126,18 +129,16 @@ func (s *ExecsService) GetExecs(ctx context.Context, req *eb.GetExecsRequest) (*
 	}
 
 	for cursor.Next(ctx) {
-		var exec *eb.ExecView
-		elements, _ := cursor.Current.Elements()
-		id := elements[0].Value().ObjectID().Hex()
+		var exec models.ExecView
 
 		if err := cursor.Decode(&exec); err != nil {
 			log.Printf("Error while trying to decode exec: %v", err)
 			return nil, status.Errorf(codes.Internal,"Error while trying to decode exec: %v", err )
 		}
 
-		exec.Id = id
+		pbExec := utils.ConvertModelToProtoBuffModel(exec, &eb.ExecView{})
 
-		execs = append(execs, exec)
+		execs = append(execs, pbExec)
 	}
 
 	if err := cursor.Err(); err != nil {
@@ -176,7 +177,7 @@ func (s * ExecsService) UpdateExec(ctx context.Context, req * eb.UpdateExecReque
 
 	result := s.collection.FindOneAndUpdate(ctx, filter, bson.M{"$set": update})
 
-	var updatedExec *eb.Exec
+	var updatedExec models.ExecView
 
 
 	err = result.Decode(&updatedExec)
@@ -188,14 +189,15 @@ func (s * ExecsService) UpdateExec(ctx context.Context, req * eb.UpdateExecReque
 		return nil, status.Errorf(codes.Internal, "Error while decoding updated exec: %v",err )
 	}
 
-	updatedExec.Id = req.Id
 	updatedExec.Name = exec.GetName()
 	updatedExec.LastName = exec.GetLastName()
 	updatedExec.Email = exec.Email
 	updatedExec.Username = exec.Username
 
+	pbUpdatedExec := utils.ConvertModelToProtoBuffModel(updatedExec, &eb.ExecView{})
+
 	log.Printf("Exec with id %s successfully updated", req.GetId())
-	return &eb.UpdateExecResponse{Status: "success", Exec: &eb.ExecView{Id: updatedExec.Id, LastName: updatedExec.LastName, Name: updatedExec.Name, Username: updatedExec.Username, Email: updatedExec.Email}}, nil
+	return &eb.UpdateExecResponse{Status: "success", Exec: pbUpdatedExec}, nil
 }
 
 func (s *ExecsService) DeleteExec(ctx context.Context, req *eb.DeleteExecRequest) (*eb.DeleteExecResponse, error) {
