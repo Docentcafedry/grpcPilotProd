@@ -250,13 +250,14 @@ func (s *ExecsService) Login(ctx context.Context, req *eb.LoginRequest) (*eb.Log
 
 
 	token := utils.GenerateToken(exec.Id.Hex(), exec.Username)
+	refreshToken := utils.GenerateRefreshToken(exec.Id.Hex(), exec.Username)
 
 	md := metadata.Pairs("Authorization", fmt.Sprintf("Bearer %s", token))
 
 	grpc.SetHeader(ctx, md)
 
 
-	return &eb.LoginResponse{Status: "success", Token: token}, nil
+	return &eb.LoginResponse{Status: "success", Token: token, RefreshToken: refreshToken}, nil
 
 
 }
@@ -452,20 +453,47 @@ func (s *ExecsService) ForgotPassword(ctx context.Context, req *eb.ForgotPasswor
 
 	return &eb.ForgotPasswordResponse{Status: "success"}, nil
 
+}
+
+func (s *ExecsService) RefreshToken(ctx context.Context, req *eb.RefreshTokenRequest) (*eb.ResfreshTokenResponse, error) {
+	refresh_token := req.GetRefreshToken()
 
 
+	verifiedToken, err := utils.VerifyRefreshToken(refresh_token)
+
+	if err != nil {
+		log.Printf("Error verifying token: %v", err)
+		return nil, status.Errorf(codes.Unauthenticated, "Error verifying token: %v", err)
+	}
+
+	claims := verifiedToken.Claims.(jwt.MapClaims)
 
 
+	expirationTokenTime := claims["expirationTime"].(string)
 
 
+	currentTime := time.Now()
 
+	parsedExpireTokenTime, err := time.Parse("2006-01-02 15:04:05", expirationTokenTime)
 
+	if err != nil {
+		log.Println("Error parsing time:", err)
+		return nil, status.Errorf(codes.Internal, "Error parsing time: %v", err)
+	}
 
+	if currentTime.After(parsedExpireTokenTime) {
+		log.Println("JWT token expiration time expired!")
+		return nil, status.Error(codes.Unauthenticated,"JWT token expiration time expired!" )
+	}
 
-	
+	id := claims["id"].(string)
+	username := claims["username"].(string)
 
+	token := utils.GenerateToken(id, username)
 
+	md := metadata.Pairs("Authorization", fmt.Sprintf("Bearer %s", token ))
 
+	grpc.SetHeader(ctx, md)
 
-
+	return &eb.ResfreshTokenResponse{Token: token}, nil
 }

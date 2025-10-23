@@ -62,8 +62,51 @@ func GenerateToken(id, username string) (string) {
 
 }
 
+
+func GenerateRefreshToken(id, username string) (string) {
+	expirationTime := time.Now().Add(30 * time.Minute).Format("2006-01-02 15:04:05")
+	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
+	"id": id,
+	"username": username,
+	"expirationTime": expirationTime,
+})
+	secret := getDotEnvVar("REFRESH_SECRET")
+
+	tokenString, err := token.SignedString(secret)
+
+	if err != nil {
+		log.Fatalf("Error occured while generating token: %v", err)
+	}
+
+	return tokenString
+
+
+}
+
+
 func VerifyToken(tokenString string) (*jwt.Token, error) {
 	secret := getDotEnvVar("SECRET")
+
+	token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) {
+		return secret, nil
+	})
+
+	if err != nil {
+		return nil, err
+	}
+
+	// Check if the token is valid
+	if !token.Valid {
+		return nil, fmt.Errorf("invalid token")
+	}
+
+	// Return the verified token
+	return token, nil
+}
+
+
+func VerifyRefreshToken(tokenString string) (*jwt.Token, error) {
+	secret := getDotEnvVar("REFRESH_SECRET")
 
 	token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) {
 		return secret, nil

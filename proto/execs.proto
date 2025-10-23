@@ -19,6 +19,16 @@ service Execs {
     rpc UpdatePassword(UpdatePasswordRequest) returns (UpdatePasswordResponse);
     rpc ForgotPasswordToken(ForgotPasswordTokenRequest) returns (ForgotPasswordTokenResponse);
     rpc ForgotPassword(ForgotPasswordRequest) returns (ForgotPasswordResponse);
+    rpc RefreshToken(RefreshTokenRequest) returns (ResfreshTokenResponse);
+}
+
+
+message RefreshTokenRequest {
+    string refresh_token = 1;
+}
+
+message ResfreshTokenResponse {
+    string token = 1;
 }
 
 
@@ -30,6 +40,7 @@ message LoginRequest {
 message LoginResponse {
     string status = 1;
     string token = 2;
+    string refresh_token = 3;
 }
 
 message UpdatePasswordRequest {

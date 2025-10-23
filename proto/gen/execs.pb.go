@@ -22,6 +22,94 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type RefreshTokenRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RefreshToken  string                 `protobuf:"bytes,1,opt,name=refresh_token,json=refreshToken,proto3" json:"refresh_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RefreshTokenRequest) Reset() {
+	*x = RefreshTokenRequest{}
+	mi := &file_execs_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RefreshTokenRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RefreshTokenRequest) ProtoMessage() {}
+
+func (x *RefreshTokenRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_execs_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RefreshTokenRequest.ProtoReflect.Descriptor instead.
+func (*RefreshTokenRequest) Descriptor() ([]byte, []int) {
+	return file_execs_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *RefreshTokenRequest) GetRefreshToken() string {
+	if x != nil {
+		return x.RefreshToken
+	}
+	return ""
+}
+
+type ResfreshTokenResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Token         string                 `protobuf:"bytes,1,opt,name=token,proto3" json:"token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResfreshTokenResponse) Reset() {
+	*x = ResfreshTokenResponse{}
+	mi := &file_execs_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResfreshTokenResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResfreshTokenResponse) ProtoMessage() {}
+
+func (x *ResfreshTokenResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_execs_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResfreshTokenResponse.ProtoReflect.Descriptor instead.
+func (*ResfreshTokenResponse) Descriptor() ([]byte, []int) {
+	return file_execs_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *ResfreshTokenResponse) GetToken() string {
+	if x != nil {
+		return x.Token
+	}
+	return ""
+}
+
 type LoginRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Email         string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
@@ -32,7 +120,7 @@ type LoginRequest struct {
 
 func (x *LoginRequest) Reset() {
 	*x = LoginRequest{}
-	mi := &file_execs_proto_msgTypes[0]
+	mi := &file_execs_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -44,7 +132,7 @@ func (x *LoginRequest) String() string {
 func (*LoginRequest) ProtoMessage() {}
 
 func (x *LoginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_execs_proto_msgTypes[0]
+	mi := &file_execs_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -57,7 +145,7 @@ func (x *LoginRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoginRequest.ProtoReflect.Descriptor instead.
 func (*LoginRequest) Descriptor() ([]byte, []int) {
-	return file_execs_proto_rawDescGZIP(), []int{0}
+	return file_execs_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *LoginRequest) GetEmail() string {
@@ -78,13 +166,14 @@ type LoginResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Status        string                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"`
 	Token         string                 `protobuf:"bytes,2,opt,name=token,proto3" json:"token,omitempty"`
+	RefreshToken  string                 `protobuf:"bytes,3,opt,name=refresh_token,json=refreshToken,proto3" json:"refresh_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *LoginResponse) Reset() {
 	*x = LoginResponse{}
-	mi := &file_execs_proto_msgTypes[1]
+	mi := &file_execs_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -96,7 +185,7 @@ func (x *LoginResponse) String() string {
 func (*LoginResponse) ProtoMessage() {}
 
 func (x *LoginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_execs_proto_msgTypes[1]
+	mi := &file_execs_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -109,7 +198,7 @@ func (x *LoginResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoginResponse.ProtoReflect.Descriptor instead.
 func (*LoginResponse) Descriptor() ([]byte, []int) {
-	return file_execs_proto_rawDescGZIP(), []int{1}
+	return file_execs_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *LoginResponse) GetStatus() string {
@@ -126,6 +215,13 @@ func (x *LoginResponse) GetToken() string {
 	return ""
 }
 
+func (x *LoginResponse) GetRefreshToken() string {
+	if x != nil {
+		return x.RefreshToken
+	}
+	return ""
+}
+
 type UpdatePasswordRequest struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	NewPassword        string                 `protobuf:"bytes,1,opt,name=new_password,json=newPassword,proto3" json:"new_password,omitempty"`
@@ -136,7 +232,7 @@ type UpdatePasswordRequest struct {
 
 func (x *UpdatePasswordRequest) Reset() {
 	*x = UpdatePasswordRequest{}
-	mi := &file_execs_proto_msgTypes[2]
+	mi := &file_execs_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -148,7 +244,7 @@ func (x *UpdatePasswordRequest) String() string {
 func (*UpdatePasswordRequest) ProtoMessage() {}
 
 func (x *UpdatePasswordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_execs_proto_msgTypes[2]
+	mi := &file_execs_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -161,7 +257,7 @@ func (x *UpdatePasswordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePasswordRequest.ProtoReflect.Descriptor instead.
 func (*UpdatePasswordRequest) Descriptor() ([]byte, []int) {
-	return file_execs_proto_rawDescGZIP(), []int{2}
+	return file_execs_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *UpdatePasswordRequest) GetNewPassword() string {
@@ -187,7 +283,7 @@ type UpdatePasswordResponse struct {
 
 func (x *UpdatePasswordResponse) Reset() {
 	*x = UpdatePasswordResponse{}
-	mi := &file_execs_proto_msgTypes[3]
+	mi := &file_execs_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -199,7 +295,7 @@ func (x *UpdatePasswordResponse) String() string {
 func (*UpdatePasswordResponse) ProtoMessage() {}
 
 func (x *UpdatePasswordResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_execs_proto_msgTypes[3]
+	mi := &file_execs_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -212,7 +308,7 @@ func (x *UpdatePasswordResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePasswordResponse.ProtoReflect.Descriptor instead.
 func (*UpdatePasswordResponse) Descriptor() ([]byte, []int) {
-	return file_execs_proto_rawDescGZIP(), []int{3}
+	return file_execs_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *UpdatePasswordResponse) GetStatus() string {
@@ -231,7 +327,7 @@ type ForgotPasswordTokenRequest struct {
 
 func (x *ForgotPasswordTokenRequest) Reset() {
 	*x = ForgotPasswordTokenRequest{}
-	mi := &file_execs_proto_msgTypes[4]
+	mi := &file_execs_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -243,7 +339,7 @@ func (x *ForgotPasswordTokenRequest) String() string {
 func (*ForgotPasswordTokenRequest) ProtoMessage() {}
 
 func (x *ForgotPasswordTokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_execs_proto_msgTypes[4]
+	mi := &file_execs_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -256,7 +352,7 @@ func (x *ForgotPasswordTokenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ForgotPasswordTokenRequest.ProtoReflect.Descriptor instead.
 func (*ForgotPasswordTokenRequest) Descriptor() ([]byte, []int) {
-	return file_execs_proto_rawDescGZIP(), []int{4}
+	return file_execs_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ForgotPasswordTokenRequest) GetEmail() string {
@@ -277,7 +373,7 @@ type ForgotPasswordTokenResponse struct {
 
 func (x *ForgotPasswordTokenResponse) Reset() {
 	*x = ForgotPasswordTokenResponse{}
-	mi := &file_execs_proto_msgTypes[5]
+	mi := &file_execs_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -289,7 +385,7 @@ func (x *ForgotPasswordTokenResponse) String() string {
 func (*ForgotPasswordTokenResponse) ProtoMessage() {}
 
 func (x *ForgotPasswordTokenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_execs_proto_msgTypes[5]
+	mi := &file_execs_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -302,7 +398,7 @@ func (x *ForgotPasswordTokenResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ForgotPasswordTokenResponse.ProtoReflect.Descriptor instead.
 func (*ForgotPasswordTokenResponse) Descriptor() ([]byte, []int) {
-	return file_execs_proto_rawDescGZIP(), []int{5}
+	return file_execs_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ForgotPasswordTokenResponse) GetStatus() string {
@@ -337,7 +433,7 @@ type ForgotPasswordRequest struct {
 
 func (x *ForgotPasswordRequest) Reset() {
 	*x = ForgotPasswordRequest{}
-	mi := &file_execs_proto_msgTypes[6]
+	mi := &file_execs_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -349,7 +445,7 @@ func (x *ForgotPasswordRequest) String() string {
 func (*ForgotPasswordRequest) ProtoMessage() {}
 
 func (x *ForgotPasswordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_execs_proto_msgTypes[6]
+	mi := &file_execs_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -362,7 +458,7 @@ func (x *ForgotPasswordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ForgotPasswordRequest.ProtoReflect.Descriptor instead.
 func (*ForgotPasswordRequest) Descriptor() ([]byte, []int) {
-	return file_execs_proto_rawDescGZIP(), []int{6}
+	return file_execs_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ForgotPasswordRequest) GetEmail() string {
@@ -395,7 +491,7 @@ type ForgotPasswordResponse struct {
 
 func (x *ForgotPasswordResponse) Reset() {
 	*x = ForgotPasswordResponse{}
-	mi := &file_execs_proto_msgTypes[7]
+	mi := &file_execs_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -407,7 +503,7 @@ func (x *ForgotPasswordResponse) String() string {
 func (*ForgotPasswordResponse) ProtoMessage() {}
 
 func (x *ForgotPasswordResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_execs_proto_msgTypes[7]
+	mi := &file_execs_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -420,7 +516,7 @@ func (x *ForgotPasswordResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ForgotPasswordResponse.ProtoReflect.Descriptor instead.
 func (*ForgotPasswordResponse) Descriptor() ([]byte, []int) {
-	return file_execs_proto_rawDescGZIP(), []int{7}
+	return file_execs_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ForgotPasswordResponse) GetStatus() string {
@@ -443,7 +539,7 @@ type CreateExec struct {
 
 func (x *CreateExec) Reset() {
 	*x = CreateExec{}
-	mi := &file_execs_proto_msgTypes[8]
+	mi := &file_execs_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -455,7 +551,7 @@ func (x *CreateExec) String() string {
 func (*CreateExec) ProtoMessage() {}
 
 func (x *CreateExec) ProtoReflect() protoreflect.Message {
-	mi := &file_execs_proto_msgTypes[8]
+	mi := &file_execs_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -468,7 +564,7 @@ func (x *CreateExec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateExec.ProtoReflect.Descriptor instead.
 func (*CreateExec) Descriptor() ([]byte, []int) {
-	return file_execs_proto_rawDescGZIP(), []int{8}
+	return file_execs_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *CreateExec) GetName() string {
@@ -525,7 +621,7 @@ type Exec struct {
 
 func (x *Exec) Reset() {
 	*x = Exec{}
-	mi := &file_execs_proto_msgTypes[9]
+	mi := &file_execs_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -537,7 +633,7 @@ func (x *Exec) String() string {
 func (*Exec) ProtoMessage() {}
 
 func (x *Exec) ProtoReflect() protoreflect.Message {
-	mi := &file_execs_proto_msgTypes[9]
+	mi := &file_execs_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -550,7 +646,7 @@ func (x *Exec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Exec.ProtoReflect.Descriptor instead.
 func (*Exec) Descriptor() ([]byte, []int) {
-	return file_execs_proto_rawDescGZIP(), []int{9}
+	return file_execs_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *Exec) GetId() string {
@@ -643,7 +739,7 @@ type ExecView struct {
 
 func (x *ExecView) Reset() {
 	*x = ExecView{}
-	mi := &file_execs_proto_msgTypes[10]
+	mi := &file_execs_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -655,7 +751,7 @@ func (x *ExecView) String() string {
 func (*ExecView) ProtoMessage() {}
 
 func (x *ExecView) ProtoReflect() protoreflect.Message {
-	mi := &file_execs_proto_msgTypes[10]
+	mi := &file_execs_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -668,7 +764,7 @@ func (x *ExecView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecView.ProtoReflect.Descriptor instead.
 func (*ExecView) Descriptor() ([]byte, []int) {
-	return file_execs_proto_rawDescGZIP(), []int{10}
+	return file_execs_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ExecView) GetId() string {
@@ -717,7 +813,7 @@ type GetExecsRequest struct {
 
 func (x *GetExecsRequest) Reset() {
 	*x = GetExecsRequest{}
-	mi := &file_execs_proto_msgTypes[11]
+	mi := &file_execs_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -729,7 +825,7 @@ func (x *GetExecsRequest) String() string {
 func (*GetExecsRequest) ProtoMessage() {}
 
 func (x *GetExecsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_execs_proto_msgTypes[11]
+	mi := &file_execs_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -742,7 +838,7 @@ func (x *GetExecsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetExecsRequest.ProtoReflect.Descriptor instead.
 func (*GetExecsRequest) Descriptor() ([]byte, []int) {
-	return file_execs_proto_rawDescGZIP(), []int{11}
+	return file_execs_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *GetExecsRequest) GetOrder() Order {
@@ -776,7 +872,7 @@ type GetExecsResponse struct {
 
 func (x *GetExecsResponse) Reset() {
 	*x = GetExecsResponse{}
-	mi := &file_execs_proto_msgTypes[12]
+	mi := &file_execs_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -788,7 +884,7 @@ func (x *GetExecsResponse) String() string {
 func (*GetExecsResponse) ProtoMessage() {}
 
 func (x *GetExecsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_execs_proto_msgTypes[12]
+	mi := &file_execs_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -801,7 +897,7 @@ func (x *GetExecsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetExecsResponse.ProtoReflect.Descriptor instead.
 func (*GetExecsResponse) Descriptor() ([]byte, []int) {
-	return file_execs_proto_rawDescGZIP(), []int{12}
+	return file_execs_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *GetExecsResponse) GetCount() int64 {
@@ -827,7 +923,7 @@ type GetExecRequest struct {
 
 func (x *GetExecRequest) Reset() {
 	*x = GetExecRequest{}
-	mi := &file_execs_proto_msgTypes[13]
+	mi := &file_execs_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -839,7 +935,7 @@ func (x *GetExecRequest) String() string {
 func (*GetExecRequest) ProtoMessage() {}
 
 func (x *GetExecRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_execs_proto_msgTypes[13]
+	mi := &file_execs_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -852,7 +948,7 @@ func (x *GetExecRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetExecRequest.ProtoReflect.Descriptor instead.
 func (*GetExecRequest) Descriptor() ([]byte, []int) {
-	return file_execs_proto_rawDescGZIP(), []int{13}
+	return file_execs_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *GetExecRequest) GetId() string {
@@ -871,7 +967,7 @@ type GetExecResponse struct {
 
 func (x *GetExecResponse) Reset() {
 	*x = GetExecResponse{}
-	mi := &file_execs_proto_msgTypes[14]
+	mi := &file_execs_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -883,7 +979,7 @@ func (x *GetExecResponse) String() string {
 func (*GetExecResponse) ProtoMessage() {}
 
 func (x *GetExecResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_execs_proto_msgTypes[14]
+	mi := &file_execs_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -896,7 +992,7 @@ func (x *GetExecResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetExecResponse.ProtoReflect.Descriptor instead.
 func (*GetExecResponse) Descriptor() ([]byte, []int) {
-	return file_execs_proto_rawDescGZIP(), []int{14}
+	return file_execs_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *GetExecResponse) GetExec() *ExecView {
@@ -916,7 +1012,7 @@ type UpdateExecRequest struct {
 
 func (x *UpdateExecRequest) Reset() {
 	*x = UpdateExecRequest{}
-	mi := &file_execs_proto_msgTypes[15]
+	mi := &file_execs_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -928,7 +1024,7 @@ func (x *UpdateExecRequest) String() string {
 func (*UpdateExecRequest) ProtoMessage() {}
 
 func (x *UpdateExecRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_execs_proto_msgTypes[15]
+	mi := &file_execs_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -941,7 +1037,7 @@ func (x *UpdateExecRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateExecRequest.ProtoReflect.Descriptor instead.
 func (*UpdateExecRequest) Descriptor() ([]byte, []int) {
-	return file_execs_proto_rawDescGZIP(), []int{15}
+	return file_execs_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *UpdateExecRequest) GetId() string {
@@ -968,7 +1064,7 @@ type UpdateExecResponse struct {
 
 func (x *UpdateExecResponse) Reset() {
 	*x = UpdateExecResponse{}
-	mi := &file_execs_proto_msgTypes[16]
+	mi := &file_execs_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -980,7 +1076,7 @@ func (x *UpdateExecResponse) String() string {
 func (*UpdateExecResponse) ProtoMessage() {}
 
 func (x *UpdateExecResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_execs_proto_msgTypes[16]
+	mi := &file_execs_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -993,7 +1089,7 @@ func (x *UpdateExecResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateExecResponse.ProtoReflect.Descriptor instead.
 func (*UpdateExecResponse) Descriptor() ([]byte, []int) {
-	return file_execs_proto_rawDescGZIP(), []int{16}
+	return file_execs_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *UpdateExecResponse) GetStatus() string {
@@ -1019,7 +1115,7 @@ type CreateExecRequest struct {
 
 func (x *CreateExecRequest) Reset() {
 	*x = CreateExecRequest{}
-	mi := &file_execs_proto_msgTypes[17]
+	mi := &file_execs_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1031,7 +1127,7 @@ func (x *CreateExecRequest) String() string {
 func (*CreateExecRequest) ProtoMessage() {}
 
 func (x *CreateExecRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_execs_proto_msgTypes[17]
+	mi := &file_execs_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1044,7 +1140,7 @@ func (x *CreateExecRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateExecRequest.ProtoReflect.Descriptor instead.
 func (*CreateExecRequest) Descriptor() ([]byte, []int) {
-	return file_execs_proto_rawDescGZIP(), []int{17}
+	return file_execs_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *CreateExecRequest) GetExec() *CreateExec {
@@ -1064,7 +1160,7 @@ type CreateExecResponse struct {
 
 func (x *CreateExecResponse) Reset() {
 	*x = CreateExecResponse{}
-	mi := &file_execs_proto_msgTypes[18]
+	mi := &file_execs_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1076,7 +1172,7 @@ func (x *CreateExecResponse) String() string {
 func (*CreateExecResponse) ProtoMessage() {}
 
 func (x *CreateExecResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_execs_proto_msgTypes[18]
+	mi := &file_execs_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1089,7 +1185,7 @@ func (x *CreateExecResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateExecResponse.ProtoReflect.Descriptor instead.
 func (*CreateExecResponse) Descriptor() ([]byte, []int) {
-	return file_execs_proto_rawDescGZIP(), []int{18}
+	return file_execs_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *CreateExecResponse) GetStatus() string {
@@ -1115,7 +1211,7 @@ type DeleteExecRequest struct {
 
 func (x *DeleteExecRequest) Reset() {
 	*x = DeleteExecRequest{}
-	mi := &file_execs_proto_msgTypes[19]
+	mi := &file_execs_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1127,7 +1223,7 @@ func (x *DeleteExecRequest) String() string {
 func (*DeleteExecRequest) ProtoMessage() {}
 
 func (x *DeleteExecRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_execs_proto_msgTypes[19]
+	mi := &file_execs_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1140,7 +1236,7 @@ func (x *DeleteExecRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteExecRequest.ProtoReflect.Descriptor instead.
 func (*DeleteExecRequest) Descriptor() ([]byte, []int) {
-	return file_execs_proto_rawDescGZIP(), []int{19}
+	return file_execs_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *DeleteExecRequest) GetId() string {
@@ -1159,7 +1255,7 @@ type DeleteExecResponse struct {
 
 func (x *DeleteExecResponse) Reset() {
 	*x = DeleteExecResponse{}
-	mi := &file_execs_proto_msgTypes[20]
+	mi := &file_execs_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1171,7 +1267,7 @@ func (x *DeleteExecResponse) String() string {
 func (*DeleteExecResponse) ProtoMessage() {}
 
 func (x *DeleteExecResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_execs_proto_msgTypes[20]
+	mi := &file_execs_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1184,7 +1280,7 @@ func (x *DeleteExecResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteExecResponse.ProtoReflect.Descriptor instead.
 func (*DeleteExecResponse) Descriptor() ([]byte, []int) {
-	return file_execs_proto_rawDescGZIP(), []int{20}
+	return file_execs_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *DeleteExecResponse) GetStatus() string {
@@ -1198,13 +1294,18 @@ var File_execs_proto protoreflect.FileDescriptor
 
 const file_execs_proto_rawDesc = "" +
 	"\n" +
-	"\vexecs.proto\x12\x04main\x1a\x17validate/validate.proto\x1a\x0eteachers.proto\"@\n" +
+	"\vexecs.proto\x12\x04main\x1a\x17validate/validate.proto\x1a\x0eteachers.proto\":\n" +
+	"\x13RefreshTokenRequest\x12#\n" +
+	"\rrefresh_token\x18\x01 \x01(\tR\frefreshToken\"-\n" +
+	"\x15ResfreshTokenResponse\x12\x14\n" +
+	"\x05token\x18\x01 \x01(\tR\x05token\"@\n" +
 	"\fLoginRequest\x12\x14\n" +
 	"\x05email\x18\x01 \x01(\tR\x05email\x12\x1a\n" +
-	"\bpassword\x18\x02 \x01(\tR\bpassword\"=\n" +
+	"\bpassword\x18\x02 \x01(\tR\bpassword\"b\n" +
 	"\rLoginResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\tR\x06status\x12\x14\n" +
-	"\x05token\x18\x02 \x01(\tR\x05token\"l\n" +
+	"\x05token\x18\x02 \x01(\tR\x05token\x12#\n" +
+	"\rrefresh_token\x18\x03 \x01(\tR\frefreshToken\"l\n" +
 	"\x15UpdatePasswordRequest\x12!\n" +
 	"\fnew_password\x18\x01 \x01(\tR\vnewPassword\x120\n" +
 	"\x14confirm_new_password\x18\x02 \x01(\tR\x12confirmNewPassword\"0\n" +
@@ -1274,7 +1375,7 @@ const file_execs_proto_rawDesc = "" +
 	"\x11DeleteExecRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\",\n" +
 	"\x12DeleteExecResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\tR\x06status2\xe5\x04\n" +
+	"\x06status\x18\x01 \x01(\tR\x06status2\xad\x05\n" +
 	"\x05Execs\x129\n" +
 	"\bGetExecs\x12\x15.main.GetExecsRequest\x1a\x16.main.GetExecsResponse\x126\n" +
 	"\aGetExec\x12\x14.main.GetExecRequest\x1a\x15.main.GetExecResponse\x12?\n" +
@@ -1287,7 +1388,8 @@ const file_execs_proto_rawDesc = "" +
 	"\x05Login\x12\x12.main.LoginRequest\x1a\x13.main.LoginResponse\x12K\n" +
 	"\x0eUpdatePassword\x12\x1b.main.UpdatePasswordRequest\x1a\x1c.main.UpdatePasswordResponse\x12Z\n" +
 	"\x13ForgotPasswordToken\x12 .main.ForgotPasswordTokenRequest\x1a!.main.ForgotPasswordTokenResponse\x12K\n" +
-	"\x0eForgotPassword\x12\x1b.main.ForgotPasswordRequest\x1a\x1c.main.ForgotPasswordResponseB\x16Z\x14proto/gen;grpcmainpbb\x06proto3"
+	"\x0eForgotPassword\x12\x1b.main.ForgotPasswordRequest\x1a\x1c.main.ForgotPasswordResponse\x12F\n" +
+	"\fRefreshToken\x12\x19.main.RefreshTokenRequest\x1a\x1b.main.ResfreshTokenResponseB\x16Z\x14proto/gen;grpcmainpbb\x06proto3"
 
 var (
 	file_execs_proto_rawDescOnce sync.Once
@@ -1301,59 +1403,63 @@ func file_execs_proto_rawDescGZIP() []byte {
 	return file_execs_proto_rawDescData
 }
 
-var file_execs_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
+var file_execs_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
 var file_execs_proto_goTypes = []any{
-	(*LoginRequest)(nil),                // 0: main.LoginRequest
-	(*LoginResponse)(nil),               // 1: main.LoginResponse
-	(*UpdatePasswordRequest)(nil),       // 2: main.UpdatePasswordRequest
-	(*UpdatePasswordResponse)(nil),      // 3: main.UpdatePasswordResponse
-	(*ForgotPasswordTokenRequest)(nil),  // 4: main.ForgotPasswordTokenRequest
-	(*ForgotPasswordTokenResponse)(nil), // 5: main.ForgotPasswordTokenResponse
-	(*ForgotPasswordRequest)(nil),       // 6: main.ForgotPasswordRequest
-	(*ForgotPasswordResponse)(nil),      // 7: main.ForgotPasswordResponse
-	(*CreateExec)(nil),                  // 8: main.CreateExec
-	(*Exec)(nil),                        // 9: main.Exec
-	(*ExecView)(nil),                    // 10: main.ExecView
-	(*GetExecsRequest)(nil),             // 11: main.GetExecsRequest
-	(*GetExecsResponse)(nil),            // 12: main.GetExecsResponse
-	(*GetExecRequest)(nil),              // 13: main.GetExecRequest
-	(*GetExecResponse)(nil),             // 14: main.GetExecResponse
-	(*UpdateExecRequest)(nil),           // 15: main.UpdateExecRequest
-	(*UpdateExecResponse)(nil),          // 16: main.UpdateExecResponse
-	(*CreateExecRequest)(nil),           // 17: main.CreateExecRequest
-	(*CreateExecResponse)(nil),          // 18: main.CreateExecResponse
-	(*DeleteExecRequest)(nil),           // 19: main.DeleteExecRequest
-	(*DeleteExecResponse)(nil),          // 20: main.DeleteExecResponse
-	(Order)(0),                          // 21: main.Order
+	(*RefreshTokenRequest)(nil),         // 0: main.RefreshTokenRequest
+	(*ResfreshTokenResponse)(nil),       // 1: main.ResfreshTokenResponse
+	(*LoginRequest)(nil),                // 2: main.LoginRequest
+	(*LoginResponse)(nil),               // 3: main.LoginResponse
+	(*UpdatePasswordRequest)(nil),       // 4: main.UpdatePasswordRequest
+	(*UpdatePasswordResponse)(nil),      // 5: main.UpdatePasswordResponse
+	(*ForgotPasswordTokenRequest)(nil),  // 6: main.ForgotPasswordTokenRequest
+	(*ForgotPasswordTokenResponse)(nil), // 7: main.ForgotPasswordTokenResponse
+	(*ForgotPasswordRequest)(nil),       // 8: main.ForgotPasswordRequest
+	(*ForgotPasswordResponse)(nil),      // 9: main.ForgotPasswordResponse
+	(*CreateExec)(nil),                  // 10: main.CreateExec
+	(*Exec)(nil),                        // 11: main.Exec
+	(*ExecView)(nil),                    // 12: main.ExecView
+	(*GetExecsRequest)(nil),             // 13: main.GetExecsRequest
+	(*GetExecsResponse)(nil),            // 14: main.GetExecsResponse
+	(*GetExecRequest)(nil),              // 15: main.GetExecRequest
+	(*GetExecResponse)(nil),             // 16: main.GetExecResponse
+	(*UpdateExecRequest)(nil),           // 17: main.UpdateExecRequest
+	(*UpdateExecResponse)(nil),          // 18: main.UpdateExecResponse
+	(*CreateExecRequest)(nil),           // 19: main.CreateExecRequest
+	(*CreateExecResponse)(nil),          // 20: main.CreateExecResponse
+	(*DeleteExecRequest)(nil),           // 21: main.DeleteExecRequest
+	(*DeleteExecResponse)(nil),          // 22: main.DeleteExecResponse
+	(Order)(0),                          // 23: main.Order
 }
 var file_execs_proto_depIdxs = []int32{
-	21, // 0: main.GetExecsRequest.order:type_name -> main.Order
-	10, // 1: main.GetExecsResponse.execs:type_name -> main.ExecView
-	10, // 2: main.GetExecResponse.exec:type_name -> main.ExecView
-	10, // 3: main.UpdateExecRequest.exec:type_name -> main.ExecView
-	10, // 4: main.UpdateExecResponse.exec:type_name -> main.ExecView
-	8,  // 5: main.CreateExecRequest.exec:type_name -> main.CreateExec
-	10, // 6: main.CreateExecResponse.exec:type_name -> main.ExecView
-	11, // 7: main.Execs.GetExecs:input_type -> main.GetExecsRequest
-	13, // 8: main.Execs.GetExec:input_type -> main.GetExecRequest
-	15, // 9: main.Execs.UpdateExec:input_type -> main.UpdateExecRequest
-	17, // 10: main.Execs.CreateExec:input_type -> main.CreateExecRequest
-	19, // 11: main.Execs.DeleteExec:input_type -> main.DeleteExecRequest
-	0,  // 12: main.Execs.Login:input_type -> main.LoginRequest
-	2,  // 13: main.Execs.UpdatePassword:input_type -> main.UpdatePasswordRequest
-	4,  // 14: main.Execs.ForgotPasswordToken:input_type -> main.ForgotPasswordTokenRequest
-	6,  // 15: main.Execs.ForgotPassword:input_type -> main.ForgotPasswordRequest
-	12, // 16: main.Execs.GetExecs:output_type -> main.GetExecsResponse
-	14, // 17: main.Execs.GetExec:output_type -> main.GetExecResponse
-	16, // 18: main.Execs.UpdateExec:output_type -> main.UpdateExecResponse
-	18, // 19: main.Execs.CreateExec:output_type -> main.CreateExecResponse
-	20, // 20: main.Execs.DeleteExec:output_type -> main.DeleteExecResponse
-	1,  // 21: main.Execs.Login:output_type -> main.LoginResponse
-	3,  // 22: main.Execs.UpdatePassword:output_type -> main.UpdatePasswordResponse
-	5,  // 23: main.Execs.ForgotPasswordToken:output_type -> main.ForgotPasswordTokenResponse
-	7,  // 24: main.Execs.ForgotPassword:output_type -> main.ForgotPasswordResponse
-	16, // [16:25] is the sub-list for method output_type
-	7,  // [7:16] is the sub-list for method input_type
+	23, // 0: main.GetExecsRequest.order:type_name -> main.Order
+	12, // 1: main.GetExecsResponse.execs:type_name -> main.ExecView
+	12, // 2: main.GetExecResponse.exec:type_name -> main.ExecView
+	12, // 3: main.UpdateExecRequest.exec:type_name -> main.ExecView
+	12, // 4: main.UpdateExecResponse.exec:type_name -> main.ExecView
+	10, // 5: main.CreateExecRequest.exec:type_name -> main.CreateExec
+	12, // 6: main.CreateExecResponse.exec:type_name -> main.ExecView
+	13, // 7: main.Execs.GetExecs:input_type -> main.GetExecsRequest
+	15, // 8: main.Execs.GetExec:input_type -> main.GetExecRequest
+	17, // 9: main.Execs.UpdateExec:input_type -> main.UpdateExecRequest
+	19, // 10: main.Execs.CreateExec:input_type -> main.CreateExecRequest
+	21, // 11: main.Execs.DeleteExec:input_type -> main.DeleteExecRequest
+	2,  // 12: main.Execs.Login:input_type -> main.LoginRequest
+	4,  // 13: main.Execs.UpdatePassword:input_type -> main.UpdatePasswordRequest
+	6,  // 14: main.Execs.ForgotPasswordToken:input_type -> main.ForgotPasswordTokenRequest
+	8,  // 15: main.Execs.ForgotPassword:input_type -> main.ForgotPasswordRequest
+	0,  // 16: main.Execs.RefreshToken:input_type -> main.RefreshTokenRequest
+	14, // 17: main.Execs.GetExecs:output_type -> main.GetExecsResponse
+	16, // 18: main.Execs.GetExec:output_type -> main.GetExecResponse
+	18, // 19: main.Execs.UpdateExec:output_type -> main.UpdateExecResponse
+	20, // 20: main.Execs.CreateExec:output_type -> main.CreateExecResponse
+	22, // 21: main.Execs.DeleteExec:output_type -> main.DeleteExecResponse
+	3,  // 22: main.Execs.Login:output_type -> main.LoginResponse
+	5,  // 23: main.Execs.UpdatePassword:output_type -> main.UpdatePasswordResponse
+	7,  // 24: main.Execs.ForgotPasswordToken:output_type -> main.ForgotPasswordTokenResponse
+	9,  // 25: main.Execs.ForgotPassword:output_type -> main.ForgotPasswordResponse
+	1,  // 26: main.Execs.RefreshToken:output_type -> main.ResfreshTokenResponse
+	17, // [17:27] is the sub-list for method output_type
+	7,  // [7:17] is the sub-list for method input_type
 	7,  // [7:7] is the sub-list for extension type_name
 	7,  // [7:7] is the sub-list for extension extendee
 	0,  // [0:7] is the sub-list for field type_name
@@ -1371,7 +1477,7 @@ func file_execs_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_execs_proto_rawDesc), len(file_execs_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   21,
+			NumMessages:   23,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
