@@ -16,7 +16,7 @@ import (
 	"google.golang.org/grpc/status"
 )
 
-type ResponseStruct struct {
+type ResponseStructTeachers struct {
 		TotalCount int
 		Teachers []*tb.Teacher
 	}
@@ -50,7 +50,7 @@ func GetTeacher(collection *mongo.Collection, ctx context.Context, teacherId pri
 }
 
 
-func GetTeachers(collection *mongo.Collection, ctx context.Context, order tb.Order, limit int, page int) (*ResponseStruct, error) {
+func GetTeachers(collection *mongo.Collection, ctx context.Context, order tb.Order, limit int, page int) (*ResponseStructTeachers, error) {
 	var teachers []*tb.Teacher
 
 	opts := options.Find().SetSkip((int64(page) - 1) * int64(limit)).SetLimit(int64(limit)).SetSort(bson.D{{"name", order}})
@@ -85,7 +85,7 @@ func GetTeachers(collection *mongo.Collection, ctx context.Context, order tb.Ord
 	}
 
 
-	return &ResponseStruct{TotalCount: int(totalCount), Teachers: teachers}, nil
+	return &ResponseStructTeachers{TotalCount: int(totalCount), Teachers: teachers}, nil
 
 }
 
