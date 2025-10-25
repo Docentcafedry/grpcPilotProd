@@ -1,0 +1,134 @@
+package crud
+
+import (
+	"context"
+	"grpc-prod/models"
+	tb "grpc-prod/proto/gen"
+	"grpc-prod/utils"
+
+	"log"
+
+	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/bson/primitive"
+	"go.mongodb.org/mongo-driver/mongo"
+	"go.mongodb.org/mongo-driver/mongo/options"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+)
+
+type ResponseStruct struct {
+		TotalCount int
+		Teachers []*tb.Teacher
+	}
+
+func CreateTeacher(collection *mongo.Collection, ctx context.Context, teacher *tb.CreateTeacher) (*mongo.InsertOneResult, error) {
+	res, err := collection.InsertOne(ctx, teacher)
+	if err != nil {
+		log.Printf("Error occured while inserting teacher: %v", err)
+		return nil, status.Errorf(codes.Internal, "Error occured while inserting teacher: %v", err)
+	}
+
+	res.InsertedID = res.InsertedID.(primitive.ObjectID).Hex()
+
+	return res, nil
+}
+
+
+func GetTeacher(collection *mongo.Collection, ctx context.Context, teacherId primitive.ObjectID) (*models.Teacher, error) {
+	var teacher *models.Teacher
+
+	err := collection.FindOne(ctx, bson.M{"_id":teacherId}).Decode(&teacher)
+	if err != nil {
+		if err == mongo.ErrNoDocuments {
+			log.Printf("Teacher not found: %v", err)
+   			return nil, status.Errorf(codes.NotFound, "Task not found")
+  		}
+		log.Printf("Error while extracting teacher: %v", err)
+		return nil, status.Errorf(codes.Internal, "Error while extracting teacher: %v", err)
+	}
+	return teacher, nil
+}
+
+
+func GetTeachers(collection *mongo.Collection, ctx context.Context, order tb.Order, limit int, page int) (*ResponseStruct, error) {
+	var teachers []*tb.Teacher
+
+	opts := options.Find().SetSkip((int64(page) - 1) * int64(limit)).SetLimit(int64(limit)).SetSort(bson.D{{"name", order}})
+	cursor, err := collection.Find(ctx, bson.M{}, opts)
+
+	if err != nil {
+		log.Printf("Error while trying to get list teachers: %v", err)
+		return nil, status.Errorf(codes.Internal, "Error while trying to get list teachers: %v", err)
+	}
+
+	for cursor.Next(ctx) {
+		var teacher *models.Teacher
+		if err := cursor.Decode(&teacher); err != nil {
+			log.Printf("Error while trying to decode teacher: %v", err)
+			return nil, status.Errorf(codes.Internal,"Error while trying to decode student: %v", err )
+		}
+
+		pbTeacher := utils.ConvertModelToProtoBuffModel(teacher, &tb.Teacher{})
+
+
+		teachers = append(teachers, pbTeacher)
+	}
+
+	if err := cursor.Err(); err != nil {
+		log.Printf("Cursor error: %v", err)
+		return nil, status.Errorf(codes.Internal,"Cursor error: %v", err )
+	}
+	totalCount, err := collection.CountDocuments(ctx, bson.M{})
+	if err != nil {
+		log.Printf("Error while counting teachers: %v", err)
+		return nil, status.Errorf(codes.Internal, "Error while counting teachers: %v", err )
+	}
+
+
+	return &ResponseStruct{TotalCount: int(totalCount), Teachers: teachers}, nil
+
+}
+
+
+func UpdateTeacher(collection *mongo.Collection, ctx context.Context, teacher *tb.CreateTeacher, teacherId primitive.ObjectID) (*models.Teacher, error) {
+	update := bson.M{
+		"name": teacher.GetName(),
+		"last_name": teacher.GetLastName(),
+	}
+
+	filter := bson.M{
+		"_id": teacherId,
+	}
+
+	result := collection.FindOneAndUpdate(ctx, filter, bson.M{"$set": update})
+
+	var updatedTeacher *models.Teacher
+
+
+	err := result.Decode(&updatedTeacher)
+
+	if err != nil {
+		log.Printf("Error while decoding updated teacher: %v", err)
+		return nil, status.Errorf(codes.Internal, "Error while decoding updated teacher: %v", err)
+	}
+
+	updatedTeacher.Name = teacher.GetName()
+	updatedTeacher.LastName = teacher.GetLastName()
+
+	return updatedTeacher, nil
+}
+
+func DeleteTeacher(collection *mongo.Collection, ctx context.Context, teacherId primitive.ObjectID) (bool, error) {
+	_, err := collection.DeleteOne(ctx, bson.M{"_id": teacherId})
+	if err != nil {
+		if err == mongo.ErrNoDocuments {
+			log.Printf("Teacher not found: %v", err)
+			return false, status.Errorf(codes.NotFound, "Teacher not found: %v", err)
+		} else {
+			log.Printf("Error while deleting teacher: %v", err)
+			return false, status.Errorf(codes.Internal, "Error while deleting teacher: %v", err)
+		}
+	}
+
+	return true, nil
+}

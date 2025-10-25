@@ -2,16 +2,14 @@ package services
 
 import (
 	"context"
-	"grpc-prod/models"
 	tb "grpc-prod/proto/gen"
 	"grpc-prod/utils"
+	"grpc-prod/crud"
 	"log"
 	"strconv"
 
-	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
-	"go.mongodb.org/mongo-driver/mongo/options"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
@@ -33,37 +31,24 @@ func (s *TeacherService) CreateTeacher(ctx context.Context, req *tb.CreateTeache
 		log.Printf("Bad input: %v", err)
 		return nil, status.Errorf(codes.InvalidArgument, "Bad input: %v", err)
 	}
-	res, err := s.collection.InsertOne(ctx, teacher)
-	if err != nil {
-		log.Printf("Error occured while inserting teacher: %v", err)
-		return nil, err
-	}
+	res, _ := crud.CreateTeacher(s.collection, ctx, teacher)
 
-	tid := res.InsertedID.(primitive.ObjectID).Hex()
+	log.Printf("Teacher with id %s successfully created", res.InsertedID)
 
-	log.Printf("Teacher with id %s successfully created", tid)
-
-	return &tb.CreateTeacherResponse{Status: "success", Teacher: &tb.Teacher{Id: tid, Name: teacher.Name, LastName: teacher.LastName}}, nil
+	return &tb.CreateTeacherResponse{Status: "success", Teacher: &tb.Teacher{Id: res.InsertedID.(string), Name: teacher.Name, LastName: teacher.LastName}}, nil
 }
 
 func (s *TeacherService) GetTeacher(ctx context.Context, req *tb.GetTeacherRequest) (*tb.GetTeacherResponse, error) {
 	id, err := primitive.ObjectIDFromHex(req.GetId())
 	if err != nil {
 		log.Printf("Error while extracting id: %v", err)
-		return nil, status.Errorf(codes.InvalidArgument, "Error while extracting id: %v")
+		return nil, status.Errorf(codes.InvalidArgument, "Error while extracting id: %v", err)
 	}
-	var teacher models.Teacher
 
-	err = s.collection.FindOne(ctx, bson.M{"_id":id}).Decode(&teacher)
-	if err != nil {
-		if err == mongo.ErrNoDocuments {
-			log.Printf("Teacher not found: %v", err)
-   			return nil, status.Errorf(codes.NotFound, "Task not found")
-  		}
-		log.Printf("Error while extracting teacher: %v", err)
-		return nil, status.Errorf(codes.Internal, "Error while extracting teacher: %v", err)
-	}
+	teacher, _ := crud.GetTeacher(s.collection, ctx, id)
+
 	pbTeacher := utils.ConvertModelToProtoBuffModel(teacher, &tb.Teacher{})
+	log.Printf("Successfully extracted teacher with id: %s", teacher.Id)
 
 	return &tb.GetTeacherResponse{Teacher: pbTeacher}, nil
 }
@@ -78,40 +63,9 @@ func (s *TeacherService) GetTeachers(ctx context.Context, req *tb.GetTeachersReq
 		order = -1
 	}
 
-	var teachers []*tb.Teacher
+	teachersStruct, _ := crud.GetTeachers(s.collection, ctx, order, limit, page)
 
-	opts := options.Find().SetSkip((int64(page) - 1) * int64(limit)).SetLimit(int64(limit)).SetSort(bson.D{{"name", order}})
-	cursor, err := s.collection.Find(ctx, bson.M{}, opts)
-
-	if err != nil {
-		log.Printf("Error while trying to get list teachers: %v", err)
-		return nil, status.Errorf(codes.Internal, "Error while trying to get list teachers: %v", err)
-	}
-
-	for cursor.Next(ctx) {
-		var teacher models.Teacher
-		if err := cursor.Decode(&teacher); err != nil {
-			log.Printf("Error while trying to decode teacher: %v", err)
-			return nil, status.Errorf(codes.Internal,"Error while trying to decode student: %v", err )
-		}
-
-		pbTeacher := utils.ConvertModelToProtoBuffModel(teacher, &tb.Teacher{})
-
-
-		teachers = append(teachers, pbTeacher)
-	}
-
-	if err := cursor.Err(); err != nil {
-		log.Printf("Cursor error: %v", err)
-		return nil, status.Errorf(codes.Internal,"Cursor error: %v", err )
-	}
-	totalCount, err := s.collection.CountDocuments(ctx, bson.M{})
-	if err != nil {
-		log.Printf("Error while counting teachers: %v", err)
-		return nil, status.Errorf(codes.Internal, "Error while counting teachers: %v", err )
-	}
-
-	return &tb.GetTeachersResponse{Count: totalCount, Teachers: teachers}, nil
+	return &tb.GetTeachersResponse{Count: int64(teachersStruct.TotalCount), Teachers: teachersStruct.Teachers}, nil
 }
 
 func (s * TeacherService) UpdateTeacher(ctx context.Context, req * tb.UpdateTeacherRequest) (*tb.UpdateTeacherResponse, error) {
@@ -124,24 +78,7 @@ func (s * TeacherService) UpdateTeacher(ctx context.Context, req * tb.UpdateTeac
 
 	teacher := req.GetTeacher()
 
-	update := bson.M{
-		"name": teacher.GetName(),
-		"last_name": teacher.GetLastName(),
-	}
-
-	filter := bson.M{
-		"_id": id,
-	}
-
-	result := s.collection.FindOneAndUpdate(ctx, filter, bson.M{"$set": update})
-
-	var updatedTeacher models.Teacher
-
-
-	err = result.Decode(&updatedTeacher)
-
-	updatedTeacher.Name = teacher.GetName()
-	updatedTeacher.LastName = teacher.GetLastName()
+	updatedTeacher, _ := crud.UpdateTeacher(s.collection, ctx, teacher, id)
 
 	pbUpdatedTeacher := utils.ConvertModelToProtoBuffModel(updatedTeacher, &tb.Teacher{})
 
@@ -162,16 +99,7 @@ func (s *TeacherService) DeleteTeacher(ctx context.Context, req *tb.DeleteTeache
 		return nil, status.Errorf(codes.InvalidArgument, "Invalid argument: %v", err )
 	}
 
-	_, err = s.collection.DeleteOne(ctx, bson.M{"_id": id})
-	if err != nil {
-		if err == mongo.ErrNoDocuments {
-			log.Printf("Teacher not found: %v", err)
-			return nil, status.Errorf(codes.NotFound, "Teacher not found: %v", err)
-		} else {
-			log.Printf("Error while deleting teacher: %v", err)
-			return nil, status.Errorf(codes.Internal, "Error while deleting teacher: %v", err)
-		}
-	}
+	crud.DeleteTeacher(s.collection, ctx, id)
 
 	log.Printf("Teacher with id %s successfully deleted", id)
 

@@ -139,7 +139,7 @@ func GenerateRandomString(length int) string {
 } 
 
 func ConvertModelToProtoBuffModel[M any, PBM any] (model M, entity *PBM) (*PBM,) {
-	modelVal := reflect.ValueOf(model)
+	modelVal := reflect.ValueOf(model).Elem()
 	pbVal := reflect.ValueOf(entity).Elem()
 
 	for i := 0; i < modelVal.NumField(); i++ {
