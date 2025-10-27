@@ -20,6 +20,15 @@ service Execs {
     rpc ForgotPasswordToken(ForgotPasswordTokenRequest) returns (ForgotPasswordTokenResponse);
     rpc ForgotPassword(ForgotPasswordRequest) returns (ForgotPasswordResponse);
     rpc RefreshToken(RefreshTokenRequest) returns (ResfreshTokenResponse);
+    rpc LogOut(Empty) returns (LogOutResponse);
+}
+
+message LogOutResponse {
+    string status = 1;
+}
+
+message Empty {
+
 }
 
 

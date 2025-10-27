@@ -31,7 +31,10 @@ func (s *TeacherService) CreateTeacher(ctx context.Context, req *tb.CreateTeache
 		log.Printf("Bad input: %v", err)
 		return nil, status.Errorf(codes.InvalidArgument, "Bad input: %v", err)
 	}
-	res, _ := crud.CreateTeacher(s.collection, ctx, teacher)
+	res, err := crud.CreateTeacher(s.collection, ctx, teacher)
+	if err != nil {
+		return nil, err
+	}
 
 	log.Printf("Teacher with id %s successfully created", res.InsertedID)
 
@@ -45,7 +48,10 @@ func (s *TeacherService) GetTeacher(ctx context.Context, req *tb.GetTeacherReque
 		return nil, status.Errorf(codes.InvalidArgument, "Error while extracting id: %v", err)
 	}
 
-	teacher, _ := crud.GetTeacher(s.collection, ctx, id)
+	teacher, err := crud.GetTeacher(s.collection, ctx, id)
+	if err != nil {
+		return nil, err
+	}
 
 	pbTeacher := utils.ConvertModelToProtoBuffModel(teacher, &tb.Teacher{})
 	log.Printf("Successfully extracted teacher with id: %s", teacher.Id)
@@ -63,7 +69,11 @@ func (s *TeacherService) GetTeachers(ctx context.Context, req *tb.GetTeachersReq
 		order = -1
 	}
 
-	teachersStruct, _ := crud.GetTeachers(s.collection, ctx, order, limit, page)
+	teachersStruct, err := crud.GetTeachers(s.collection, ctx, order, limit, page)
+
+	if err != nil {
+		return nil, err
+	}
 
 	return &tb.GetTeachersResponse{Count: int64(teachersStruct.TotalCount), Teachers: teachersStruct.Teachers}, nil
 }
@@ -78,17 +88,16 @@ func (s * TeacherService) UpdateTeacher(ctx context.Context, req * tb.UpdateTeac
 
 	teacher := req.GetTeacher()
 
-	updatedTeacher, _ := crud.UpdateTeacher(s.collection, ctx, teacher, id)
+	updatedTeacher, err := crud.UpdateTeacher(s.collection, ctx, teacher, id)
+
+	if err != nil {
+		return nil, err
+	}
 
 	pbUpdatedTeacher := utils.ConvertModelToProtoBuffModel(updatedTeacher, &tb.Teacher{})
 
 	log.Printf("Teacher with id %s successfully updated", id)
 
-
-	if err != nil {
-		log.Printf("Error while decoding updated teacher: %v",err)
-		return nil, status.Errorf(codes.Internal, "Error while decoding updated teacher: %v",err )
-	}
 	return &tb.UpdateTeacherResponse{Status: "success", Teacher: pbUpdatedTeacher}, nil
 }
 
@@ -99,7 +108,11 @@ func (s *TeacherService) DeleteTeacher(ctx context.Context, req *tb.DeleteTeache
 		return nil, status.Errorf(codes.InvalidArgument, "Invalid argument: %v", err )
 	}
 
-	crud.DeleteTeacher(s.collection, ctx, id)
+	_, err = crud.DeleteTeacher(s.collection, ctx, id)
+
+	if err != nil {
+		return nil, err
+	}
 
 	log.Printf("Teacher with id %s successfully deleted", id)
 

@@ -8,6 +8,7 @@ import (
 
 	"log"
 
+
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
@@ -25,7 +26,7 @@ func CreateTeacher(collection *mongo.Collection, ctx context.Context, teacher *t
 	res, err := collection.InsertOne(ctx, teacher)
 	if err != nil {
 		log.Printf("Error occured while inserting teacher: %v", err)
-		return nil, status.Errorf(codes.Internal, "Error occured while inserting teacher: %v", err)
+		return nil, status.Error(codes.Internal, "Error occured while inserting teacher")
 	}
 
 	res.InsertedID = res.InsertedID.(primitive.ObjectID).Hex()
@@ -41,10 +42,10 @@ func GetTeacher(collection *mongo.Collection, ctx context.Context, teacherId pri
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
 			log.Printf("Teacher not found: %v", err)
-   			return nil, status.Errorf(codes.NotFound, "Task not found")
+   			return nil, status.Error(codes.NotFound, "Teacher not found")
   		}
 		log.Printf("Error while extracting teacher: %v", err)
-		return nil, status.Errorf(codes.Internal, "Error while extracting teacher: %v", err)
+		return nil, status.Error(codes.Internal, "Error while extracting teacher")
 	}
 	return teacher, nil
 }
@@ -58,14 +59,14 @@ func GetTeachers(collection *mongo.Collection, ctx context.Context, order tb.Ord
 
 	if err != nil {
 		log.Printf("Error while trying to get list teachers: %v", err)
-		return nil, status.Errorf(codes.Internal, "Error while trying to get list teachers: %v", err)
+		return nil, status.Error(codes.Internal, "Error while trying to get list teachers")
 	}
 
 	for cursor.Next(ctx) {
 		var teacher *models.Teacher
 		if err := cursor.Decode(&teacher); err != nil {
 			log.Printf("Error while trying to decode teacher: %v", err)
-			return nil, status.Errorf(codes.Internal,"Error while trying to decode student: %v", err )
+			return nil, status.Error(codes.Internal,"Error while trying to decode student")
 		}
 
 		pbTeacher := utils.ConvertModelToProtoBuffModel(teacher, &tb.Teacher{})
@@ -76,12 +77,12 @@ func GetTeachers(collection *mongo.Collection, ctx context.Context, order tb.Ord
 
 	if err := cursor.Err(); err != nil {
 		log.Printf("Cursor error: %v", err)
-		return nil, status.Errorf(codes.Internal,"Cursor error: %v", err )
+		return nil, status.Error(codes.Internal,"Cursor error")
 	}
 	totalCount, err := collection.CountDocuments(ctx, bson.M{})
 	if err != nil {
 		log.Printf("Error while counting teachers: %v", err)
-		return nil, status.Errorf(codes.Internal, "Error while counting teachers: %v", err )
+		return nil, status.Error(codes.Internal, "Error while counting teachers")
 	}
 
 
@@ -102,14 +103,20 @@ func UpdateTeacher(collection *mongo.Collection, ctx context.Context, teacher *t
 
 	result := collection.FindOneAndUpdate(ctx, filter, bson.M{"$set": update})
 
+
 	var updatedTeacher *models.Teacher
 
 
 	err := result.Decode(&updatedTeacher)
 
 	if err != nil {
+
+		if err == mongo.ErrNilDocument {
+			log.Printf("Teacher not found: %v", err)
+   			return nil, status.Error(codes.NotFound, "Teacher not found")
+		}
 		log.Printf("Error while decoding updated teacher: %v", err)
-		return nil, status.Errorf(codes.Internal, "Error while decoding updated teacher: %v", err)
+		return nil, status.Error(codes.Internal, "Error while decoding updated teacher")
 	}
 
 	updatedTeacher.Name = teacher.GetName()
@@ -123,10 +130,10 @@ func DeleteTeacher(collection *mongo.Collection, ctx context.Context, teacherId 
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
 			log.Printf("Teacher not found: %v", err)
-			return false, status.Errorf(codes.NotFound, "Teacher not found: %v", err)
+			return false, status.Error(codes.NotFound, "Teacher not found")
 		} else {
 			log.Printf("Error while deleting teacher: %v", err)
-			return false, status.Errorf(codes.Internal, "Error while deleting teacher: %v", err)
+			return false, status.Error(codes.Internal, "Error while deleting teacher")
 		}
 	}
 

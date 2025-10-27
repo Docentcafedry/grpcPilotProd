@@ -24,8 +24,8 @@ type ResponseStructStudents struct {
 func CreateStudent(collection *mongo.Collection, ctx context.Context, student *sb.CreateStudent) (*mongo.InsertOneResult, error) {
 	res, err := collection.InsertOne(ctx, student)
 	if err != nil {
-		log.Printf("Error occured while inserting teacher: %v", err)
-		return nil, status.Errorf(codes.Internal, "Error occured while inserting teacher: %v", err)
+		log.Printf("Error occured while inserting student: %v", err)
+		return nil, status.Errorf(codes.Internal, "Error occured while inserting student: %v", err)
 	}
 
 	res.InsertedID = res.InsertedID.(primitive.ObjectID).Hex()
@@ -41,10 +41,10 @@ func GetStudent(collection *mongo.Collection, ctx context.Context, studentId pri
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
 			log.Printf("Student not found: %v", err)
-   			return nil, status.Errorf(codes.NotFound, "Task not found")
+   			return nil, status.Error(codes.NotFound, "Student not found")
   		}
 		log.Printf("Error while extracting student: %v", err)
-		return nil, status.Errorf(codes.Internal, "Error while extracting student: %v", err)
+		return nil, status.Error(codes.Internal, "Error while extracting student")
 	}
 	return student, nil
 }
@@ -58,14 +58,14 @@ func GetStudents(collection *mongo.Collection, ctx context.Context, order sb.Ord
 
 	if err != nil {
 		log.Printf("Error while trying to get list of students: %v", err)
-		return nil, status.Errorf(codes.Internal, "Error while trying to get list of students: %v", err)
+		return nil, status.Error(codes.Internal, "Error while trying to get list of students")
 	}
 
 	for cursor.Next(ctx) {
 		var student *models.Student
 		if err := cursor.Decode(&student); err != nil {
 			log.Printf("Error while trying to decode teacher: %v", err)
-			return nil, status.Errorf(codes.Internal,"Error while trying to decode student: %v", err )
+			return nil, status.Error(codes.Internal,"Error while trying to decode student")
 		}
 
 		pbStudent := utils.ConvertModelToProtoBuffModel(student, &sb.Student{})
@@ -76,12 +76,12 @@ func GetStudents(collection *mongo.Collection, ctx context.Context, order sb.Ord
 
 	if err := cursor.Err(); err != nil {
 		log.Printf("Cursor error: %v", err)
-		return nil, status.Errorf(codes.Internal,"Cursor error: %v", err )
+		return nil, status.Error(codes.Internal,"Cursor error")
 	}
 	totalCount, err := collection.CountDocuments(ctx, bson.M{})
 	if err != nil {
 		log.Printf("Error while counting students: %v", err)
-		return nil, status.Errorf(codes.Internal, "Error while counting students: %v", err )
+		return nil, status.Error(codes.Internal, "Error while counting students")
 	}
 
 
@@ -108,8 +108,13 @@ func UpdateStudent(collection *mongo.Collection, ctx context.Context, student *s
 	err := result.Decode(&updatedStudent)
 
 	if err != nil {
+
+		if err == mongo.ErrNilDocument {
+			log.Printf("Student not found: %v", err)
+			return nil, status.Error(codes.NotFound, "Student not found")
+		}
 		log.Printf("Error while decoding updated student: %v", err)
-		return nil, status.Errorf(codes.Internal, "Error while decoding updated student: %v", err)
+		return nil, status.Error(codes.Internal, "Error while decoding updated student")
 	}
 
 	updatedStudent.Name = student.GetName()
@@ -123,10 +128,10 @@ func DeleteStudent(collection *mongo.Collection, ctx context.Context, studentId 
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
 			log.Printf("Student not found: %v", err)
-			return false, status.Errorf(codes.NotFound, "Student not found: %v", err)
+			return false, status.Error(codes.NotFound, "Student not found")
 		} else {
 			log.Printf("Error while deleting student: %v", err)
-			return false, status.Errorf(codes.Internal, "Error while deleting student: %v", err)
+			return false, status.Error(codes.Internal, "Error while deleting student")
 		}
 	}
 

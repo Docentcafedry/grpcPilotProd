@@ -29,6 +29,7 @@ const (
 	Execs_ForgotPasswordToken_FullMethodName = "/main.Execs/ForgotPasswordToken"
 	Execs_ForgotPassword_FullMethodName      = "/main.Execs/ForgotPassword"
 	Execs_RefreshToken_FullMethodName        = "/main.Execs/RefreshToken"
+	Execs_LogOut_FullMethodName              = "/main.Execs/LogOut"
 )
 
 // ExecsClient is the client API for Execs service.
@@ -45,6 +46,7 @@ type ExecsClient interface {
 	ForgotPasswordToken(ctx context.Context, in *ForgotPasswordTokenRequest, opts ...grpc.CallOption) (*ForgotPasswordTokenResponse, error)
 	ForgotPassword(ctx context.Context, in *ForgotPasswordRequest, opts ...grpc.CallOption) (*ForgotPasswordResponse, error)
 	RefreshToken(ctx context.Context, in *RefreshTokenRequest, opts ...grpc.CallOption) (*ResfreshTokenResponse, error)
+	LogOut(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*LogOutResponse, error)
 }
 
 type execsClient struct {
@@ -155,6 +157,16 @@ func (c *execsClient) RefreshToken(ctx context.Context, in *RefreshTokenRequest,
 	return out, nil
 }
 
+func (c *execsClient) LogOut(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*LogOutResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LogOutResponse)
+	err := c.cc.Invoke(ctx, Execs_LogOut_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ExecsServer is the server API for Execs service.
 // All implementations must embed UnimplementedExecsServer
 // for forward compatibility.
@@ -169,6 +181,7 @@ type ExecsServer interface {
 	ForgotPasswordToken(context.Context, *ForgotPasswordTokenRequest) (*ForgotPasswordTokenResponse, error)
 	ForgotPassword(context.Context, *ForgotPasswordRequest) (*ForgotPasswordResponse, error)
 	RefreshToken(context.Context, *RefreshTokenRequest) (*ResfreshTokenResponse, error)
+	LogOut(context.Context, *Empty) (*LogOutResponse, error)
 	mustEmbedUnimplementedExecsServer()
 }
 
@@ -208,6 +221,9 @@ func (UnimplementedExecsServer) ForgotPassword(context.Context, *ForgotPasswordR
 }
 func (UnimplementedExecsServer) RefreshToken(context.Context, *RefreshTokenRequest) (*ResfreshTokenResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RefreshToken not implemented")
+}
+func (UnimplementedExecsServer) LogOut(context.Context, *Empty) (*LogOutResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method LogOut not implemented")
 }
 func (UnimplementedExecsServer) mustEmbedUnimplementedExecsServer() {}
 func (UnimplementedExecsServer) testEmbeddedByValue()               {}
@@ -410,6 +426,24 @@ func _Execs_RefreshToken_Handler(srv interface{}, ctx context.Context, dec func(
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Execs_LogOut_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ExecsServer).LogOut(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Execs_LogOut_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ExecsServer).LogOut(ctx, req.(*Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Execs_ServiceDesc is the grpc.ServiceDesc for Execs service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -456,6 +490,10 @@ var Execs_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RefreshToken",
 			Handler:    _Execs_RefreshToken_Handler,
+		},
+		{
+			MethodName: "LogOut",
+			Handler:    _Execs_LogOut_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

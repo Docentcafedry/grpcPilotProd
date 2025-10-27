@@ -17,10 +17,10 @@ type Exec struct {
 }
 
 type ExecView struct {
-	Id            primitive.ObjectID     `json:"id,omitempty"`
-	Name          string                 `json:"name,omitempty"`
-	LastName      string                 `json:"last_name,omitempty"`
-	Username      string                 `json:"username,omitempty"`
-	Email         string                 `json:"email,omitempty"`
+	Id            primitive.ObjectID     `json:"id,omitempty" bson:"_id,omitempty"`
+	Name          string                 `json:"name,omitempty" bson:"name"`
+	LastName      string                 `json:"last_name,omitempty" bson:"last_name"`
+	Username      string                 `json:"username,omitempty" bson:"username"`
+	Email         string                 `json:"email,omitempty" bson:"email"`
 }
 

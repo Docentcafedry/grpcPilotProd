@@ -20,6 +20,7 @@ type StudentsService struct {
 }
 
 
+
 func NewStudentsService(collection *mongo.Collection) *StudentsService {
 	return &StudentsService{collection: collection}
 }
@@ -32,7 +33,11 @@ func (s *StudentsService) CreateStudent(ctx context.Context, req *sb.CreateStude
 		log.Printf("Bad input: %v", err)
 		return nil, status.Errorf(codes.InvalidArgument, "Bad input: %v", err)
 	}
-	res, _ := crud.CreateStudent(s.collection, ctx, student)
+	res, err := crud.CreateStudent(s.collection, ctx, student)
+
+	if err != nil {
+		return nil, err
+	}
 
 	log.Printf("Student with id %s successfully created", res.InsertedID)
 
@@ -46,7 +51,11 @@ func (s *StudentsService) GetStudent(ctx context.Context, req *sb.GetStudentRequ
 		return nil, status.Errorf(codes.InvalidArgument, "Error while extracting id: %v")
 	}
 
-	student, _ := crud.GetStudent(s.collection, ctx, id)
+	student, err := crud.GetStudent(s.collection, ctx, id)
+
+	if err != nil {
+		return nil, err
+	}
 
 	pbStudent := utils.ConvertModelToProtoBuffModel(student, &sb.Student{} )
 
@@ -64,7 +73,10 @@ func (s *StudentsService) GetStudents(ctx context.Context, req *sb.GetStudentsRe
 		order = -1
 	}
 
-	res, _ := crud.GetStudents(s.collection, ctx, order, limit, page)
+	res, err := crud.GetStudents(s.collection, ctx, order, limit, page)
+	if err != nil {
+		return nil, err
+	}
 
 	return &sb.GetStudentsResponse{Count: int64(res.TotalCount), Students: res.Students}, nil
 }
@@ -79,7 +91,11 @@ func (s * StudentsService) UpdateStudent(ctx context.Context, req * sb.UpdateStu
 
 	student := req.GetStudent()
 
-	updatedStudent, _ := crud.UpdateStudent(s.collection, ctx, student, id)
+	updatedStudent, err := crud.UpdateStudent(s.collection, ctx, student, id)
+
+	if err != nil {
+		return nil, err
+	}
 
 	pbUpdatedStudent := utils.ConvertModelToProtoBuffModel(updatedStudent, &sb.Student{})
 
@@ -94,7 +110,11 @@ func (s *StudentsService) DeleteStudent(ctx context.Context, req *sb.DeleteStude
 		return nil, status.Errorf(codes.InvalidArgument, "Invalid argument: %v", err )
 	}
 
-	crud.DeleteStudent(s.collection, ctx, id)
+	_, err = crud.DeleteStudent(s.collection, ctx, id)
+
+	if err != nil {
+		return nil, err
+	}
 
 	log.Printf("Student with id %s successfully deleted", id)
 
