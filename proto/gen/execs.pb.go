@@ -1374,7 +1374,7 @@ var File_execs_proto protoreflect.FileDescriptor
 
 const file_execs_proto_rawDesc = "" +
 	"\n" +
-	"\vexecs.proto\x12\x04main\x1a\x17validate/validate.proto\x1a\x0eteachers.proto\"(\n" +
+	"\vexecs.proto\x12\x04main\x1a\x17validate/validate.proto\x1a\x0estudents.proto\"(\n" +
 	"\x0eLogOutResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\tR\x06status\"\a\n" +
 	"\x05Empty\":\n" +
@@ -1558,7 +1558,7 @@ func file_execs_proto_init() {
 	if File_execs_proto != nil {
 		return
 	}
-	file_teachers_proto_init()
+	file_students_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

@@ -22,6 +22,52 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type Order int32
+
+const (
+	Order_ASC Order = 0
+	Order_DSC Order = 1
+)
+
+// Enum value maps for Order.
+var (
+	Order_name = map[int32]string{
+		0: "ASC",
+		1: "DSC",
+	}
+	Order_value = map[string]int32{
+		"ASC": 0,
+		"DSC": 1,
+	}
+)
+
+func (x Order) Enum() *Order {
+	p := new(Order)
+	*p = x
+	return p
+}
+
+func (x Order) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Order) Descriptor() protoreflect.EnumDescriptor {
+	return file_students_proto_enumTypes[0].Descriptor()
+}
+
+func (Order) Type() protoreflect.EnumType {
+	return &file_students_proto_enumTypes[0]
+}
+
+func (x Order) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use Order.Descriptor instead.
+func (Order) EnumDescriptor() ([]byte, []int) {
+	return file_students_proto_rawDescGZIP(), []int{0}
+}
+
 type CreateStudent struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
@@ -678,7 +724,7 @@ var File_students_proto protoreflect.FileDescriptor
 
 const file_students_proto_rawDesc = "" +
 	"\n" +
-	"\x0estudents.proto\x12\x04main\x1a\x17validate/validate.proto\x1a\x0eteachers.proto\"R\n" +
+	"\x0estudents.proto\x12\x04main\x1a\x17validate/validate.proto\"R\n" +
 	"\rCreateStudent\x12\x1b\n" +
 	"\x04name\x18\x01 \x01(\tB\a\xfaB\x04r\x02\x10\x03R\x04name\x12$\n" +
 	"\tlast_name\x18\x02 \x01(\tB\a\xfaB\x04r\x02\x10\x03R\blastName\"R\n" +
@@ -714,7 +760,10 @@ const file_students_proto_rawDesc = "" +
 	"\x14DeleteStudentRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"/\n" +
 	"\x15DeleteStudentResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\tR\x06status2\xed\x02\n" +
+	"\x06status\x18\x01 \x01(\tR\x06status*\x19\n" +
+	"\x05Order\x12\a\n" +
+	"\x03ASC\x10\x00\x12\a\n" +
+	"\x03DSC\x10\x012\xed\x02\n" +
 	"\bStudents\x12B\n" +
 	"\vGetStudents\x12\x18.main.GetStudentsRequest\x1a\x19.main.GetStudentsResponse\x12?\n" +
 	"\n" +
@@ -735,41 +784,42 @@ func file_students_proto_rawDescGZIP() []byte {
 	return file_students_proto_rawDescData
 }
 
+var file_students_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_students_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_students_proto_goTypes = []any{
-	(*CreateStudent)(nil),         // 0: main.CreateStudent
-	(*UpdateStudent)(nil),         // 1: main.UpdateStudent
-	(*Student)(nil),               // 2: main.Student
-	(*GetStudentsRequest)(nil),    // 3: main.GetStudentsRequest
-	(*GetStudentsResponse)(nil),   // 4: main.GetStudentsResponse
-	(*GetStudentRequest)(nil),     // 5: main.GetStudentRequest
-	(*GetStudentResponse)(nil),    // 6: main.GetStudentResponse
-	(*UpdateStudentRequest)(nil),  // 7: main.UpdateStudentRequest
-	(*UpdateStudentResponse)(nil), // 8: main.UpdateStudentResponse
-	(*CreateStudentRequest)(nil),  // 9: main.CreateStudentRequest
-	(*CreateStudentResponse)(nil), // 10: main.CreateStudentResponse
-	(*DeleteStudentRequest)(nil),  // 11: main.DeleteStudentRequest
-	(*DeleteStudentResponse)(nil), // 12: main.DeleteStudentResponse
-	(Order)(0),                    // 13: main.Order
+	(Order)(0),                    // 0: main.Order
+	(*CreateStudent)(nil),         // 1: main.CreateStudent
+	(*UpdateStudent)(nil),         // 2: main.UpdateStudent
+	(*Student)(nil),               // 3: main.Student
+	(*GetStudentsRequest)(nil),    // 4: main.GetStudentsRequest
+	(*GetStudentsResponse)(nil),   // 5: main.GetStudentsResponse
+	(*GetStudentRequest)(nil),     // 6: main.GetStudentRequest
+	(*GetStudentResponse)(nil),    // 7: main.GetStudentResponse
+	(*UpdateStudentRequest)(nil),  // 8: main.UpdateStudentRequest
+	(*UpdateStudentResponse)(nil), // 9: main.UpdateStudentResponse
+	(*CreateStudentRequest)(nil),  // 10: main.CreateStudentRequest
+	(*CreateStudentResponse)(nil), // 11: main.CreateStudentResponse
+	(*DeleteStudentRequest)(nil),  // 12: main.DeleteStudentRequest
+	(*DeleteStudentResponse)(nil), // 13: main.DeleteStudentResponse
 }
 var file_students_proto_depIdxs = []int32{
-	13, // 0: main.GetStudentsRequest.order:type_name -> main.Order
-	2,  // 1: main.GetStudentsResponse.students:type_name -> main.Student
-	2,  // 2: main.GetStudentResponse.student:type_name -> main.Student
-	1,  // 3: main.UpdateStudentRequest.student:type_name -> main.UpdateStudent
-	2,  // 4: main.UpdateStudentResponse.student:type_name -> main.Student
-	0,  // 5: main.CreateStudentRequest.student:type_name -> main.CreateStudent
-	2,  // 6: main.CreateStudentResponse.student:type_name -> main.Student
-	3,  // 7: main.Students.GetStudents:input_type -> main.GetStudentsRequest
-	5,  // 8: main.Students.GetStudent:input_type -> main.GetStudentRequest
-	7,  // 9: main.Students.UpdateStudent:input_type -> main.UpdateStudentRequest
-	9,  // 10: main.Students.CreateStudent:input_type -> main.CreateStudentRequest
-	11, // 11: main.Students.DeleteStudent:input_type -> main.DeleteStudentRequest
-	4,  // 12: main.Students.GetStudents:output_type -> main.GetStudentsResponse
-	6,  // 13: main.Students.GetStudent:output_type -> main.GetStudentResponse
-	8,  // 14: main.Students.UpdateStudent:output_type -> main.UpdateStudentResponse
-	10, // 15: main.Students.CreateStudent:output_type -> main.CreateStudentResponse
-	12, // 16: main.Students.DeleteStudent:output_type -> main.DeleteStudentResponse
+	0,  // 0: main.GetStudentsRequest.order:type_name -> main.Order
+	3,  // 1: main.GetStudentsResponse.students:type_name -> main.Student
+	3,  // 2: main.GetStudentResponse.student:type_name -> main.Student
+	2,  // 3: main.UpdateStudentRequest.student:type_name -> main.UpdateStudent
+	3,  // 4: main.UpdateStudentResponse.student:type_name -> main.Student
+	1,  // 5: main.CreateStudentRequest.student:type_name -> main.CreateStudent
+	3,  // 6: main.CreateStudentResponse.student:type_name -> main.Student
+	4,  // 7: main.Students.GetStudents:input_type -> main.GetStudentsRequest
+	6,  // 8: main.Students.GetStudent:input_type -> main.GetStudentRequest
+	8,  // 9: main.Students.UpdateStudent:input_type -> main.UpdateStudentRequest
+	10, // 10: main.Students.CreateStudent:input_type -> main.CreateStudentRequest
+	12, // 11: main.Students.DeleteStudent:input_type -> main.DeleteStudentRequest
+	5,  // 12: main.Students.GetStudents:output_type -> main.GetStudentsResponse
+	7,  // 13: main.Students.GetStudent:output_type -> main.GetStudentResponse
+	9,  // 14: main.Students.UpdateStudent:output_type -> main.UpdateStudentResponse
+	11, // 15: main.Students.CreateStudent:output_type -> main.CreateStudentResponse
+	13, // 16: main.Students.DeleteStudent:output_type -> main.DeleteStudentResponse
 	12, // [12:17] is the sub-list for method output_type
 	7,  // [7:12] is the sub-list for method input_type
 	7,  // [7:7] is the sub-list for extension type_name
@@ -782,19 +832,19 @@ func file_students_proto_init() {
 	if File_students_proto != nil {
 		return
 	}
-	file_teachers_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_students_proto_rawDesc), len(file_students_proto_rawDesc)),
-			NumEnums:      0,
+			NumEnums:      1,
 			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_students_proto_goTypes,
 		DependencyIndexes: file_students_proto_depIdxs,
+		EnumInfos:         file_students_proto_enumTypes,
 		MessageInfos:      file_students_proto_msgTypes,
 	}.Build()
 	File_students_proto = out.File

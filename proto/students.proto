@@ -2,8 +2,6 @@ syntax = "proto3";
 
 import "validate/validate.proto";
 
-import "teachers.proto";
-
 package main;
 
 option go_package = "proto/gen;grpcmainpb";
@@ -18,6 +16,10 @@ service Students {
 }
 
 
+enum Order {
+    ASC = 0;
+    DSC = 1;
+}
 
 
 

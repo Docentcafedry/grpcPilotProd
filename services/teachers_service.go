@@ -17,15 +17,36 @@ import (
 type TeacherService struct {
 	tb.UnimplementedTeachersServer
 	collection *mongo.Collection
+	relatedCollection *mongo.Collection
 }
 
 
-func NewTeacherService(collection *mongo.Collection) *TeacherService {
- return &TeacherService{collection: collection}
+func NewTeacherService(collection, relatedCollection *mongo.Collection) *TeacherService {
+ return &TeacherService{collection: collection, relatedCollection: relatedCollection}
+}
+
+func (s *TeacherService) AddStudentToTeacher(ctx context.Context, req *tb.AddStudentToTeacherRequest) (*tb.AddStudentToTeacherResponse, error) {
+	teacherId, _ := primitive.ObjectIDFromHex(req.GetTeacherId())
+	studentId, _ := primitive.ObjectIDFromHex(req.GetStudentId())
+
+
+	updatedTeacher, err := crud.AddStudentToTeacher(s.collection, s.relatedCollection, ctx, studentId, teacherId)
+
+	if err != nil {
+		return nil, err
+	}
+
+	updatedTeacherPb := utils.ConvertModelToProtoBuffModel(updatedTeacher, &tb.Teacher{})
+
+	return &tb.AddStudentToTeacherResponse{Teacher: updatedTeacherPb}, nil
+
+
+
 }
 
 func (s *TeacherService) CreateTeacher(ctx context.Context, req *tb.CreateTeacherRequest) (*tb.CreateTeacherResponse, error) {
 	teacher := req.GetTeacher()
+
 
 	if err := teacher.Validate(); err != nil {
 		log.Printf("Bad input: %v", err)

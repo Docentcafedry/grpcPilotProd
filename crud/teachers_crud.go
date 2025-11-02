@@ -23,7 +23,13 @@ type ResponseStructTeachers struct {
 	}
 
 func CreateTeacher(collection *mongo.Collection, ctx context.Context, teacher *tb.CreateTeacher) (*mongo.InsertOneResult, error) {
-	res, err := collection.InsertOne(ctx, teacher)
+
+	var teacherModel models.Teacher
+
+	teacherModel.LastName = teacher.LastName
+	teacherModel.Name = teacher.Name
+	
+	res, err := collection.InsertOne(ctx, teacherModel)
 	if err != nil {
 		log.Printf("Error occured while inserting teacher: %v", err)
 		return nil, status.Error(codes.Internal, "Error occured while inserting teacher")
@@ -138,4 +144,65 @@ func DeleteTeacher(collection *mongo.Collection, ctx context.Context, teacherId 
 	}
 
 	return true, nil
+}
+
+func AddStudentToTeacher(collection, relatedCollection *mongo.Collection, ctx context.Context, studentId, teacherId primitive.ObjectID) (*models.Teacher, error) {
+
+	var teacher *models.Teacher
+
+	var student *models.Student
+	err := relatedCollection.FindOne(ctx, bson.M{"_id": studentId}).Decode(&student)
+
+	if err != nil {
+		if err == mongo.ErrNoDocuments {
+			log.Printf("Student not found: %v", err)
+   			return nil, status.Error(codes.NotFound, "Student not found")
+  		}
+		log.Printf("Error while extracting student: %v", err)
+		return nil, status.Error(codes.Internal, "Error while extracting student")
+	}
+
+	err = collection.FindOne(ctx, bson.M{"_id": teacherId}).Decode(&teacher)
+
+	if err != nil {
+		if err == mongo.ErrNoDocuments {
+			log.Printf("Teacher not found: %v", err)
+   			return nil, status.Error(codes.NotFound, "Teacher not found")
+  		}
+		log.Printf("Error while extracting teacher: %v", err)
+		return nil, status.Error(codes.Internal, "Error while extracting teacher")
+	}
+
+
+
+	teacher.Students = append(teacher.Students, *student)
+
+
+	updateTeacher := bson.M{
+		"students": teacher.Students,
+	}
+
+
+	err = collection.FindOneAndUpdate(ctx, bson.M{"_id": teacherId}, bson.M{"$set": updateTeacher}).Err()
+
+	
+	if err != nil {
+		if err == mongo.ErrNoDocuments {
+			log.Printf("Teacher not found: %v", err)
+   			return nil, status.Error(codes.NotFound, "Teacher not found")
+  		}
+		log.Printf("Error while updating teacher: %v", err)
+		return nil, status.Error(codes.Internal, "Error while updating teacher")
+	}
+
+
+	return teacher, nil
+
+
+
+
+
+
+
+
 }

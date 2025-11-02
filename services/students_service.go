@@ -17,6 +17,7 @@ import (
 type StudentsService struct {
 	sb.UnimplementedStudentsServer
 	collection *mongo.Collection
+	relatedCollection *mongo.Collection
 }
 
 

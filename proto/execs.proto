@@ -2,7 +2,7 @@ syntax = "proto3";
 
 import "validate/validate.proto";
 
-import "teachers.proto";
+import "students.proto";
 
 package main;
 

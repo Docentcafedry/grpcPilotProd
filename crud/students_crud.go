@@ -22,6 +22,11 @@ type ResponseStructStudents struct {
 	}
 
 func CreateStudent(collection *mongo.Collection, ctx context.Context, student *sb.CreateStudent) (*mongo.InsertOneResult, error) {
+
+	var studentModel models.Student
+
+	studentModel.LastName = student.LastName
+	studentModel.Name = student.Name
 	res, err := collection.InsertOne(ctx, student)
 	if err != nil {
 		log.Printf("Error occured while inserting student: %v", err)

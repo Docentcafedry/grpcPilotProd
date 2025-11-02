@@ -2,6 +2,8 @@ package utils
 
 import (
 	"fmt"
+	"grpc-prod/models"
+	sb "grpc-prod/proto/gen"
 	"log"
 	"math/rand"
 	"os"
@@ -11,6 +13,7 @@ import (
 
 	"github.com/joho/godotenv"
 	"go.mongodb.org/mongo-driver/bson/primitive"
+
 	// "go.mongodb.org/mongo-driver/bson/primitive"
 	// "go.mongodb.org/mongo-driver/bson/primitive"
 
@@ -145,7 +148,6 @@ func ConvertModelToProtoBuffModel[M any, PBM any] (model M, entity *PBM) (*PBM,)
 	for i := 0; i < modelVal.NumField(); i++ {
 		modelFieldValue := modelVal.Field(i)
 		modelFieldName := modelVal.Type().Field(i).Name
-
 		pbField := pbVal.FieldByName(modelFieldName)
 
 		if modelFieldValue.Type() == reflect.TypeOf(primitive.ObjectID{}) {
@@ -155,14 +157,40 @@ func ConvertModelToProtoBuffModel[M any, PBM any] (model M, entity *PBM) (*PBM,)
 
 				pbField.SetString(actualObjectID)
 			}
-    	} else {
-			 if pbField.IsValid() && pbField.CanSet() {
 
-				pbField.Set(modelFieldValue)
-			 }
+			continue
+    	} 
+
+		if modelFieldValue.Type() == reflect.TypeOf([]models.Student{}) {
+			protoMessages := make([]*sb.Student, modelFieldValue.Len())
+
+			for i := 0; i < modelFieldValue.Len(); i++  {
+				fieldsStruct := modelFieldValue.Index(i).Interface().(models.Student)
+
+
+				studentModel := &models.Student{Name: fieldsStruct.Name, Id: fieldsStruct.Id, LastName: fieldsStruct.LastName}
+
+				protoMessages[i] = ConvertModelToProtoBuffModel(studentModel, &sb.Student{})
+
+			}
+			if pbField.IsValid() && pbField.CanSet() {
+				pbField.Set(reflect.ValueOf(protoMessages))
+			}
+
+			continue
+			}
+
+		if pbField.IsValid() && pbField.CanSet() {
+			pbField.Set(modelFieldValue)
+			log.Println(pbField, modelFieldValue)
+
+			continue
+
+		}
+			 
 		}
 
-	}
+
 	return entity
 }
 

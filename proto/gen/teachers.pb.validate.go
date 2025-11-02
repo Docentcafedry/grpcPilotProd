@@ -35,6 +35,244 @@ var (
 	_ = sort.Sort
 )
 
+// Validate checks the field values on AddStudentToTeacherRequest with the
+// rules defined in the proto definition for this message. If any rules are
+// violated, the first error encountered is returned, or nil if there are no violations.
+func (m *AddStudentToTeacherRequest) Validate() error {
+	return m.validate(false)
+}
+
+// ValidateAll checks the field values on AddStudentToTeacherRequest with the
+// rules defined in the proto definition for this message. If any rules are
+// violated, the result is a list of violation errors wrapped in
+// AddStudentToTeacherRequestMultiError, or nil if none found.
+func (m *AddStudentToTeacherRequest) ValidateAll() error {
+	return m.validate(true)
+}
+
+func (m *AddStudentToTeacherRequest) validate(all bool) error {
+	if m == nil {
+		return nil
+	}
+
+	var errors []error
+
+	// no validation rules for TeacherId
+
+	// no validation rules for StudentId
+
+	if len(errors) > 0 {
+		return AddStudentToTeacherRequestMultiError(errors)
+	}
+
+	return nil
+}
+
+// AddStudentToTeacherRequestMultiError is an error wrapping multiple
+// validation errors returned by AddStudentToTeacherRequest.ValidateAll() if
+// the designated constraints aren't met.
+type AddStudentToTeacherRequestMultiError []error
+
+// Error returns a concatenation of all the error messages it wraps.
+func (m AddStudentToTeacherRequestMultiError) Error() string {
+	msgs := make([]string, 0, len(m))
+	for _, err := range m {
+		msgs = append(msgs, err.Error())
+	}
+	return strings.Join(msgs, "; ")
+}
+
+// AllErrors returns a list of validation violation errors.
+func (m AddStudentToTeacherRequestMultiError) AllErrors() []error { return m }
+
+// AddStudentToTeacherRequestValidationError is the validation error returned
+// by AddStudentToTeacherRequest.Validate if the designated constraints aren't met.
+type AddStudentToTeacherRequestValidationError struct {
+	field  string
+	reason string
+	cause  error
+	key    bool
+}
+
+// Field function returns field value.
+func (e AddStudentToTeacherRequestValidationError) Field() string { return e.field }
+
+// Reason function returns reason value.
+func (e AddStudentToTeacherRequestValidationError) Reason() string { return e.reason }
+
+// Cause function returns cause value.
+func (e AddStudentToTeacherRequestValidationError) Cause() error { return e.cause }
+
+// Key function returns key value.
+func (e AddStudentToTeacherRequestValidationError) Key() bool { return e.key }
+
+// ErrorName returns error name.
+func (e AddStudentToTeacherRequestValidationError) ErrorName() string {
+	return "AddStudentToTeacherRequestValidationError"
+}
+
+// Error satisfies the builtin error interface
+func (e AddStudentToTeacherRequestValidationError) Error() string {
+	cause := ""
+	if e.cause != nil {
+		cause = fmt.Sprintf(" | caused by: %v", e.cause)
+	}
+
+	key := ""
+	if e.key {
+		key = "key for "
+	}
+
+	return fmt.Sprintf(
+		"invalid %sAddStudentToTeacherRequest.%s: %s%s",
+		key,
+		e.field,
+		e.reason,
+		cause)
+}
+
+var _ error = AddStudentToTeacherRequestValidationError{}
+
+var _ interface {
+	Field() string
+	Reason() string
+	Key() bool
+	Cause() error
+	ErrorName() string
+} = AddStudentToTeacherRequestValidationError{}
+
+// Validate checks the field values on AddStudentToTeacherResponse with the
+// rules defined in the proto definition for this message. If any rules are
+// violated, the first error encountered is returned, or nil if there are no violations.
+func (m *AddStudentToTeacherResponse) Validate() error {
+	return m.validate(false)
+}
+
+// ValidateAll checks the field values on AddStudentToTeacherResponse with the
+// rules defined in the proto definition for this message. If any rules are
+// violated, the result is a list of violation errors wrapped in
+// AddStudentToTeacherResponseMultiError, or nil if none found.
+func (m *AddStudentToTeacherResponse) ValidateAll() error {
+	return m.validate(true)
+}
+
+func (m *AddStudentToTeacherResponse) validate(all bool) error {
+	if m == nil {
+		return nil
+	}
+
+	var errors []error
+
+	if all {
+		switch v := interface{}(m.GetTeacher()).(type) {
+		case interface{ ValidateAll() error }:
+			if err := v.ValidateAll(); err != nil {
+				errors = append(errors, AddStudentToTeacherResponseValidationError{
+					field:  "Teacher",
+					reason: "embedded message failed validation",
+					cause:  err,
+				})
+			}
+		case interface{ Validate() error }:
+			if err := v.Validate(); err != nil {
+				errors = append(errors, AddStudentToTeacherResponseValidationError{
+					field:  "Teacher",
+					reason: "embedded message failed validation",
+					cause:  err,
+				})
+			}
+		}
+	} else if v, ok := interface{}(m.GetTeacher()).(interface{ Validate() error }); ok {
+		if err := v.Validate(); err != nil {
+			return AddStudentToTeacherResponseValidationError{
+				field:  "Teacher",
+				reason: "embedded message failed validation",
+				cause:  err,
+			}
+		}
+	}
+
+	if len(errors) > 0 {
+		return AddStudentToTeacherResponseMultiError(errors)
+	}
+
+	return nil
+}
+
+// AddStudentToTeacherResponseMultiError is an error wrapping multiple
+// validation errors returned by AddStudentToTeacherResponse.ValidateAll() if
+// the designated constraints aren't met.
+type AddStudentToTeacherResponseMultiError []error
+
+// Error returns a concatenation of all the error messages it wraps.
+func (m AddStudentToTeacherResponseMultiError) Error() string {
+	msgs := make([]string, 0, len(m))
+	for _, err := range m {
+		msgs = append(msgs, err.Error())
+	}
+	return strings.Join(msgs, "; ")
+}
+
+// AllErrors returns a list of validation violation errors.
+func (m AddStudentToTeacherResponseMultiError) AllErrors() []error { return m }
+
+// AddStudentToTeacherResponseValidationError is the validation error returned
+// by AddStudentToTeacherResponse.Validate if the designated constraints
+// aren't met.
+type AddStudentToTeacherResponseValidationError struct {
+	field  string
+	reason string
+	cause  error
+	key    bool
+}
+
+// Field function returns field value.
+func (e AddStudentToTeacherResponseValidationError) Field() string { return e.field }
+
+// Reason function returns reason value.
+func (e AddStudentToTeacherResponseValidationError) Reason() string { return e.reason }
+
+// Cause function returns cause value.
+func (e AddStudentToTeacherResponseValidationError) Cause() error { return e.cause }
+
+// Key function returns key value.
+func (e AddStudentToTeacherResponseValidationError) Key() bool { return e.key }
+
+// ErrorName returns error name.
+func (e AddStudentToTeacherResponseValidationError) ErrorName() string {
+	return "AddStudentToTeacherResponseValidationError"
+}
+
+// Error satisfies the builtin error interface
+func (e AddStudentToTeacherResponseValidationError) Error() string {
+	cause := ""
+	if e.cause != nil {
+		cause = fmt.Sprintf(" | caused by: %v", e.cause)
+	}
+
+	key := ""
+	if e.key {
+		key = "key for "
+	}
+
+	return fmt.Sprintf(
+		"invalid %sAddStudentToTeacherResponse.%s: %s%s",
+		key,
+		e.field,
+		e.reason,
+		cause)
+}
+
+var _ error = AddStudentToTeacherResponseValidationError{}
+
+var _ interface {
+	Field() string
+	Reason() string
+	Key() bool
+	Cause() error
+	ErrorName() string
+} = AddStudentToTeacherResponseValidationError{}
+
 // Validate checks the field values on CreateTeacher with the rules defined in
 // the proto definition for this message. If any rules are violated, the first
 // error encountered is returned, or nil if there are no violations.
@@ -77,6 +315,40 @@ func (m *CreateTeacher) validate(all bool) error {
 			return err
 		}
 		errors = append(errors, err)
+	}
+
+	for idx, item := range m.GetStudents() {
+		_, _ = idx, item
+
+		if all {
+			switch v := interface{}(item).(type) {
+			case interface{ ValidateAll() error }:
+				if err := v.ValidateAll(); err != nil {
+					errors = append(errors, CreateTeacherValidationError{
+						field:  fmt.Sprintf("Students[%v]", idx),
+						reason: "embedded message failed validation",
+						cause:  err,
+					})
+				}
+			case interface{ Validate() error }:
+				if err := v.Validate(); err != nil {
+					errors = append(errors, CreateTeacherValidationError{
+						field:  fmt.Sprintf("Students[%v]", idx),
+						reason: "embedded message failed validation",
+						cause:  err,
+					})
+				}
+			}
+		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+			if err := v.Validate(); err != nil {
+				return CreateTeacherValidationError{
+					field:  fmt.Sprintf("Students[%v]", idx),
+					reason: "embedded message failed validation",
+					cause:  err,
+				}
+			}
+		}
+
 	}
 
 	if len(errors) > 0 {
@@ -200,6 +472,40 @@ func (m *Teacher) validate(all bool) error {
 			return err
 		}
 		errors = append(errors, err)
+	}
+
+	for idx, item := range m.GetStudents() {
+		_, _ = idx, item
+
+		if all {
+			switch v := interface{}(item).(type) {
+			case interface{ ValidateAll() error }:
+				if err := v.ValidateAll(); err != nil {
+					errors = append(errors, TeacherValidationError{
+						field:  fmt.Sprintf("Students[%v]", idx),
+						reason: "embedded message failed validation",
+						cause:  err,
+					})
+				}
+			case interface{ Validate() error }:
+				if err := v.Validate(); err != nil {
+					errors = append(errors, TeacherValidationError{
+						field:  fmt.Sprintf("Students[%v]", idx),
+						reason: "embedded message failed validation",
+						cause:  err,
+					})
+				}
+			}
+		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+			if err := v.Validate(); err != nil {
+				return TeacherValidationError{
+					field:  fmt.Sprintf("Students[%v]", idx),
+					reason: "embedded message failed validation",
+					cause:  err,
+				}
+			}
+		}
+
 	}
 
 	if len(errors) > 0 {

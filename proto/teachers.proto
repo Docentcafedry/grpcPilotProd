@@ -4,6 +4,8 @@ package main;
 
 import "validate/validate.proto";
 
+import "students.proto";
+
 option go_package = "proto/gen;grpcmainpb";
 
 
@@ -13,6 +15,17 @@ service Teachers {
     rpc UpdateTeacher(UpdateTeacherRequest) returns (UpdateTeacherResponse);
     rpc CreateTeacher(CreateTeacherRequest) returns (CreateTeacherResponse);
     rpc DeleteTeacher(DeleteTeacherRequest) returns (DeleteTeacherResponse);
+    rpc AddStudentToTeacher(AddStudentToTeacherRequest) returns (AddStudentToTeacherResponse);
+}
+
+
+message AddStudentToTeacherRequest {
+    string teacher_id = 1;
+    string student_id = 2;
+}
+
+message AddStudentToTeacherResponse {
+    Teacher teacher  = 1;
 }
 
 
@@ -20,6 +33,7 @@ service Teachers {
 message CreateTeacher {
     string name = 1 [(validate.rules).string.min_len = 3];
     string last_name = 2 [(validate.rules).string.min_len = 3];
+    repeated Student students = 3;
 }
 
 
@@ -27,12 +41,9 @@ message Teacher {
     string id = 1;
     string name = 2 [(validate.rules).string.min_len = 3];
     string last_name = 3 [(validate.rules).string.min_len = 3];
+    repeated Student students = 4;
 }
 
-enum Order {
-    ASC = 0;
-    DSC = 1;
-}
 
 message GetTeachersRequest {
     Order order = 1;

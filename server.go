@@ -37,14 +37,14 @@ func main() {
 
 	rateLimiter := interceptors.NewFixedWindowRateLimiter(limiterConfig)
 
-
-	teachersCollection := mongoClient.Database("db").Collection("teachers")
- 	teachersService := services.NewTeacherService(teachersCollection)
-
+	execsCollection := mongoClient.Database("db").Collection("execs")
 	studentsCollection := mongoClient.Database("db").Collection("students")
+	teachersCollection := mongoClient.Database("db").Collection("teachers")
+
+ 	teachersService := services.NewTeacherService(teachersCollection, studentsCollection)
+
 	studentsService := services.NewStudentsService(studentsCollection)
 
-	execsCollection := mongoClient.Database("db").Collection("execs")
 	execsService := services.NewExecsService(execsCollection)
 
 	s := grpc.NewServer(grpc.ChainUnaryInterceptor(interceptors.AuthInterceptor, interceptors.RateLimitInterceptor(rateLimiter)))
