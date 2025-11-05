@@ -22,6 +22,190 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type GetTeachersOfStudentRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	StudentId     string                 `protobuf:"bytes,1,opt,name=student_id,json=studentId,proto3" json:"student_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetTeachersOfStudentRequest) Reset() {
+	*x = GetTeachersOfStudentRequest{}
+	mi := &file_teachers_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetTeachersOfStudentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetTeachersOfStudentRequest) ProtoMessage() {}
+
+func (x *GetTeachersOfStudentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_teachers_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetTeachersOfStudentRequest.ProtoReflect.Descriptor instead.
+func (*GetTeachersOfStudentRequest) Descriptor() ([]byte, []int) {
+	return file_teachers_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *GetTeachersOfStudentRequest) GetStudentId() string {
+	if x != nil {
+		return x.StudentId
+	}
+	return ""
+}
+
+type GetTeachersOfStudentResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Teachers      []*Teacher             `protobuf:"bytes,1,rep,name=teachers,proto3" json:"teachers,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetTeachersOfStudentResponse) Reset() {
+	*x = GetTeachersOfStudentResponse{}
+	mi := &file_teachers_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetTeachersOfStudentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetTeachersOfStudentResponse) ProtoMessage() {}
+
+func (x *GetTeachersOfStudentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_teachers_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetTeachersOfStudentResponse.ProtoReflect.Descriptor instead.
+func (*GetTeachersOfStudentResponse) Descriptor() ([]byte, []int) {
+	return file_teachers_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *GetTeachersOfStudentResponse) GetTeachers() []*Teacher {
+	if x != nil {
+		return x.Teachers
+	}
+	return nil
+}
+
+type GetTeacherStudentsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TeacherId     string                 `protobuf:"bytes,1,opt,name=teacher_id,json=teacherId,proto3" json:"teacher_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetTeacherStudentsRequest) Reset() {
+	*x = GetTeacherStudentsRequest{}
+	mi := &file_teachers_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetTeacherStudentsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetTeacherStudentsRequest) ProtoMessage() {}
+
+func (x *GetTeacherStudentsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_teachers_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetTeacherStudentsRequest.ProtoReflect.Descriptor instead.
+func (*GetTeacherStudentsRequest) Descriptor() ([]byte, []int) {
+	return file_teachers_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *GetTeacherStudentsRequest) GetTeacherId() string {
+	if x != nil {
+		return x.TeacherId
+	}
+	return ""
+}
+
+type GetTeacherStudentsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Count         int64                  `protobuf:"varint,1,opt,name=count,proto3" json:"count,omitempty"`
+	Students      []*Student             `protobuf:"bytes,2,rep,name=students,proto3" json:"students,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetTeacherStudentsResponse) Reset() {
+	*x = GetTeacherStudentsResponse{}
+	mi := &file_teachers_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetTeacherStudentsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetTeacherStudentsResponse) ProtoMessage() {}
+
+func (x *GetTeacherStudentsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_teachers_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetTeacherStudentsResponse.ProtoReflect.Descriptor instead.
+func (*GetTeacherStudentsResponse) Descriptor() ([]byte, []int) {
+	return file_teachers_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *GetTeacherStudentsResponse) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *GetTeacherStudentsResponse) GetStudents() []*Student {
+	if x != nil {
+		return x.Students
+	}
+	return nil
+}
+
 type AddStudentToTeacherRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	TeacherId     string                 `protobuf:"bytes,1,opt,name=teacher_id,json=teacherId,proto3" json:"teacher_id,omitempty"`
@@ -32,7 +216,7 @@ type AddStudentToTeacherRequest struct {
 
 func (x *AddStudentToTeacherRequest) Reset() {
 	*x = AddStudentToTeacherRequest{}
-	mi := &file_teachers_proto_msgTypes[0]
+	mi := &file_teachers_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -44,7 +228,7 @@ func (x *AddStudentToTeacherRequest) String() string {
 func (*AddStudentToTeacherRequest) ProtoMessage() {}
 
 func (x *AddStudentToTeacherRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_teachers_proto_msgTypes[0]
+	mi := &file_teachers_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -57,7 +241,7 @@ func (x *AddStudentToTeacherRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddStudentToTeacherRequest.ProtoReflect.Descriptor instead.
 func (*AddStudentToTeacherRequest) Descriptor() ([]byte, []int) {
-	return file_teachers_proto_rawDescGZIP(), []int{0}
+	return file_teachers_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *AddStudentToTeacherRequest) GetTeacherId() string {
@@ -83,7 +267,7 @@ type AddStudentToTeacherResponse struct {
 
 func (x *AddStudentToTeacherResponse) Reset() {
 	*x = AddStudentToTeacherResponse{}
-	mi := &file_teachers_proto_msgTypes[1]
+	mi := &file_teachers_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -95,7 +279,7 @@ func (x *AddStudentToTeacherResponse) String() string {
 func (*AddStudentToTeacherResponse) ProtoMessage() {}
 
 func (x *AddStudentToTeacherResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_teachers_proto_msgTypes[1]
+	mi := &file_teachers_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -108,7 +292,7 @@ func (x *AddStudentToTeacherResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddStudentToTeacherResponse.ProtoReflect.Descriptor instead.
 func (*AddStudentToTeacherResponse) Descriptor() ([]byte, []int) {
-	return file_teachers_proto_rawDescGZIP(), []int{1}
+	return file_teachers_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *AddStudentToTeacherResponse) GetTeacher() *Teacher {
@@ -122,14 +306,13 @@ type CreateTeacher struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
 	LastName      string                 `protobuf:"bytes,2,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
-	Students      []*Student             `protobuf:"bytes,3,rep,name=students,proto3" json:"students,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CreateTeacher) Reset() {
 	*x = CreateTeacher{}
-	mi := &file_teachers_proto_msgTypes[2]
+	mi := &file_teachers_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -141,7 +324,7 @@ func (x *CreateTeacher) String() string {
 func (*CreateTeacher) ProtoMessage() {}
 
 func (x *CreateTeacher) ProtoReflect() protoreflect.Message {
-	mi := &file_teachers_proto_msgTypes[2]
+	mi := &file_teachers_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -154,7 +337,7 @@ func (x *CreateTeacher) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTeacher.ProtoReflect.Descriptor instead.
 func (*CreateTeacher) Descriptor() ([]byte, []int) {
-	return file_teachers_proto_rawDescGZIP(), []int{2}
+	return file_teachers_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *CreateTeacher) GetName() string {
@@ -171,13 +354,6 @@ func (x *CreateTeacher) GetLastName() string {
 	return ""
 }
 
-func (x *CreateTeacher) GetStudents() []*Student {
-	if x != nil {
-		return x.Students
-	}
-	return nil
-}
-
 type Teacher struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -190,7 +366,7 @@ type Teacher struct {
 
 func (x *Teacher) Reset() {
 	*x = Teacher{}
-	mi := &file_teachers_proto_msgTypes[3]
+	mi := &file_teachers_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -202,7 +378,7 @@ func (x *Teacher) String() string {
 func (*Teacher) ProtoMessage() {}
 
 func (x *Teacher) ProtoReflect() protoreflect.Message {
-	mi := &file_teachers_proto_msgTypes[3]
+	mi := &file_teachers_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -215,7 +391,7 @@ func (x *Teacher) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Teacher.ProtoReflect.Descriptor instead.
 func (*Teacher) Descriptor() ([]byte, []int) {
-	return file_teachers_proto_rawDescGZIP(), []int{3}
+	return file_teachers_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *Teacher) GetId() string {
@@ -257,7 +433,7 @@ type GetTeachersRequest struct {
 
 func (x *GetTeachersRequest) Reset() {
 	*x = GetTeachersRequest{}
-	mi := &file_teachers_proto_msgTypes[4]
+	mi := &file_teachers_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -269,7 +445,7 @@ func (x *GetTeachersRequest) String() string {
 func (*GetTeachersRequest) ProtoMessage() {}
 
 func (x *GetTeachersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_teachers_proto_msgTypes[4]
+	mi := &file_teachers_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -282,7 +458,7 @@ func (x *GetTeachersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTeachersRequest.ProtoReflect.Descriptor instead.
 func (*GetTeachersRequest) Descriptor() ([]byte, []int) {
-	return file_teachers_proto_rawDescGZIP(), []int{4}
+	return file_teachers_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *GetTeachersRequest) GetOrder() Order {
@@ -316,7 +492,7 @@ type GetTeachersResponse struct {
 
 func (x *GetTeachersResponse) Reset() {
 	*x = GetTeachersResponse{}
-	mi := &file_teachers_proto_msgTypes[5]
+	mi := &file_teachers_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -328,7 +504,7 @@ func (x *GetTeachersResponse) String() string {
 func (*GetTeachersResponse) ProtoMessage() {}
 
 func (x *GetTeachersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_teachers_proto_msgTypes[5]
+	mi := &file_teachers_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -341,7 +517,7 @@ func (x *GetTeachersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTeachersResponse.ProtoReflect.Descriptor instead.
 func (*GetTeachersResponse) Descriptor() ([]byte, []int) {
-	return file_teachers_proto_rawDescGZIP(), []int{5}
+	return file_teachers_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *GetTeachersResponse) GetCount() int64 {
@@ -360,14 +536,14 @@ func (x *GetTeachersResponse) GetTeachers() []*Teacher {
 
 type GetTeacherRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TeacherId     string                 `protobuf:"bytes,1,opt,name=teacher_id,json=teacherId,proto3" json:"teacher_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GetTeacherRequest) Reset() {
 	*x = GetTeacherRequest{}
-	mi := &file_teachers_proto_msgTypes[6]
+	mi := &file_teachers_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -379,7 +555,7 @@ func (x *GetTeacherRequest) String() string {
 func (*GetTeacherRequest) ProtoMessage() {}
 
 func (x *GetTeacherRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_teachers_proto_msgTypes[6]
+	mi := &file_teachers_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -392,12 +568,12 @@ func (x *GetTeacherRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTeacherRequest.ProtoReflect.Descriptor instead.
 func (*GetTeacherRequest) Descriptor() ([]byte, []int) {
-	return file_teachers_proto_rawDescGZIP(), []int{6}
+	return file_teachers_proto_rawDescGZIP(), []int{10}
 }
 
-func (x *GetTeacherRequest) GetId() string {
+func (x *GetTeacherRequest) GetTeacherId() string {
 	if x != nil {
-		return x.Id
+		return x.TeacherId
 	}
 	return ""
 }
@@ -411,7 +587,7 @@ type GetTeacherResponse struct {
 
 func (x *GetTeacherResponse) Reset() {
 	*x = GetTeacherResponse{}
-	mi := &file_teachers_proto_msgTypes[7]
+	mi := &file_teachers_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -423,7 +599,7 @@ func (x *GetTeacherResponse) String() string {
 func (*GetTeacherResponse) ProtoMessage() {}
 
 func (x *GetTeacherResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_teachers_proto_msgTypes[7]
+	mi := &file_teachers_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -436,7 +612,7 @@ func (x *GetTeacherResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTeacherResponse.ProtoReflect.Descriptor instead.
 func (*GetTeacherResponse) Descriptor() ([]byte, []int) {
-	return file_teachers_proto_rawDescGZIP(), []int{7}
+	return file_teachers_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *GetTeacherResponse) GetTeacher() *Teacher {
@@ -448,7 +624,7 @@ func (x *GetTeacherResponse) GetTeacher() *Teacher {
 
 type UpdateTeacherRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TeacherId     string                 `protobuf:"bytes,1,opt,name=teacher_id,json=teacherId,proto3" json:"teacher_id,omitempty"`
 	Teacher       *CreateTeacher         `protobuf:"bytes,2,opt,name=teacher,proto3" json:"teacher,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -456,7 +632,7 @@ type UpdateTeacherRequest struct {
 
 func (x *UpdateTeacherRequest) Reset() {
 	*x = UpdateTeacherRequest{}
-	mi := &file_teachers_proto_msgTypes[8]
+	mi := &file_teachers_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -468,7 +644,7 @@ func (x *UpdateTeacherRequest) String() string {
 func (*UpdateTeacherRequest) ProtoMessage() {}
 
 func (x *UpdateTeacherRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_teachers_proto_msgTypes[8]
+	mi := &file_teachers_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -481,12 +657,12 @@ func (x *UpdateTeacherRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTeacherRequest.ProtoReflect.Descriptor instead.
 func (*UpdateTeacherRequest) Descriptor() ([]byte, []int) {
-	return file_teachers_proto_rawDescGZIP(), []int{8}
+	return file_teachers_proto_rawDescGZIP(), []int{12}
 }
 
-func (x *UpdateTeacherRequest) GetId() string {
+func (x *UpdateTeacherRequest) GetTeacherId() string {
 	if x != nil {
-		return x.Id
+		return x.TeacherId
 	}
 	return ""
 }
@@ -508,7 +684,7 @@ type UpdateTeacherResponse struct {
 
 func (x *UpdateTeacherResponse) Reset() {
 	*x = UpdateTeacherResponse{}
-	mi := &file_teachers_proto_msgTypes[9]
+	mi := &file_teachers_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -520,7 +696,7 @@ func (x *UpdateTeacherResponse) String() string {
 func (*UpdateTeacherResponse) ProtoMessage() {}
 
 func (x *UpdateTeacherResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_teachers_proto_msgTypes[9]
+	mi := &file_teachers_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -533,7 +709,7 @@ func (x *UpdateTeacherResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTeacherResponse.ProtoReflect.Descriptor instead.
 func (*UpdateTeacherResponse) Descriptor() ([]byte, []int) {
-	return file_teachers_proto_rawDescGZIP(), []int{9}
+	return file_teachers_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *UpdateTeacherResponse) GetStatus() string {
@@ -559,7 +735,7 @@ type CreateTeacherRequest struct {
 
 func (x *CreateTeacherRequest) Reset() {
 	*x = CreateTeacherRequest{}
-	mi := &file_teachers_proto_msgTypes[10]
+	mi := &file_teachers_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -571,7 +747,7 @@ func (x *CreateTeacherRequest) String() string {
 func (*CreateTeacherRequest) ProtoMessage() {}
 
 func (x *CreateTeacherRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_teachers_proto_msgTypes[10]
+	mi := &file_teachers_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -584,7 +760,7 @@ func (x *CreateTeacherRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTeacherRequest.ProtoReflect.Descriptor instead.
 func (*CreateTeacherRequest) Descriptor() ([]byte, []int) {
-	return file_teachers_proto_rawDescGZIP(), []int{10}
+	return file_teachers_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *CreateTeacherRequest) GetTeacher() *CreateTeacher {
@@ -604,7 +780,7 @@ type CreateTeacherResponse struct {
 
 func (x *CreateTeacherResponse) Reset() {
 	*x = CreateTeacherResponse{}
-	mi := &file_teachers_proto_msgTypes[11]
+	mi := &file_teachers_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -616,7 +792,7 @@ func (x *CreateTeacherResponse) String() string {
 func (*CreateTeacherResponse) ProtoMessage() {}
 
 func (x *CreateTeacherResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_teachers_proto_msgTypes[11]
+	mi := &file_teachers_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -629,7 +805,7 @@ func (x *CreateTeacherResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTeacherResponse.ProtoReflect.Descriptor instead.
 func (*CreateTeacherResponse) Descriptor() ([]byte, []int) {
-	return file_teachers_proto_rawDescGZIP(), []int{11}
+	return file_teachers_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *CreateTeacherResponse) GetStatus() string {
@@ -648,14 +824,14 @@ func (x *CreateTeacherResponse) GetTeacher() *Teacher {
 
 type DeleteTeacherRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TeacherId     string                 `protobuf:"bytes,1,opt,name=teacher_id,json=teacherId,proto3" json:"teacher_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *DeleteTeacherRequest) Reset() {
 	*x = DeleteTeacherRequest{}
-	mi := &file_teachers_proto_msgTypes[12]
+	mi := &file_teachers_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -667,7 +843,7 @@ func (x *DeleteTeacherRequest) String() string {
 func (*DeleteTeacherRequest) ProtoMessage() {}
 
 func (x *DeleteTeacherRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_teachers_proto_msgTypes[12]
+	mi := &file_teachers_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -680,12 +856,12 @@ func (x *DeleteTeacherRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteTeacherRequest.ProtoReflect.Descriptor instead.
 func (*DeleteTeacherRequest) Descriptor() ([]byte, []int) {
-	return file_teachers_proto_rawDescGZIP(), []int{12}
+	return file_teachers_proto_rawDescGZIP(), []int{16}
 }
 
-func (x *DeleteTeacherRequest) GetId() string {
+func (x *DeleteTeacherRequest) GetTeacherId() string {
 	if x != nil {
-		return x.Id
+		return x.TeacherId
 	}
 	return ""
 }
@@ -699,7 +875,7 @@ type DeleteTeacherResponse struct {
 
 func (x *DeleteTeacherResponse) Reset() {
 	*x = DeleteTeacherResponse{}
-	mi := &file_teachers_proto_msgTypes[13]
+	mi := &file_teachers_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -711,7 +887,7 @@ func (x *DeleteTeacherResponse) String() string {
 func (*DeleteTeacherResponse) ProtoMessage() {}
 
 func (x *DeleteTeacherResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_teachers_proto_msgTypes[13]
+	mi := &file_teachers_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -724,7 +900,7 @@ func (x *DeleteTeacherResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteTeacherResponse.ProtoReflect.Descriptor instead.
 func (*DeleteTeacherResponse) Descriptor() ([]byte, []int) {
-	return file_teachers_proto_rawDescGZIP(), []int{13}
+	return file_teachers_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *DeleteTeacherResponse) GetStatus() string {
@@ -738,18 +914,28 @@ var File_teachers_proto protoreflect.FileDescriptor
 
 const file_teachers_proto_rawDesc = "" +
 	"\n" +
-	"\x0eteachers.proto\x12\x04main\x1a\x17validate/validate.proto\x1a\x0estudents.proto\"Z\n" +
+	"\x0eteachers.proto\x12\x04main\x1a\x17validate/validate.proto\x1a\x0estudents.proto\"<\n" +
+	"\x1bGetTeachersOfStudentRequest\x12\x1d\n" +
+	"\n" +
+	"student_id\x18\x01 \x01(\tR\tstudentId\"I\n" +
+	"\x1cGetTeachersOfStudentResponse\x12)\n" +
+	"\bteachers\x18\x01 \x03(\v2\r.main.TeacherR\bteachers\":\n" +
+	"\x19GetTeacherStudentsRequest\x12\x1d\n" +
+	"\n" +
+	"teacher_id\x18\x01 \x01(\tR\tteacherId\"]\n" +
+	"\x1aGetTeacherStudentsResponse\x12\x14\n" +
+	"\x05count\x18\x01 \x01(\x03R\x05count\x12)\n" +
+	"\bstudents\x18\x02 \x03(\v2\r.main.StudentR\bstudents\"Z\n" +
 	"\x1aAddStudentToTeacherRequest\x12\x1d\n" +
 	"\n" +
 	"teacher_id\x18\x01 \x01(\tR\tteacherId\x12\x1d\n" +
 	"\n" +
 	"student_id\x18\x02 \x01(\tR\tstudentId\"F\n" +
 	"\x1bAddStudentToTeacherResponse\x12'\n" +
-	"\ateacher\x18\x01 \x01(\v2\r.main.TeacherR\ateacher\"}\n" +
+	"\ateacher\x18\x01 \x01(\v2\r.main.TeacherR\ateacher\"R\n" +
 	"\rCreateTeacher\x12\x1b\n" +
 	"\x04name\x18\x01 \x01(\tB\a\xfaB\x04r\x02\x10\x03R\x04name\x12$\n" +
-	"\tlast_name\x18\x02 \x01(\tB\a\xfaB\x04r\x02\x10\x03R\blastName\x12)\n" +
-	"\bstudents\x18\x03 \x03(\v2\r.main.StudentR\bstudents\"\x87\x01\n" +
+	"\tlast_name\x18\x02 \x01(\tB\a\xfaB\x04r\x02\x10\x03R\blastName\"\x87\x01\n" +
 	"\aTeacher\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
 	"\x04name\x18\x02 \x01(\tB\a\xfaB\x04r\x02\x10\x03R\x04name\x12$\n" +
@@ -761,13 +947,15 @@ const file_teachers_proto_rawDesc = "" +
 	"\x05limit\x18\x03 \x01(\tR\x05limit\"V\n" +
 	"\x13GetTeachersResponse\x12\x14\n" +
 	"\x05count\x18\x01 \x01(\x03R\x05count\x12)\n" +
-	"\bteachers\x18\x02 \x03(\v2\r.main.TeacherR\bteachers\"#\n" +
-	"\x11GetTeacherRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"=\n" +
+	"\bteachers\x18\x02 \x03(\v2\r.main.TeacherR\bteachers\"2\n" +
+	"\x11GetTeacherRequest\x12\x1d\n" +
+	"\n" +
+	"teacher_id\x18\x01 \x01(\tR\tteacherId\"=\n" +
 	"\x12GetTeacherResponse\x12'\n" +
-	"\ateacher\x18\x01 \x01(\v2\r.main.TeacherR\ateacher\"U\n" +
-	"\x14UpdateTeacherRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12-\n" +
+	"\ateacher\x18\x01 \x01(\v2\r.main.TeacherR\ateacher\"d\n" +
+	"\x14UpdateTeacherRequest\x12\x1d\n" +
+	"\n" +
+	"teacher_id\x18\x01 \x01(\tR\tteacherId\x12-\n" +
 	"\ateacher\x18\x02 \x01(\v2\x13.main.CreateTeacherR\ateacher\"X\n" +
 	"\x15UpdateTeacherResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\tR\x06status\x12'\n" +
@@ -776,11 +964,12 @@ const file_teachers_proto_rawDesc = "" +
 	"\ateacher\x18\x01 \x01(\v2\x13.main.CreateTeacherR\ateacher\"X\n" +
 	"\x15CreateTeacherResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\tR\x06status\x12'\n" +
-	"\ateacher\x18\x02 \x01(\v2\r.main.TeacherR\ateacher\"&\n" +
-	"\x14DeleteTeacherRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"/\n" +
+	"\ateacher\x18\x02 \x01(\v2\r.main.TeacherR\ateacher\"5\n" +
+	"\x14DeleteTeacherRequest\x12\x1d\n" +
+	"\n" +
+	"teacher_id\x18\x01 \x01(\tR\tteacherId\"/\n" +
 	"\x15DeleteTeacherResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\tR\x06status2\xc9\x03\n" +
+	"\x06status\x18\x01 \x01(\tR\x06status2\x81\x05\n" +
 	"\bTeachers\x12B\n" +
 	"\vGetTeachers\x12\x18.main.GetTeachersRequest\x1a\x19.main.GetTeachersResponse\x12?\n" +
 	"\n" +
@@ -788,7 +977,9 @@ const file_teachers_proto_rawDesc = "" +
 	"\rUpdateTeacher\x12\x1a.main.UpdateTeacherRequest\x1a\x1b.main.UpdateTeacherResponse\x12H\n" +
 	"\rCreateTeacher\x12\x1a.main.CreateTeacherRequest\x1a\x1b.main.CreateTeacherResponse\x12H\n" +
 	"\rDeleteTeacher\x12\x1a.main.DeleteTeacherRequest\x1a\x1b.main.DeleteTeacherResponse\x12Z\n" +
-	"\x13AddStudentToTeacher\x12 .main.AddStudentToTeacherRequest\x1a!.main.AddStudentToTeacherResponseB\x16Z\x14proto/gen;grpcmainpbb\x06proto3"
+	"\x13AddStudentToTeacher\x12 .main.AddStudentToTeacherRequest\x1a!.main.AddStudentToTeacherResponse\x12W\n" +
+	"\x12GetTeacherStudents\x12\x1f.main.GetTeacherStudentsRequest\x1a .main.GetTeacherStudentsResponse\x12]\n" +
+	"\x14GetTeachersOfStudent\x12!.main.GetTeachersOfStudentRequest\x1a\".main.GetTeachersOfStudentResponseB\x16Z\x14proto/gen;grpcmainpbb\x06proto3"
 
 var (
 	file_teachers_proto_rawDescOnce sync.Once
@@ -802,53 +993,62 @@ func file_teachers_proto_rawDescGZIP() []byte {
 	return file_teachers_proto_rawDescData
 }
 
-var file_teachers_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
+var file_teachers_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_teachers_proto_goTypes = []any{
-	(*AddStudentToTeacherRequest)(nil),  // 0: main.AddStudentToTeacherRequest
-	(*AddStudentToTeacherResponse)(nil), // 1: main.AddStudentToTeacherResponse
-	(*CreateTeacher)(nil),               // 2: main.CreateTeacher
-	(*Teacher)(nil),                     // 3: main.Teacher
-	(*GetTeachersRequest)(nil),          // 4: main.GetTeachersRequest
-	(*GetTeachersResponse)(nil),         // 5: main.GetTeachersResponse
-	(*GetTeacherRequest)(nil),           // 6: main.GetTeacherRequest
-	(*GetTeacherResponse)(nil),          // 7: main.GetTeacherResponse
-	(*UpdateTeacherRequest)(nil),        // 8: main.UpdateTeacherRequest
-	(*UpdateTeacherResponse)(nil),       // 9: main.UpdateTeacherResponse
-	(*CreateTeacherRequest)(nil),        // 10: main.CreateTeacherRequest
-	(*CreateTeacherResponse)(nil),       // 11: main.CreateTeacherResponse
-	(*DeleteTeacherRequest)(nil),        // 12: main.DeleteTeacherRequest
-	(*DeleteTeacherResponse)(nil),       // 13: main.DeleteTeacherResponse
-	(*Student)(nil),                     // 14: main.Student
-	(Order)(0),                          // 15: main.Order
+	(*GetTeachersOfStudentRequest)(nil),  // 0: main.GetTeachersOfStudentRequest
+	(*GetTeachersOfStudentResponse)(nil), // 1: main.GetTeachersOfStudentResponse
+	(*GetTeacherStudentsRequest)(nil),    // 2: main.GetTeacherStudentsRequest
+	(*GetTeacherStudentsResponse)(nil),   // 3: main.GetTeacherStudentsResponse
+	(*AddStudentToTeacherRequest)(nil),   // 4: main.AddStudentToTeacherRequest
+	(*AddStudentToTeacherResponse)(nil),  // 5: main.AddStudentToTeacherResponse
+	(*CreateTeacher)(nil),                // 6: main.CreateTeacher
+	(*Teacher)(nil),                      // 7: main.Teacher
+	(*GetTeachersRequest)(nil),           // 8: main.GetTeachersRequest
+	(*GetTeachersResponse)(nil),          // 9: main.GetTeachersResponse
+	(*GetTeacherRequest)(nil),            // 10: main.GetTeacherRequest
+	(*GetTeacherResponse)(nil),           // 11: main.GetTeacherResponse
+	(*UpdateTeacherRequest)(nil),         // 12: main.UpdateTeacherRequest
+	(*UpdateTeacherResponse)(nil),        // 13: main.UpdateTeacherResponse
+	(*CreateTeacherRequest)(nil),         // 14: main.CreateTeacherRequest
+	(*CreateTeacherResponse)(nil),        // 15: main.CreateTeacherResponse
+	(*DeleteTeacherRequest)(nil),         // 16: main.DeleteTeacherRequest
+	(*DeleteTeacherResponse)(nil),        // 17: main.DeleteTeacherResponse
+	(*Student)(nil),                      // 18: main.Student
+	(Order)(0),                           // 19: main.Order
 }
 var file_teachers_proto_depIdxs = []int32{
-	3,  // 0: main.AddStudentToTeacherResponse.teacher:type_name -> main.Teacher
-	14, // 1: main.CreateTeacher.students:type_name -> main.Student
-	14, // 2: main.Teacher.students:type_name -> main.Student
-	15, // 3: main.GetTeachersRequest.order:type_name -> main.Order
-	3,  // 4: main.GetTeachersResponse.teachers:type_name -> main.Teacher
-	3,  // 5: main.GetTeacherResponse.teacher:type_name -> main.Teacher
-	2,  // 6: main.UpdateTeacherRequest.teacher:type_name -> main.CreateTeacher
-	3,  // 7: main.UpdateTeacherResponse.teacher:type_name -> main.Teacher
-	2,  // 8: main.CreateTeacherRequest.teacher:type_name -> main.CreateTeacher
-	3,  // 9: main.CreateTeacherResponse.teacher:type_name -> main.Teacher
-	4,  // 10: main.Teachers.GetTeachers:input_type -> main.GetTeachersRequest
-	6,  // 11: main.Teachers.GetTeacher:input_type -> main.GetTeacherRequest
-	8,  // 12: main.Teachers.UpdateTeacher:input_type -> main.UpdateTeacherRequest
-	10, // 13: main.Teachers.CreateTeacher:input_type -> main.CreateTeacherRequest
-	12, // 14: main.Teachers.DeleteTeacher:input_type -> main.DeleteTeacherRequest
-	0,  // 15: main.Teachers.AddStudentToTeacher:input_type -> main.AddStudentToTeacherRequest
-	5,  // 16: main.Teachers.GetTeachers:output_type -> main.GetTeachersResponse
-	7,  // 17: main.Teachers.GetTeacher:output_type -> main.GetTeacherResponse
-	9,  // 18: main.Teachers.UpdateTeacher:output_type -> main.UpdateTeacherResponse
-	11, // 19: main.Teachers.CreateTeacher:output_type -> main.CreateTeacherResponse
-	13, // 20: main.Teachers.DeleteTeacher:output_type -> main.DeleteTeacherResponse
-	1,  // 21: main.Teachers.AddStudentToTeacher:output_type -> main.AddStudentToTeacherResponse
-	16, // [16:22] is the sub-list for method output_type
-	10, // [10:16] is the sub-list for method input_type
-	10, // [10:10] is the sub-list for extension type_name
-	10, // [10:10] is the sub-list for extension extendee
-	0,  // [0:10] is the sub-list for field type_name
+	7,  // 0: main.GetTeachersOfStudentResponse.teachers:type_name -> main.Teacher
+	18, // 1: main.GetTeacherStudentsResponse.students:type_name -> main.Student
+	7,  // 2: main.AddStudentToTeacherResponse.teacher:type_name -> main.Teacher
+	18, // 3: main.Teacher.students:type_name -> main.Student
+	19, // 4: main.GetTeachersRequest.order:type_name -> main.Order
+	7,  // 5: main.GetTeachersResponse.teachers:type_name -> main.Teacher
+	7,  // 6: main.GetTeacherResponse.teacher:type_name -> main.Teacher
+	6,  // 7: main.UpdateTeacherRequest.teacher:type_name -> main.CreateTeacher
+	7,  // 8: main.UpdateTeacherResponse.teacher:type_name -> main.Teacher
+	6,  // 9: main.CreateTeacherRequest.teacher:type_name -> main.CreateTeacher
+	7,  // 10: main.CreateTeacherResponse.teacher:type_name -> main.Teacher
+	8,  // 11: main.Teachers.GetTeachers:input_type -> main.GetTeachersRequest
+	10, // 12: main.Teachers.GetTeacher:input_type -> main.GetTeacherRequest
+	12, // 13: main.Teachers.UpdateTeacher:input_type -> main.UpdateTeacherRequest
+	14, // 14: main.Teachers.CreateTeacher:input_type -> main.CreateTeacherRequest
+	16, // 15: main.Teachers.DeleteTeacher:input_type -> main.DeleteTeacherRequest
+	4,  // 16: main.Teachers.AddStudentToTeacher:input_type -> main.AddStudentToTeacherRequest
+	2,  // 17: main.Teachers.GetTeacherStudents:input_type -> main.GetTeacherStudentsRequest
+	0,  // 18: main.Teachers.GetTeachersOfStudent:input_type -> main.GetTeachersOfStudentRequest
+	9,  // 19: main.Teachers.GetTeachers:output_type -> main.GetTeachersResponse
+	11, // 20: main.Teachers.GetTeacher:output_type -> main.GetTeacherResponse
+	13, // 21: main.Teachers.UpdateTeacher:output_type -> main.UpdateTeacherResponse
+	15, // 22: main.Teachers.CreateTeacher:output_type -> main.CreateTeacherResponse
+	17, // 23: main.Teachers.DeleteTeacher:output_type -> main.DeleteTeacherResponse
+	5,  // 24: main.Teachers.AddStudentToTeacher:output_type -> main.AddStudentToTeacherResponse
+	3,  // 25: main.Teachers.GetTeacherStudents:output_type -> main.GetTeacherStudentsResponse
+	1,  // 26: main.Teachers.GetTeachersOfStudent:output_type -> main.GetTeachersOfStudentResponse
+	19, // [19:27] is the sub-list for method output_type
+	11, // [11:19] is the sub-list for method input_type
+	11, // [11:11] is the sub-list for extension type_name
+	11, // [11:11] is the sub-list for extension extendee
+	0,  // [0:11] is the sub-list for field type_name
 }
 
 func init() { file_teachers_proto_init() }
@@ -863,7 +1063,7 @@ func file_teachers_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_teachers_proto_rawDesc), len(file_teachers_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   14,
+			NumMessages:   18,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

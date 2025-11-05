@@ -669,7 +669,7 @@ func (m *GetStudentRequest) validate(all bool) error {
 
 	var errors []error
 
-	// no validation rules for Id
+	// no validation rules for StudentId
 
 	if len(errors) > 0 {
 		return GetStudentRequestMultiError(errors)
@@ -904,7 +904,7 @@ func (m *UpdateStudentRequest) validate(all bool) error {
 
 	var errors []error
 
-	// no validation rules for Id
+	// no validation rules for StudentId
 
 	if all {
 		switch v := interface{}(m.GetStudent()).(type) {
@@ -1434,7 +1434,7 @@ func (m *DeleteStudentRequest) validate(all bool) error {
 
 	var errors []error
 
-	// no validation rules for Id
+	// no validation rules for StudentId
 
 	if len(errors) > 0 {
 		return DeleteStudentRequestMultiError(errors)

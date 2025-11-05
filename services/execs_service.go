@@ -70,7 +70,7 @@ func (s *ExecsService) CreateExec(ctx context.Context, req *eb.CreateExecRequest
 }
 
 func (s *ExecsService) GetExec(ctx context.Context, req *eb.GetExecRequest) (*eb.GetExecResponse, error) {
-	id, err := primitive.ObjectIDFromHex(req.GetId())
+	id, err := primitive.ObjectIDFromHex(req.GetExecId())
 	if err != nil {
 		log.Printf("Error while extracting id: %v", err)
 		return nil, status.Errorf(codes.InvalidArgument, "Error while extracting id: %v", err)
@@ -108,7 +108,7 @@ func (s *ExecsService) GetExecs(ctx context.Context, req *eb.GetExecsRequest) (*
 }
 
 func (s * ExecsService) UpdateExec(ctx context.Context, req * eb.UpdateExecRequest) (*eb.UpdateExecResponse, error) {
-	id, err := primitive.ObjectIDFromHex(req.GetId())
+	id, err := primitive.ObjectIDFromHex(req.GetExecId())
 
 	if err != nil {
 		log.Printf("Invalid argiment: %v", err)
@@ -125,12 +125,12 @@ func (s * ExecsService) UpdateExec(ctx context.Context, req * eb.UpdateExecReque
 
 	pbUpdatedExec := utils.ConvertModelToProtoBuffModel(res, &eb.ExecView{})
 
-	log.Printf("Exec with id %s successfully updated", req.GetId())
+	log.Printf("Exec with id %s successfully updated", req.GetExecId())
 	return &eb.UpdateExecResponse{Status: "success", Exec: pbUpdatedExec}, nil
 }
 
 func (s *ExecsService) DeleteExec(ctx context.Context, req *eb.DeleteExecRequest) (*eb.DeleteExecResponse, error) {
-	id, err := primitive.ObjectIDFromHex(req.GetId())
+	id, err := primitive.ObjectIDFromHex(req.GetExecId())
 	if err != nil {
 		log.Printf("Invalid argument: %v", err)
 		return nil, status.Errorf(codes.InvalidArgument, "Invalid argument: %v", err )
@@ -143,7 +143,7 @@ func (s *ExecsService) DeleteExec(ctx context.Context, req *eb.DeleteExecRequest
 	}
 
 
-	log.Printf("Exec with id %s successfully deleted", req.GetId())
+	log.Printf("Exec with id %s successfully deleted", req.GetExecId())
 
 	return &eb.DeleteExecResponse{Status: "success"}, nil
 }

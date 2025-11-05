@@ -996,7 +996,7 @@ func (x *GetExecsResponse) GetExecs() []*ExecView {
 
 type GetExecRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ExecId        string                 `protobuf:"bytes,1,opt,name=exec_id,json=execId,proto3" json:"exec_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1031,9 +1031,9 @@ func (*GetExecRequest) Descriptor() ([]byte, []int) {
 	return file_execs_proto_rawDescGZIP(), []int{17}
 }
 
-func (x *GetExecRequest) GetId() string {
+func (x *GetExecRequest) GetExecId() string {
 	if x != nil {
-		return x.Id
+		return x.ExecId
 	}
 	return ""
 }
@@ -1084,7 +1084,7 @@ func (x *GetExecResponse) GetExec() *ExecView {
 
 type UpdateExecRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ExecId        string                 `protobuf:"bytes,1,opt,name=exec_id,json=execId,proto3" json:"exec_id,omitempty"`
 	Exec          *ExecView              `protobuf:"bytes,2,opt,name=exec,proto3" json:"exec,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1120,9 +1120,9 @@ func (*UpdateExecRequest) Descriptor() ([]byte, []int) {
 	return file_execs_proto_rawDescGZIP(), []int{19}
 }
 
-func (x *UpdateExecRequest) GetId() string {
+func (x *UpdateExecRequest) GetExecId() string {
 	if x != nil {
-		return x.Id
+		return x.ExecId
 	}
 	return ""
 }
@@ -1284,7 +1284,7 @@ func (x *CreateExecResponse) GetExec() *ExecView {
 
 type DeleteExecRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ExecId        string                 `protobuf:"bytes,1,opt,name=exec_id,json=execId,proto3" json:"exec_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1319,9 +1319,9 @@ func (*DeleteExecRequest) Descriptor() ([]byte, []int) {
 	return file_execs_proto_rawDescGZIP(), []int{23}
 }
 
-func (x *DeleteExecRequest) GetId() string {
+func (x *DeleteExecRequest) GetExecId() string {
 	if x != nil {
-		return x.Id
+		return x.ExecId
 	}
 	return ""
 }
@@ -1439,13 +1439,13 @@ const file_execs_proto_rawDesc = "" +
 	"\x05limit\x18\x03 \x01(\tR\x05limit\"N\n" +
 	"\x10GetExecsResponse\x12\x14\n" +
 	"\x05count\x18\x01 \x01(\x03R\x05count\x12$\n" +
-	"\x05execs\x18\x02 \x03(\v2\x0e.main.ExecViewR\x05execs\" \n" +
-	"\x0eGetExecRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"5\n" +
+	"\x05execs\x18\x02 \x03(\v2\x0e.main.ExecViewR\x05execs\")\n" +
+	"\x0eGetExecRequest\x12\x17\n" +
+	"\aexec_id\x18\x01 \x01(\tR\x06execId\"5\n" +
 	"\x0fGetExecResponse\x12\"\n" +
-	"\x04exec\x18\x01 \x01(\v2\x0e.main.ExecViewR\x04exec\"G\n" +
-	"\x11UpdateExecRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\"\n" +
+	"\x04exec\x18\x01 \x01(\v2\x0e.main.ExecViewR\x04exec\"P\n" +
+	"\x11UpdateExecRequest\x12\x17\n" +
+	"\aexec_id\x18\x01 \x01(\tR\x06execId\x12\"\n" +
 	"\x04exec\x18\x02 \x01(\v2\x0e.main.ExecViewR\x04exec\"P\n" +
 	"\x12UpdateExecResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\tR\x06status\x12\"\n" +
@@ -1454,9 +1454,9 @@ const file_execs_proto_rawDesc = "" +
 	"\x04exec\x18\x01 \x01(\v2\x10.main.CreateExecR\x04exec\"P\n" +
 	"\x12CreateExecResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\tR\x06status\x12\"\n" +
-	"\x04exec\x18\x02 \x01(\v2\x0e.main.ExecViewR\x04exec\"#\n" +
-	"\x11DeleteExecRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\",\n" +
+	"\x04exec\x18\x02 \x01(\v2\x0e.main.ExecViewR\x04exec\",\n" +
+	"\x11DeleteExecRequest\x12\x17\n" +
+	"\aexec_id\x18\x01 \x01(\tR\x06execId\",\n" +
 	"\x12DeleteExecResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\tR\x06status2\xda\x05\n" +
 	"\x05Execs\x129\n" +

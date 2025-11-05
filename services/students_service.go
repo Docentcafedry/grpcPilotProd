@@ -17,7 +17,6 @@ import (
 type StudentsService struct {
 	sb.UnimplementedStudentsServer
 	collection *mongo.Collection
-	relatedCollection *mongo.Collection
 }
 
 
@@ -46,7 +45,7 @@ func (s *StudentsService) CreateStudent(ctx context.Context, req *sb.CreateStude
 }
 
 func (s *StudentsService) GetStudent(ctx context.Context, req *sb.GetStudentRequest) (*sb.GetStudentResponse, error) {
-	id, err := primitive.ObjectIDFromHex(req.GetId())
+	id, err := primitive.ObjectIDFromHex(req.GetStudentId())
 	if err != nil {
 		log.Printf("Error while extracting id: %v", err)
 		return nil, status.Errorf(codes.InvalidArgument, "Error while extracting id: %v")
@@ -83,7 +82,7 @@ func (s *StudentsService) GetStudents(ctx context.Context, req *sb.GetStudentsRe
 }
 
 func (s * StudentsService) UpdateStudent(ctx context.Context, req * sb.UpdateStudentRequest) (*sb.UpdateStudentResponse, error) {
-	id, err := primitive.ObjectIDFromHex(req.GetId())
+	id, err := primitive.ObjectIDFromHex(req.GetStudentId())
 
 	if err != nil {
 		log.Printf("Invalid argiment: %v", err)
@@ -105,7 +104,7 @@ func (s * StudentsService) UpdateStudent(ctx context.Context, req * sb.UpdateStu
 }
 
 func (s *StudentsService) DeleteStudent(ctx context.Context, req *sb.DeleteStudentRequest) (*sb.DeleteStudentResponse, error) {
-	id, err := primitive.ObjectIDFromHex(req.GetId())
+	id, err := primitive.ObjectIDFromHex(req.GetStudentId())
 	if err != nil {
 		log.Printf("Invalid argument: %v", err)
 		return nil, status.Errorf(codes.InvalidArgument, "Invalid argument: %v", err )

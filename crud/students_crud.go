@@ -21,13 +21,15 @@ type ResponseStructStudents struct {
 		Students []*sb.Student
 	}
 
+
+
 func CreateStudent(collection *mongo.Collection, ctx context.Context, student *sb.CreateStudent) (*mongo.InsertOneResult, error) {
 
 	var studentModel models.Student
 
 	studentModel.LastName = student.LastName
 	studentModel.Name = student.Name
-	res, err := collection.InsertOne(ctx, student)
+	res, err := collection.InsertOne(ctx, studentModel)
 	if err != nil {
 		log.Printf("Error occured while inserting student: %v", err)
 		return nil, status.Errorf(codes.Internal, "Error occured while inserting student: %v", err)
@@ -114,7 +116,7 @@ func UpdateStudent(collection *mongo.Collection, ctx context.Context, student *s
 
 	if err != nil {
 
-		if err == mongo.ErrNilDocument {
+		if err == mongo.ErrNoDocuments {
 			log.Printf("Student not found: %v", err)
 			return nil, status.Error(codes.NotFound, "Student not found")
 		}

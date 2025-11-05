@@ -139,7 +139,21 @@ func GenerateRandomString(length int) string {
 		sb.WriteByte(charset[rand.Intn(len(charset))])
 	}
 	return sb.String()
-} 
+}
+
+func ConvertListOfModelEntitiesToProtoBuffModel[M any, PBM any] (models []M, entity *PBM  ) ([]*PBM) {
+
+	var entitiesPb []*PBM
+	for i := 0; i < len(models); i++ {
+		student := models[i]
+
+		singlePb := ConvertModelToProtoBuffModel(&student, entity)
+
+		entitiesPb = append(entitiesPb, singlePb)
+	}
+
+	return entitiesPb
+}
 
 func ConvertModelToProtoBuffModel[M any, PBM any] (model M, entity *PBM) (*PBM,) {
 	modelVal := reflect.ValueOf(model).Elem()
@@ -159,8 +173,7 @@ func ConvertModelToProtoBuffModel[M any, PBM any] (model M, entity *PBM) (*PBM,)
 			}
 
 			continue
-    	} 
-
+    	}
 		if modelFieldValue.Type() == reflect.TypeOf([]models.Student{}) {
 			protoMessages := make([]*sb.Student, modelFieldValue.Len())
 
@@ -182,7 +195,6 @@ func ConvertModelToProtoBuffModel[M any, PBM any] (model M, entity *PBM) (*PBM,)
 
 		if pbField.IsValid() && pbField.CanSet() {
 			pbField.Set(modelFieldValue)
-			log.Println(pbField, modelFieldValue)
 
 			continue
 

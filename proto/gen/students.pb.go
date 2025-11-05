@@ -346,7 +346,7 @@ func (x *GetStudentsResponse) GetStudents() []*Student {
 
 type GetStudentRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	StudentId     string                 `protobuf:"bytes,1,opt,name=student_id,json=studentId,proto3" json:"student_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -381,9 +381,9 @@ func (*GetStudentRequest) Descriptor() ([]byte, []int) {
 	return file_students_proto_rawDescGZIP(), []int{5}
 }
 
-func (x *GetStudentRequest) GetId() string {
+func (x *GetStudentRequest) GetStudentId() string {
 	if x != nil {
-		return x.Id
+		return x.StudentId
 	}
 	return ""
 }
@@ -434,7 +434,7 @@ func (x *GetStudentResponse) GetStudent() *Student {
 
 type UpdateStudentRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	StudentId     string                 `protobuf:"bytes,1,opt,name=student_id,json=studentId,proto3" json:"student_id,omitempty"`
 	Student       *UpdateStudent         `protobuf:"bytes,2,opt,name=student,proto3" json:"student,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -470,9 +470,9 @@ func (*UpdateStudentRequest) Descriptor() ([]byte, []int) {
 	return file_students_proto_rawDescGZIP(), []int{7}
 }
 
-func (x *UpdateStudentRequest) GetId() string {
+func (x *UpdateStudentRequest) GetStudentId() string {
 	if x != nil {
-		return x.Id
+		return x.StudentId
 	}
 	return ""
 }
@@ -634,7 +634,7 @@ func (x *CreateStudentResponse) GetStudent() *Student {
 
 type DeleteStudentRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	StudentId     string                 `protobuf:"bytes,1,opt,name=student_id,json=studentId,proto3" json:"student_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -669,9 +669,9 @@ func (*DeleteStudentRequest) Descriptor() ([]byte, []int) {
 	return file_students_proto_rawDescGZIP(), []int{11}
 }
 
-func (x *DeleteStudentRequest) GetId() string {
+func (x *DeleteStudentRequest) GetStudentId() string {
 	if x != nil {
-		return x.Id
+		return x.StudentId
 	}
 	return ""
 }
@@ -741,13 +741,15 @@ const file_students_proto_rawDesc = "" +
 	"\x05limit\x18\x03 \x01(\tR\x05limit\"V\n" +
 	"\x13GetStudentsResponse\x12\x14\n" +
 	"\x05count\x18\x01 \x01(\x03R\x05count\x12)\n" +
-	"\bstudents\x18\x02 \x03(\v2\r.main.StudentR\bstudents\"#\n" +
-	"\x11GetStudentRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"=\n" +
+	"\bstudents\x18\x02 \x03(\v2\r.main.StudentR\bstudents\"2\n" +
+	"\x11GetStudentRequest\x12\x1d\n" +
+	"\n" +
+	"student_id\x18\x01 \x01(\tR\tstudentId\"=\n" +
 	"\x12GetStudentResponse\x12'\n" +
-	"\astudent\x18\x01 \x01(\v2\r.main.StudentR\astudent\"U\n" +
-	"\x14UpdateStudentRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12-\n" +
+	"\astudent\x18\x01 \x01(\v2\r.main.StudentR\astudent\"d\n" +
+	"\x14UpdateStudentRequest\x12\x1d\n" +
+	"\n" +
+	"student_id\x18\x01 \x01(\tR\tstudentId\x12-\n" +
 	"\astudent\x18\x02 \x01(\v2\x13.main.UpdateStudentR\astudent\"X\n" +
 	"\x15UpdateStudentResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\tR\x06status\x12'\n" +
@@ -756,9 +758,10 @@ const file_students_proto_rawDesc = "" +
 	"\astudent\x18\x01 \x01(\v2\x13.main.CreateStudentR\astudent\"X\n" +
 	"\x15CreateStudentResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\tR\x06status\x12'\n" +
-	"\astudent\x18\x02 \x01(\v2\r.main.StudentR\astudent\"&\n" +
-	"\x14DeleteStudentRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"/\n" +
+	"\astudent\x18\x02 \x01(\v2\r.main.StudentR\astudent\"5\n" +
+	"\x14DeleteStudentRequest\x12\x1d\n" +
+	"\n" +
+	"student_id\x18\x01 \x01(\tR\tstudentId\"/\n" +
 	"\x15DeleteStudentResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\tR\x06status*\x19\n" +
 	"\x05Order\x12\a\n" +

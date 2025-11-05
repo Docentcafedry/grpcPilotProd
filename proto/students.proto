@@ -54,7 +54,7 @@ message GetStudentsResponse {
 }
 
 message GetStudentRequest {
-    string id = 1;
+    string student_id = 1;
 }
 
 message GetStudentResponse {
@@ -62,7 +62,7 @@ message GetStudentResponse {
 }
 
 message UpdateStudentRequest {
-    string id = 1;
+    string student_id = 1;
     UpdateStudent student = 2;
 }
 
@@ -81,7 +81,7 @@ message CreateStudentResponse {
 }
 
 message DeleteStudentRequest {
-    string id = 1;
+    string student_id = 1;
 }
 
 message DeleteStudentResponse {

@@ -19,12 +19,14 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	Teachers_GetTeachers_FullMethodName         = "/main.Teachers/GetTeachers"
-	Teachers_GetTeacher_FullMethodName          = "/main.Teachers/GetTeacher"
-	Teachers_UpdateTeacher_FullMethodName       = "/main.Teachers/UpdateTeacher"
-	Teachers_CreateTeacher_FullMethodName       = "/main.Teachers/CreateTeacher"
-	Teachers_DeleteTeacher_FullMethodName       = "/main.Teachers/DeleteTeacher"
-	Teachers_AddStudentToTeacher_FullMethodName = "/main.Teachers/AddStudentToTeacher"
+	Teachers_GetTeachers_FullMethodName          = "/main.Teachers/GetTeachers"
+	Teachers_GetTeacher_FullMethodName           = "/main.Teachers/GetTeacher"
+	Teachers_UpdateTeacher_FullMethodName        = "/main.Teachers/UpdateTeacher"
+	Teachers_CreateTeacher_FullMethodName        = "/main.Teachers/CreateTeacher"
+	Teachers_DeleteTeacher_FullMethodName        = "/main.Teachers/DeleteTeacher"
+	Teachers_AddStudentToTeacher_FullMethodName  = "/main.Teachers/AddStudentToTeacher"
+	Teachers_GetTeacherStudents_FullMethodName   = "/main.Teachers/GetTeacherStudents"
+	Teachers_GetTeachersOfStudent_FullMethodName = "/main.Teachers/GetTeachersOfStudent"
 )
 
 // TeachersClient is the client API for Teachers service.
@@ -37,6 +39,8 @@ type TeachersClient interface {
 	CreateTeacher(ctx context.Context, in *CreateTeacherRequest, opts ...grpc.CallOption) (*CreateTeacherResponse, error)
 	DeleteTeacher(ctx context.Context, in *DeleteTeacherRequest, opts ...grpc.CallOption) (*DeleteTeacherResponse, error)
 	AddStudentToTeacher(ctx context.Context, in *AddStudentToTeacherRequest, opts ...grpc.CallOption) (*AddStudentToTeacherResponse, error)
+	GetTeacherStudents(ctx context.Context, in *GetTeacherStudentsRequest, opts ...grpc.CallOption) (*GetTeacherStudentsResponse, error)
+	GetTeachersOfStudent(ctx context.Context, in *GetTeachersOfStudentRequest, opts ...grpc.CallOption) (*GetTeachersOfStudentResponse, error)
 }
 
 type teachersClient struct {
@@ -107,6 +111,26 @@ func (c *teachersClient) AddStudentToTeacher(ctx context.Context, in *AddStudent
 	return out, nil
 }
 
+func (c *teachersClient) GetTeacherStudents(ctx context.Context, in *GetTeacherStudentsRequest, opts ...grpc.CallOption) (*GetTeacherStudentsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetTeacherStudentsResponse)
+	err := c.cc.Invoke(ctx, Teachers_GetTeacherStudents_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *teachersClient) GetTeachersOfStudent(ctx context.Context, in *GetTeachersOfStudentRequest, opts ...grpc.CallOption) (*GetTeachersOfStudentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetTeachersOfStudentResponse)
+	err := c.cc.Invoke(ctx, Teachers_GetTeachersOfStudent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // TeachersServer is the server API for Teachers service.
 // All implementations must embed UnimplementedTeachersServer
 // for forward compatibility.
@@ -117,6 +141,8 @@ type TeachersServer interface {
 	CreateTeacher(context.Context, *CreateTeacherRequest) (*CreateTeacherResponse, error)
 	DeleteTeacher(context.Context, *DeleteTeacherRequest) (*DeleteTeacherResponse, error)
 	AddStudentToTeacher(context.Context, *AddStudentToTeacherRequest) (*AddStudentToTeacherResponse, error)
+	GetTeacherStudents(context.Context, *GetTeacherStudentsRequest) (*GetTeacherStudentsResponse, error)
+	GetTeachersOfStudent(context.Context, *GetTeachersOfStudentRequest) (*GetTeachersOfStudentResponse, error)
 	mustEmbedUnimplementedTeachersServer()
 }
 
@@ -144,6 +170,12 @@ func (UnimplementedTeachersServer) DeleteTeacher(context.Context, *DeleteTeacher
 }
 func (UnimplementedTeachersServer) AddStudentToTeacher(context.Context, *AddStudentToTeacherRequest) (*AddStudentToTeacherResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method AddStudentToTeacher not implemented")
+}
+func (UnimplementedTeachersServer) GetTeacherStudents(context.Context, *GetTeacherStudentsRequest) (*GetTeacherStudentsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetTeacherStudents not implemented")
+}
+func (UnimplementedTeachersServer) GetTeachersOfStudent(context.Context, *GetTeachersOfStudentRequest) (*GetTeachersOfStudentResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetTeachersOfStudent not implemented")
 }
 func (UnimplementedTeachersServer) mustEmbedUnimplementedTeachersServer() {}
 func (UnimplementedTeachersServer) testEmbeddedByValue()                  {}
@@ -274,6 +306,42 @@ func _Teachers_AddStudentToTeacher_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Teachers_GetTeacherStudents_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetTeacherStudentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TeachersServer).GetTeacherStudents(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Teachers_GetTeacherStudents_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TeachersServer).GetTeacherStudents(ctx, req.(*GetTeacherStudentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Teachers_GetTeachersOfStudent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetTeachersOfStudentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TeachersServer).GetTeachersOfStudent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Teachers_GetTeachersOfStudent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TeachersServer).GetTeachersOfStudent(ctx, req.(*GetTeachersOfStudentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Teachers_ServiceDesc is the grpc.ServiceDesc for Teachers service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -304,6 +372,14 @@ var Teachers_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "AddStudentToTeacher",
 			Handler:    _Teachers_AddStudentToTeacher_Handler,
+		},
+		{
+			MethodName: "GetTeacherStudents",
+			Handler:    _Teachers_GetTeacherStudents_Handler,
+		},
+		{
+			MethodName: "GetTeachersOfStudent",
+			Handler:    _Teachers_GetTeachersOfStudent_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

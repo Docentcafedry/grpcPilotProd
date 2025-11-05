@@ -22,12 +22,18 @@ type ResponseStructTeachers struct {
 		Teachers []*tb.Teacher
 	}
 
+type ResponseStructTeacherStudents struct {
+		TotalCount int
+		Students []models.Student
+	}
+
 func CreateTeacher(collection *mongo.Collection, ctx context.Context, teacher *tb.CreateTeacher) (*mongo.InsertOneResult, error) {
 
 	var teacherModel models.Teacher
 
 	teacherModel.LastName = teacher.LastName
 	teacherModel.Name = teacher.Name
+	teacherModel.Students = make([]models.Student, 0)
 	
 	res, err := collection.InsertOne(ctx, teacherModel)
 	if err != nil {
@@ -38,6 +44,68 @@ func CreateTeacher(collection *mongo.Collection, ctx context.Context, teacher *t
 	res.InsertedID = res.InsertedID.(primitive.ObjectID).Hex()
 
 	return res, nil
+}
+
+
+func GetTeachersOfStudent(collection *mongo.Collection, ctx context.Context, studentId primitive.ObjectID) (*ResponseStructTeachers, error) {
+	var teachers []*tb.Teacher
+
+	cursor, err := collection.Find(ctx, bson.M{"students._id": studentId})
+
+	if err != nil {
+		log.Printf("Error while trying to get list teachers: %v", err)
+		return nil, status.Error(codes.Internal, "Error while trying to get list teachers")
+	}
+
+	for cursor.Next(ctx) {
+		var teacher *models.Teacher
+		if err := cursor.Decode(&teacher); err != nil {
+			log.Printf("Error while trying to decode teacher: %v", err)
+			return nil, status.Error(codes.Internal,"Error while trying to decode student")
+		}
+
+		pbTeacher := utils.ConvertModelToProtoBuffModel(teacher, &tb.Teacher{})
+
+
+		teachers = append(teachers, pbTeacher)
+	}
+
+	if err := cursor.Err(); err != nil {
+		log.Printf("Cursor error: %v", err)
+		return nil, status.Error(codes.Internal,"Cursor error")
+	}
+	totalCount, err := collection.CountDocuments(ctx, bson.M{})
+	if err != nil {
+		log.Printf("Error while counting teachers: %v", err)
+		return nil, status.Error(codes.Internal, "Error while counting teachers")
+	}
+
+
+	return &ResponseStructTeachers{TotalCount: int(totalCount), Teachers: teachers}, nil
+}
+
+
+func GetTeacherStudents(collection *mongo.Collection, ctx context.Context, teacherId primitive.ObjectID) (*ResponseStructTeacherStudents, error) {
+	var teacher *models.Teacher
+	err := collection.FindOne(ctx, bson.M{"_id": teacherId}).Decode(&teacher)
+
+	if err != nil {
+		if err == mongo.ErrNoDocuments {
+			log.Printf("Teacher not found: %v", err)
+   			return nil, status.Error(codes.NotFound, "Teacher not found")
+  		}
+		log.Printf("Error while extracting teacher: %v", err)
+		return nil, status.Error(codes.Internal, "Error while extracting teacher")
+	}
+	totalCount := len(teacher.Students)
+	if err != nil {
+		log.Printf("Error while counting student: %v", err)
+		return nil, status.Error(codes.Internal, "Error while counting student")
+	}
+
+
+
+	return &ResponseStructTeacherStudents{TotalCount: int(totalCount), Students: teacher.Students}, nil
 }
 
 

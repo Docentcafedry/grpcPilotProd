@@ -2,9 +2,9 @@ package services
 
 import (
 	"context"
+	"grpc-prod/crud"
 	tb "grpc-prod/proto/gen"
 	"grpc-prod/utils"
-	"grpc-prod/crud"
 	"log"
 	"strconv"
 
@@ -25,6 +25,23 @@ func NewTeacherService(collection, relatedCollection *mongo.Collection) *Teacher
  return &TeacherService{collection: collection, relatedCollection: relatedCollection}
 }
 
+func (s *TeacherService) GetTeachersOfStudent(ctx context.Context, req *tb.GetTeachersOfStudentRequest) (*tb.GetTeachersOfStudentResponse, error) {
+	studentId, err := primitive.ObjectIDFromHex(req.GetStudentId())
+	if err != nil {
+		log.Printf("Error while extracting id: %v", err)
+		return nil, status.Errorf(codes.InvalidArgument, "Error while extracting id: %v", err)
+	}
+
+	teachers, err := crud.GetTeachersOfStudent(s.collection, ctx, studentId)
+
+	if err != nil {
+		return nil, err
+	}
+
+	return &tb.GetTeachersOfStudentResponse{Teachers: teachers.Teachers}, nil
+
+}
+
 func (s *TeacherService) AddStudentToTeacher(ctx context.Context, req *tb.AddStudentToTeacherRequest) (*tb.AddStudentToTeacherResponse, error) {
 	teacherId, _ := primitive.ObjectIDFromHex(req.GetTeacherId())
 	studentId, _ := primitive.ObjectIDFromHex(req.GetStudentId())
@@ -41,6 +58,28 @@ func (s *TeacherService) AddStudentToTeacher(ctx context.Context, req *tb.AddStu
 	return &tb.AddStudentToTeacherResponse{Teacher: updatedTeacherPb}, nil
 
 
+
+}
+
+func (s *TeacherService) GetTeacherStudents(ctx context.Context, req *tb.GetTeacherStudentsRequest) (*tb.GetTeacherStudentsResponse, error) {
+
+	id, err := primitive.ObjectIDFromHex(req.GetTeacherId())
+	if err != nil {
+		log.Printf("Error while extracting id: %v", err)
+		return nil, status.Errorf(codes.InvalidArgument, "Error while extracting id: %v", err)
+	}
+
+	teacherStudents, err := crud.GetTeacherStudents(s.collection, ctx, id)
+	
+	if err != nil {
+		return nil, err
+	}
+
+	students := utils.ConvertListOfModelEntitiesToProtoBuffModel(teacherStudents.Students, &tb.Student{})
+
+
+	
+	return &tb.GetTeacherStudentsResponse{Count: int64(teacherStudents.TotalCount), Students: students}, nil
 
 }
 
@@ -63,7 +102,7 @@ func (s *TeacherService) CreateTeacher(ctx context.Context, req *tb.CreateTeache
 }
 
 func (s *TeacherService) GetTeacher(ctx context.Context, req *tb.GetTeacherRequest) (*tb.GetTeacherResponse, error) {
-	id, err := primitive.ObjectIDFromHex(req.GetId())
+	id, err := primitive.ObjectIDFromHex(req.GetTeacherId())
 	if err != nil {
 		log.Printf("Error while extracting id: %v", err)
 		return nil, status.Errorf(codes.InvalidArgument, "Error while extracting id: %v", err)
@@ -100,7 +139,7 @@ func (s *TeacherService) GetTeachers(ctx context.Context, req *tb.GetTeachersReq
 }
 
 func (s * TeacherService) UpdateTeacher(ctx context.Context, req * tb.UpdateTeacherRequest) (*tb.UpdateTeacherResponse, error) {
-	id, err := primitive.ObjectIDFromHex(req.GetId())
+	id, err := primitive.ObjectIDFromHex(req.GetTeacherId())
 
 	if err != nil {
 		log.Printf("Invalid argument: %v", err)
@@ -123,7 +162,7 @@ func (s * TeacherService) UpdateTeacher(ctx context.Context, req * tb.UpdateTeac
 }
 
 func (s *TeacherService) DeleteTeacher(ctx context.Context, req *tb.DeleteTeacherRequest) (*tb.DeleteTeacherResponse, error) {
-	id, err := primitive.ObjectIDFromHex(req.GetId())
+	id, err := primitive.ObjectIDFromHex(req.GetTeacherId())
 	if err != nil {
 		log.Printf("Invalid argument: %v", err)
 		return nil, status.Errorf(codes.InvalidArgument, "Invalid argument: %v", err )

@@ -123,7 +123,7 @@ message GetExecsResponse {
 }
 
 message GetExecRequest {
-    string id = 1;
+    string exec_id = 1;
 }
 
 message GetExecResponse {
@@ -131,7 +131,7 @@ message GetExecResponse {
 }
 
 message UpdateExecRequest {
-    string id = 1;
+    string exec_id = 1;
     ExecView exec = 2;
 }
 
@@ -150,7 +150,7 @@ message CreateExecResponse {
 }
 
 message DeleteExecRequest {
-    string id = 1;
+    string exec_id = 1;
 }
 
 message DeleteExecResponse {
